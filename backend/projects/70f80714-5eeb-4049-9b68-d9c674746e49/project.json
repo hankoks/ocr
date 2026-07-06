@@ -1,0 +1,13 @@
+{
+  "id": "70f80714-5eeb-4049-9b68-d9c674746e49",
+  "name": "Project 70f807",
+  "createdAt": "2026-07-01T08:37:57.893Z",
+  "updatedAt": "2026-07-01T08:37:57.913Z",
+  "pages": [
+    "page001",
+    "page002"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 2,
+  "totalBubbles": 0
+}

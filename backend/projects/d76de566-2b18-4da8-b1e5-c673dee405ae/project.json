@@ -1,0 +1,13 @@
+{
+  "id": "d76de566-2b18-4da8-b1e5-c673dee405ae",
+  "name": "Project d76de5",
+  "createdAt": "2026-07-01T08:41:34.886Z",
+  "updatedAt": "2026-07-01T08:41:34.939Z",
+  "pages": [
+    "page001",
+    "page002"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 2,
+  "totalBubbles": 0
+}

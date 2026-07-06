@@ -1,0 +1,11 @@
+{
+  "ocr": false,
+  "bubblesInStore": true,
+  "bubblesOnCanvas": true,
+  "bubbleSelection": false,
+  "reviewSidebar": true,
+  "errors": [],
+  "warnings": [
+    "[LensOCR] Image natural dimensions not ready, using data dimensions or defaults."
+  ]
+}

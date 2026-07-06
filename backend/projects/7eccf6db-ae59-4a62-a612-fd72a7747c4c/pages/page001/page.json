@@ -1,0 +1,1560 @@
+{
+  "id": "page001",
+  "version": 20,
+  "originalImage": "original.jpg",
+  "cleanImage": null,
+  "bubbles": [
+    {
+      "id": 1783010843783,
+      "originalText": "가셨다고 하던걸요.",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 200,
+        "y0": 980,
+        "x1": 500,
+        "y1": 1080
+      },
+      "coverBox": {
+        "x0": 230,
+        "y0": 990,
+        "x1": 470,
+        "y1": 1070
+      },
+      "translationBox": {
+        "x0": 224,
+        "y0": 994,
+        "x1": 476,
+        "y1": 1066
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "가셨다고 하던걸요.",
+      "preview": "가셨다고",
+      "text_bbox": {
+        "x0": 200,
+        "y0": 980,
+        "x1": 500,
+        "y1": 1080
+      },
+      "text_lines": [
+        "가셨다고 하던걸요."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783010843784,
+      "originalText": "폐하께서 정안궁에 가셨다고?",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 50,
+        "y0": 2280,
+        "x1": 350,
+        "y1": 2480
+      },
+      "coverBox": {
+        "x0": 80,
+        "y0": 2300,
+        "x1": 320,
+        "y1": 2460
+      },
+      "translationBox": {
+        "x0": 74,
+        "y0": 2308,
+        "x1": 326,
+        "y1": 2452
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "폐하께서 정안궁에 가셨다고?",
+      "preview": "폐하께서",
+      "text_bbox": {
+        "x0": 50,
+        "y0": 2280,
+        "x1": 350,
+        "y1": 2480
+      },
+      "text_lines": [
+        "폐하께서",
+        "정안궁에",
+        "가셨다고?"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783010843785,
+      "originalText": "네.",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 450,
+        "y0": 2780,
+        "x1": 650,
+        "y1": 2880
+      },
+      "coverBox": {
+        "x0": 470,
+        "y0": 2790,
+        "x1": 630,
+        "y1": 2870
+      },
+      "translationBox": {
+        "x0": 466,
+        "y0": 2794,
+        "x1": 634,
+        "y1": 2866
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "네.",
+      "preview": "네.",
+      "text_bbox": {
+        "x0": 450,
+        "y0": 2780,
+        "x1": 650,
+        "y1": 2880
+      },
+      "text_lines": [
+        "네."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783010843786,
+      "originalText": "조회가 끝나자마자 서둘러서 바로",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 200,
+        "y0": 3880,
+        "x1": 500,
+        "y1": 4030
+      },
+      "coverBox": {
+        "x0": 230,
+        "y0": 3895,
+        "x1": 470,
+        "y1": 4015
+      },
+      "translationBox": {
+        "x0": 224,
+        "y0": 3901,
+        "x1": 476,
+        "y1": 4009
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "조회가 끝나자마자 서둘러서 바로",
+      "preview": "조회가",
+      "text_bbox": {
+        "x0": 200,
+        "y0": 3880,
+        "x1": 500,
+        "y1": 4030
+      },
+      "text_lines": [
+        "조회가 끝나자마자",
+        "서둘러서 바로"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783010843787,
+      "originalText": "오늘은 아프단 소식에 곧장 걸음하셨다고…?",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 100,
+        "y0": 6220,
+        "x1": 450,
+        "y1": 6420
+      },
+      "coverBox": {
+        "x0": 135,
+        "y0": 6240,
+        "x1": 415,
+        "y1": 6400
+      },
+      "translationBox": {
+        "x0": 128,
+        "y0": 6248,
+        "x1": 422,
+        "y1": 6392
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "오늘은 아프단 소식에 곧장 걸음하셨다고…?",
+      "preview": "오늘은",
+      "text_bbox": {
+        "x0": 100,
+        "y0": 6220,
+        "x1": 450,
+        "y1": 6420
+      },
+      "text_lines": [
+        "오늘은",
+        "아프단 소식에 곧장",
+        "걸음하셨다고…?"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783010843788,
+      "originalText": "얼마 전에 정빈의 처소에 납신다고 하셔 놓고 정안궁에 들르셨는데…",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 250,
+        "y0": 5520,
+        "x1": 650,
+        "y1": 5720
+      },
+      "coverBox": {
+        "x0": 290,
+        "y0": 5540,
+        "x1": 610,
+        "y1": 5700
+      },
+      "translationBox": {
+        "x0": 282,
+        "y0": 5548,
+        "x1": 618,
+        "y1": 5692
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "얼마 전에 정빈의 처소에 납신다고 하셔 놓고 정안궁에 들르셨는데…",
+      "preview": "얼마 전에",
+      "text_bbox": {
+        "x0": 250,
+        "y0": 5520,
+        "x1": 650,
+        "y1": 5720
+      },
+      "text_lines": [
+        "얼마 전에 정빈의 처소에",
+        "납신다고 하셔 놓고",
+        "정안궁에 들르셨는데…"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783010843789,
+      "originalText": "폐하께서 연빈에게 이 정도로 관심을 두신 적이 있었나?",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 200,
+        "y0": 7860,
+        "x1": 600,
+        "y1": 8060
+      },
+      "coverBox": {
+        "x0": 240,
+        "y0": 7880,
+        "x1": 560,
+        "y1": 8040
+      },
+      "translationBox": {
+        "x0": 232,
+        "y0": 7888,
+        "x1": 568,
+        "y1": 8032
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "폐하께서 연빈에게 이 정도로 관심을 두신 적이 있었나?",
+      "preview": "폐하께서",
+      "text_bbox": {
+        "x0": 200,
+        "y0": 7860,
+        "x1": 600,
+        "y1": 8060
+      },
+      "text_lines": [
+        "폐하께서 연빈에게",
+        "이 정도로 관심을",
+        "두신 적이 있었나?"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783010843790,
+      "originalText": "이번에도 폐하를 모시고 싶어 그러한 것이겠지.",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 150,
+        "y0": 10100,
+        "x1": 500,
+        "y1": 10300
+      },
+      "coverBox": {
+        "x0": 185,
+        "y0": 10120,
+        "x1": 465,
+        "y1": 10280
+      },
+      "translationBox": {
+        "x0": 178,
+        "y0": 10128,
+        "x1": 472,
+        "y1": 10272
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "이번에도 폐하를 모시고 싶어 그러한 것이겠지.",
+      "preview": "이번에도",
+      "text_bbox": {
+        "x0": 150,
+        "y0": 10100,
+        "x1": 500,
+        "y1": 10300
+      },
+      "text_lines": [
+        "이번에도 폐하를",
+        "모시고 싶어",
+        "그러한 것이겠지."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783010843791,
+      "originalText": "…그런데, 진짜 아픈 것은 아니겠지요?",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 250,
+        "y0": 8400,
+        "x1": 500,
+        "y1": 8550
+      },
+      "coverBox": {
+        "x0": 275,
+        "y0": 8415,
+        "x1": 475,
+        "y1": 8535
+      },
+      "translationBox": {
+        "x0": 270,
+        "y0": 8421,
+        "x1": 480,
+        "y1": 8529
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "…그런데, 진짜 아픈 것은 아니겠지요?",
+      "preview": "…그런데,",
+      "text_bbox": {
+        "x0": 250,
+        "y0": 8400,
+        "x1": 500,
+        "y1": 8550
+      },
+      "text_lines": [
+        "…그런데,",
+        "진짜 아픈 것은",
+        "아니겠지요?"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783010843792,
+      "originalText": "이런 수작이 어디 한두 번이냐.",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 350,
+        "y0": 9860,
+        "x1": 650,
+        "y1": 10010
+      },
+      "coverBox": {
+        "x0": 380,
+        "y0": 9875,
+        "x1": 620,
+        "y1": 9995
+      },
+      "translationBox": {
+        "x0": 374,
+        "y0": 9881,
+        "x1": 626,
+        "y1": 9989
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "이런 수작이 어디 한두 번이냐.",
+      "preview": "이런 수작이",
+      "text_bbox": {
+        "x0": 350,
+        "y0": 9860,
+        "x1": 650,
+        "y1": 10010
+      },
+      "text_lines": [
+        "이런 수작이 어디",
+        "한두 번이냐."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783010843793,
+      "originalText": "자, 과자나 먹으렴. 어제 막 서역에서 넣어온 새 물건이라다.",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 250,
+        "y0": 10880,
+        "x1": 600,
+        "y1": 11080
+      },
+      "coverBox": {
+        "x0": 285,
+        "y0": 10900,
+        "x1": 565,
+        "y1": 11060
+      },
+      "translationBox": {
+        "x0": 278,
+        "y0": 10908,
+        "x1": 572,
+        "y1": 11052
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "자, 과자나 먹으렴. 어제 막 서역에서 넣어온 새 물건이라다.",
+      "preview": "자, 과자나",
+      "text_bbox": {
+        "x0": 250,
+        "y0": 10880,
+        "x1": 600,
+        "y1": 11080
+      },
+      "text_lines": [
+        "자, 과자나 먹으렴.",
+        "어제 막 서역에서",
+        "넣어온 새 물건이라다."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783010843794,
+      "originalText": "그…",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 350,
+        "y0": 8980,
+        "x1": 450,
+        "y1": 9030
+      },
+      "coverBox": {
+        "x0": 360,
+        "y0": 8985,
+        "x1": 440,
+        "y1": 9025
+      },
+      "translationBox": {
+        "x0": 358,
+        "y0": 8987,
+        "x1": 442,
+        "y1": 9023
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "그…",
+      "preview": "그…",
+      "text_bbox": {
+        "x0": 350,
+        "y0": 8980,
+        "x1": 450,
+        "y1": 9030
+      },
+      "text_lines": [
+        "그…"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783010843795,
+      "originalText": "연빈이 몸이 약한 건 사실이잖아요….",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 400,
+        "y0": 12200,
+        "x1": 650,
+        "y1": 12350
+      },
+      "coverBox": {
+        "x0": 425,
+        "y0": 12215,
+        "x1": 625,
+        "y1": 12335
+      },
+      "translationBox": {
+        "x0": 420,
+        "y0": 12221,
+        "x1": 630,
+        "y1": 12329
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "연빈이 몸이 약한 건 사실이잖아요….",
+      "preview": "연빈이",
+      "text_bbox": {
+        "x0": 400,
+        "y0": 12200,
+        "x1": 650,
+        "y1": 12350
+      },
+      "text_lines": [
+        "연빈이 몸이 약한 건",
+        "사실이잖아요…."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783010843797,
+      "originalText": "조덕",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 600,
+        "y0": 3100,
+        "x1": 700,
+        "y1": 3200
+      },
+      "coverBox": {
+        "x0": 610,
+        "y0": 3110,
+        "x1": 690,
+        "y1": 3190
+      },
+      "translationBox": {
+        "x0": 608,
+        "y0": 3114,
+        "x1": 692,
+        "y1": 3186
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "KomikaHand",
+      "fontStyle": "italic",
+      "fontWeight": "bold",
+      "textDecoration": "none",
+      "fontSize": 30,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#d11a1a",
+      "strokeColor": "#906060",
+      "strokeWidth": 1.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "sfx",
+      "text": "조덕",
+      "preview": "조덕",
+      "text_bbox": {
+        "x0": 600,
+        "y0": 3100,
+        "x1": 700,
+        "y1": 3200
+      },
+      "text_lines": [
+        "조덕"
+      ],
+      "text_alignment": "right",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783010843798,
+      "originalText": "스스",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 500,
+        "y0": 11560,
+        "x1": 550,
+        "y1": 11610
+      },
+      "coverBox": {
+        "x0": 505,
+        "y0": 11565,
+        "x1": 545,
+        "y1": 11605
+      },
+      "translationBox": {
+        "x0": 504,
+        "y0": 11567,
+        "x1": 546,
+        "y1": 11603
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "ZapRaygun",
+      "fontStyle": "italic",
+      "fontWeight": "bold",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#ff0000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 1.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "sfx",
+      "text": "스스",
+      "preview": "스스",
+      "text_bbox": {
+        "x0": 500,
+        "y0": 11560,
+        "x1": 550,
+        "y1": 11610
+      },
+      "text_lines": [
+        "스스"
+      ],
+      "text_alignment": "right",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783010843799,
+      "originalText": "걱정",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 20,
+        "y0": 12400,
+        "x1": 120,
+        "y1": 12500
+      },
+      "coverBox": {
+        "x0": 30,
+        "y0": 12410,
+        "x1": 110,
+        "y1": 12490
+      },
+      "translationBox": {
+        "x0": 28,
+        "y0": 12414,
+        "x1": 112,
+        "y1": 12486
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "ZapRaygun",
+      "fontStyle": "italic",
+      "fontWeight": "bold",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#ff0000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 1.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "sfx",
+      "text": "걱정",
+      "preview": "걱정",
+      "text_bbox": {
+        "x0": 20,
+        "y0": 12400,
+        "x1": 120,
+        "y1": 12500
+      },
+      "text_lines": [
+        "걱정"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal"
+    }
+  ],
+  "pipeline": {
+    "ocrCompleted": false,
+    "translationCompleted": false,
+    "cleanCompleted": false
+  },
+  "camera": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "uiState": {
+    "selectedBubbleId": 1783010843797,
+    "isSidebarExpanded": true,
+    "isLeftSidebarExpanded": true
+  }
+}

@@ -1,0 +1,898 @@
+{
+  "id": "page001",
+  "version": 171,
+  "originalImage": "original.jpg",
+  "cleanImage": "original.jpg",
+  "bubbles": [
+    {
+      "id": 1783003998062,
+      "originalText": "이름은\n라델이고",
+      "translatedText": "My name is\nRadel,",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 140.96554807580617,
+        "y0": 5297.367473390337,
+        "x1": 440.96554807580617,
+        "y1": 5481.800823108891
+      },
+      "coverBox": {
+        "x0": 210,
+        "y0": 5300,
+        "x1": 450,
+        "y1": 5460
+      },
+      "translationBox": {
+        "x0": 204,
+        "y0": 5308,
+        "x1": 456,
+        "y1": 5452
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "이름은\n라델이고",
+      "preview": "이름은",
+      "text_bbox": {
+        "x0": 220,
+        "y0": 5320,
+        "x1": 480,
+        "y1": 5480
+      },
+      "text_lines": [
+        "이름은",
+        "라델이고"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "vertical",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      },
+      "color": "#121212",
+      "fontFamily": "Comic Sans MS",
+      "fontSize": 33,
+      "textAlign": "center",
+      "fontStyle": "italic",
+      "verticalAlign": "center",
+      "paddingRight": 1,
+      "paddingBottom": 6,
+      "paddingTop": 1
+    },
+    {
+      "id": 1783003998063,
+      "originalText": "출생 신고로\n확인된 나이는\n20살입니다.",
+      "translatedText": "The age confirmed by birth registration\nis 20 years old.",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 222.8465980613496,
+        "y0": 6434.742880955701,
+        "x1": 722.8465980613496,
+        "y1": 6734.742880955701
+      },
+      "coverBox": {
+        "x0": 250,
+        "y0": 6430,
+        "x1": 650,
+        "y1": 6670
+      },
+      "translationBox": {
+        "x0": 240,
+        "y0": 6442,
+        "x1": 660,
+        "y1": 6658
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "출생 신고로\n확인된 나이는\n20살입니다.",
+      "preview": "출생 신고로",
+      "text_bbox": {
+        "x0": 240,
+        "y0": 6440,
+        "x1": 700,
+        "y1": 6700
+      },
+      "text_lines": [
+        "출생 신고로",
+        "확인된 나이는",
+        "20살입니다."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "vertical",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      },
+      "color": "#080808",
+      "fontFamily": "Comic Sans MS",
+      "fontStyle": "italic",
+      "fontSize": 32,
+      "strokeColor": "#1a1a1a"
+    },
+    {
+      "id": 1783003998064,
+      "originalText": "모친이 늦은 나이에\n출생 신고를 했는데,",
+      "translatedText": "The mother registered the birth at a late age,",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 87.73480039654356,
+        "y0": 7159.075488466205,
+        "x1": 559.5530192057292,
+        "y1": 7398.166425300366
+      },
+      "coverBox": {
+        "x0": 55,
+        "y0": 7075,
+        "x1": 495,
+        "y1": 7275
+      },
+      "translationBox": {
+        "x0": 44,
+        "y0": 7085,
+        "x1": 506,
+        "y1": 7265
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "모친이 늦은 나이에\n출생 신고를 했는데,",
+      "preview": "모친이 늦은",
+      "text_bbox": {
+        "x0": 40,
+        "y0": 7090,
+        "x1": 550,
+        "y1": 7300
+      },
+      "text_lines": [
+        "모친이 늦은 나이에",
+        "출생 신고를 했는데,"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "vertical",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      },
+      "color": "#050505",
+      "fontSize": 30,
+      "fontFamily": "Comic Sans MS",
+      "fontStyle": "italic",
+      "strokeColor": "#100f0f"
+    },
+    {
+      "id": 1783003998065,
+      "originalText": "부친에 대한 정보는\n찾을 수가\n없었습니다.",
+      "translatedText": "Information about the father\ncould not be found.",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 206.21966737689388,
+        "y0": 7520.136099150686,
+        "x1": 694.401504054214,
+        "y1": 7839.2270174893465
+      },
+      "coverBox": {
+        "x0": 205,
+        "y0": 7485,
+        "x1": 645,
+        "y1": 7765
+      },
+      "translationBox": {
+        "x0": 194,
+        "y0": 7499,
+        "x1": 656,
+        "y1": 7751
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "부친에 대한 정보는\n찾을 수가\n없었습니다.",
+      "preview": "부친에 대한",
+      "text_bbox": {
+        "x0": 190,
+        "y0": 7490,
+        "x1": 700,
+        "y1": 7800
+      },
+      "text_lines": [
+        "부친에 대한 정보는",
+        "찾을 수가",
+        "없었습니다."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "vertical",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      },
+      "fontFamily": "Comic Sans MS",
+      "fontSize": 30,
+      "color": "#0a0a0a",
+      "fontStyle": "italic",
+      "strokeColor": "#121212"
+    },
+    {
+      "id": 1783003998066,
+      "originalText": "그리고 여기,\n이 사진은 모친의\n남동생 사진입니다.",
+      "translatedText": "And here,\nthis photo is of the mother's\nyounger brother.",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 91.38639045484138,
+        "y0": 8949.855411413944,
+        "x1": 641.3863904548414,
+        "y1": 9299.855411413944
+      },
+      "coverBox": {
+        "x0": 135,
+        "y0": 9035,
+        "x1": 575,
+        "y1": 9315
+      },
+      "translationBox": {
+        "x0": 124,
+        "y0": 9049,
+        "x1": 586,
+        "y1": 9301
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "그리고 여기,\n이 사진은 모친의\n남동생 사진입니다.",
+      "preview": "그리고 여기,",
+      "text_bbox": {
+        "x0": 120,
+        "y0": 9040,
+        "x1": 630,
+        "y1": 9350
+      },
+      "text_lines": [
+        "그리고 여기,",
+        "이 사진은 모친의",
+        "남동생 사진입니다."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "vertical",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      },
+      "fontFamily": "Comic Sans MS",
+      "fontSize": 30,
+      "color": "#0f0f0f",
+      "fontStyle": "italic"
+    },
+    {
+      "id": 1783003998067,
+      "originalText": "라델의 외삼촌인데…\n본인인 것 같습니다.",
+      "translatedText": "He is Radel's maternal uncle...\nIt seems to be himself.",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 288.8171276154583,
+        "y0": 10387.808385749599,
+        "x1": 654.8463887660926,
+        "y1": 10635.816632210106
+      },
+      "coverBox": {
+        "x0": 225,
+        "y0": 10310,
+        "x1": 665,
+        "y1": 10550
+      },
+      "translationBox": {
+        "x0": 214,
+        "y0": 10322,
+        "x1": 676,
+        "y1": 10538
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "라델의 외삼촌인데…\n본인인 것 같습니다.",
+      "preview": "라델의 외삼촌인데…",
+      "text_bbox": {
+        "x0": 210,
+        "y0": 10320,
+        "x1": 720,
+        "y1": 10580
+      },
+      "text_lines": [
+        "라델의 외삼촌인데…",
+        "본인인 것 같습니다."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "vertical",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      },
+      "fontFamily": "Comic Sans MS",
+      "fontSize": 30,
+      "color": "#151414",
+      "fontStyle": "italic"
+    },
+    {
+      "id": 1783003998068,
+      "originalText": "사회활동의\n편의를 위해\n'누나'를 '어머니'로\n바꿨군요.",
+      "translatedText": "For the convenience of social activities,\nthey changed 'older sister' to 'mother'.",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 154.30092552749508,
+        "y0": 13051.064618121354,
+        "x1": 607.1115499449213,
+        "y1": 13387.874648879317
+      },
+      "coverBox": {
+        "x0": 152,
+        "y0": 13090,
+        "x1": 568,
+        "y1": 13410
+      },
+      "translationBox": {
+        "x0": 141.6,
+        "y0": 13106,
+        "x1": 578.4,
+        "y1": 13394
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "사회활동의\n편의를 위해\n'누나'를 '어머니'로\n바꿨군요.",
+      "preview": "사회활동의",
+      "text_bbox": {
+        "x0": 140,
+        "y0": 13090,
+        "x1": 620,
+        "y1": 13450
+      },
+      "text_lines": [
+        "사회활동의",
+        "편의를 위해",
+        "'누나'를 '어머니'로",
+        "바꿨군요."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "vertical",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      },
+      "fontFamily": "Comic Sans MS",
+      "fontSize": 30,
+      "color": "#1c1c1c"
+    },
+    {
+      "id": "manual_1783005801334",
+      "bbox": {
+        "x0": 139.92488592432946,
+        "y0": 12901.404259718307,
+        "x1": 151.68063760208958,
+        "y1": 12932.81965707286
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783006145742",
+      "bbox": {
+        "x0": 253.90516409149888,
+        "y0": 5631.059443304317,
+        "x1": 264.213497417624,
+        "y1": 5669.250849899569
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783006406127",
+      "bbox": {
+        "x0": 518.1017719440254,
+        "y0": 5240.594383934874,
+        "x1": 535.3385143003117,
+        "y1": 5356.8588237245685
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783006432906",
+      "bbox": {
+        "x0": 519.453607577314,
+        "y0": 9799.709907203482,
+        "x1": 546.6608661721789,
+        "y1": 9911.74921599926
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783154346639",
+      "bbox": {
+        "x0": 551.282470703125,
+        "y0": 5779.009948730469,
+        "x1": 564.6825561523438,
+        "y1": 5829.8099365234375
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783154415413",
+      "bbox": {
+        "x0": 632.71101652739,
+        "y0": 7289.502485955041,
+        "x1": 653.4908754759543,
+        "y1": 7343.230507436777
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    }
+  ],
+  "pipeline": {
+    "ocrCompleted": false,
+    "translationCompleted": false,
+    "cleanCompleted": false
+  },
+  "camera": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "uiState": {
+    "selectedBubbleId": 1783003998064,
+    "isSidebarExpanded": true,
+    "isLeftSidebarExpanded": true
+  }
+}

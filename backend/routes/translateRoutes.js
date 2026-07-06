@@ -1,0 +1,214 @@
+import { Router } from 'express';
+import { callGrok } from '../services/grokService.js';
+import { callOpenRouter } from '../services/openRouterService.js';
+import { callOllama } from '../services/ollamaService.js';
+
+const router = Router();
+
+router.post('/translate', async (req, res) => {
+  const { prompt, engine, ollamaModel, taskType, systemPrompt } = req.body;
+  if (!prompt) return res.status(400).json({ error: 'Prompt is required' });
+
+  if (engine === 'grok') {
+    try {
+      const messages = [];
+      if (systemPrompt) messages.push({ role: 'system', content: systemPrompt });
+      messages.push({ role: 'user', content: prompt });
+
+      const model = taskType === 'page_polish' ? 'grok-3-mini-fast' : 'grok-3-mini-fast';
+      const result = await callGrok(messages, {
+        model,
+        temperature: taskType === 'page_polish' ? 0.2 : 0.3,
+        maxTokens: taskType === 'page_polish' ? 8192 : 2048
+      });
+
+      return res.json({ translatedText: result });
+    } catch (err) {
+      console.error('[TranslateRoutes] Grok Error:', err.message);
+      return res.status(502).json({ error: err.message, taskType });
+    }
+  }
+
+  if (engine === 'openrouter') {
+    try {
+      const messages = [];
+      if (systemPrompt) messages.push({ role: 'system', content: systemPrompt });
+      messages.push({ role: 'user', content: prompt });
+
+      const model = req.body.openrouterModel || process.env.GROK_TEXT_MODEL || 'x-ai/grok-4.3';
+      const result = await callOpenRouter(messages, {
+        model,
+        reasoningEffort: req.body.openrouterReasoning,
+        temperature: taskType === 'page_polish' ? 0.2 : 0.3,
+        maxTokens: taskType === 'page_polish' ? 8192 : 2048
+      });
+
+      return res.json({ translatedText: result });
+    } catch (err) {
+      console.error('[TranslateRoutes] OpenRouter Error:', err.message);
+      return res.status(502).json({ error: err.message, taskType });
+    }
+  }
+
+  if (engine === 'ollama') {
+    try {
+      const result = await callOllama(prompt, {
+        model: ollamaModel,
+        taskType,
+        options: req.body.options
+      });
+      return res.json({ translatedText: result });
+    } catch (error) {
+      console.error('[TranslateRoutes] Ollama Error:', error.message);
+      return res.status(500).json({ error: error.message, taskType });
+    }
+  }
+
+  return res.status(400).json({ error: `Unknown engine: ${engine}. Use 'grok', 'openrouter', or 'ollama'.` });
+});
+
+router.post('/translate/batch', async (req, res) => {
+  const { prompt, engine, ollamaModel, systemPrompt } = req.body;
+  if (!prompt) return res.status(400).json({ error: 'Prompt is required' });
+
+  if (engine === 'grok') {
+    try {
+      const messages = [];
+      if (systemPrompt) messages.push({ role: 'system', content: systemPrompt });
+      messages.push({ role: 'user', content: prompt });
+
+      const result = await callGrok(messages, {
+        model: 'grok-3-mini-fast',
+        temperature: 0.2,
+        maxTokens: 8192
+      });
+
+      return res.json({ translatedText: result });
+    } catch (err) {
+      console.error('[TranslateRoutes] Grok Error:', err.message);
+      return res.status(502).json({ error: err.message, taskType: 'batch_translate' });
+    }
+  }
+
+  if (engine === 'openrouter') {
+    try {
+      const messages = [];
+      if (systemPrompt) messages.push({ role: 'system', content: systemPrompt });
+      messages.push({ role: 'user', content: prompt });
+
+      const model = req.body.openrouterModel || process.env.GROK_TEXT_MODEL || 'x-ai/grok-4.3';
+      const result = await callOpenRouter(messages, {
+        model,
+        reasoningEffort: req.body.openrouterReasoning,
+        temperature: 0.2,
+        maxTokens: 8192
+      });
+
+      return res.json({ translatedText: result });
+    } catch (err) {
+      console.error('[TranslateRoutes] OpenRouter Error:', err.message);
+      return res.status(502).json({ error: err.message, taskType: 'batch_translate' });
+    }
+  }
+
+  if (engine === 'ollama') {
+    try {
+      const result = await callOllama(prompt, {
+        model: ollamaModel,
+        taskType: 'batch_translate',
+        options: req.body.options
+      });
+      return res.json({ translatedText: result });
+    } catch (error) {
+      console.error('[TranslateRoutes] Ollama Error:', error.message);
+      return res.status(500).json({ error: error.message, taskType: 'batch_translate' });
+    }
+  }
+
+  return res.status(400).json({ error: `Unknown engine: ${engine}. Use 'grok', 'openrouter', or 'ollama'.` });
+});
+
+router.post('/context/summarize', async (req, res) => {
+  const { previousTranslations, existingContext } = req.body;
+  if (!previousTranslations || previousTranslations.length === 0) {
+    return res.json({ context: existingContext || '' });
+  }
+
+  try {
+    const systemPrompt = `You are a manga/manhwa context tracker.
+Given the translated dialogue from previous pages, produce a CONCISE context summary.
+
+Your summary must include:
+1. CHARACTER REGISTRY: List each character mentioned with their key traits, speech patterns, and relationships
+2. CURRENT SITUATION: What is happening in the story right now (2-3 sentences max)
+3. IMPORTANT TERMS: Any proper nouns, locations, or special terms used
+4. TONE: The overall mood/genre (e.g., action, romance, comedy, drama)
+
+Keep the TOTAL summary under 300 words. Be factual, not interpretive.
+If a previous context exists, UPDATE it rather than replacing it entirely.`;
+
+    const dialogueText = previousTranslations
+      .map((page, i) => `--- Page ${i + 1} ---\n${page}`)
+      .join('\n\n');
+
+    let userPrompt = `Here is the translated dialogue from previous pages:\n\n${dialogueText}`;
+    if (existingContext) {
+      userPrompt += `\n\nPrevious context summary to update:\n${existingContext}`;
+    }
+    userPrompt += '\n\nProduce an updated context summary.';
+
+    const result = await callGrok(
+      [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }],
+      { model: 'grok-3-mini-fast', temperature: 0.2, maxTokens: 1024 }
+    );
+
+    return res.json({ context: result });
+  } catch (err) {
+    console.error('[TranslateRoutes] Context Error:', err.message);
+    return res.json({ context: existingContext || '', error: err.message });
+  }
+});
+
+router.post('/translate/chapter', async (req, res) => {
+  const { chapterData, engine, systemPrompt } = req.body;
+  if (!chapterData) return res.status(400).json({ error: 'Chapter data is required' });
+
+  const prompt = `Please translate the following manga chapter. Maintain strict character consistency, terminology, and stylistic tone across all pages.
+You must return the exact same JSON structure, modifying ONLY the "translatedText" fields. Do not alter any IDs or add markdown formatting outside of the JSON block.
+
+Chapter JSON:
+${JSON.stringify(chapterData, null, 2)}`;
+
+  const messages = [];
+  if (systemPrompt) messages.push({ role: 'system', content: systemPrompt });
+  messages.push({ role: 'user', content: prompt });
+
+  try {
+    let result = '';
+    
+    if (engine === 'grok') {
+      result = await callGrok(messages, {
+        model: 'grok-3-mini-fast',
+        temperature: 0.2,
+        maxTokens: 8192
+      });
+    } else if (engine === 'openrouter') {
+      const model = req.body.openrouterModel || process.env.GROK_TEXT_MODEL || 'x-ai/grok-4.3';
+      result = await callOpenRouter(messages, {
+        model,
+        reasoningEffort: req.body.openrouterReasoning,
+        temperature: 0.2,
+        maxTokens: 8192
+      });
+    } else {
+      return res.status(400).json({ error: `Unknown engine: ${engine} for chapter translation.` });
+    }
+
+    return res.json({ translatedText: result });
+  } catch (err) {
+    console.error('[TranslateRoutes] Chapter Translate Error:', err.message);
+    return res.status(502).json({ error: err.message, taskType: 'chapter_translate' });
+  }
+});
+
+export default router;

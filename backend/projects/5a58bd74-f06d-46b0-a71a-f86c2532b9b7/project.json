@@ -1,0 +1,12 @@
+{
+  "id": "5a58bd74-f06d-46b0-a71a-f86c2532b9b7",
+  "name": "E2E Screenshot Test",
+  "createdAt": "2026-07-01T08:36:23.300Z",
+  "updatedAt": "2026-07-01T08:36:24.642Z",
+  "pages": [
+    "page001"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 1,
+  "totalBubbles": 0
+}

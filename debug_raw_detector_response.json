@@ -1,0 +1,36 @@
+{
+  "regions": [
+    {
+      "x": 120,
+      "y": 580,
+      "width": 280,
+      "height": 160,
+      "type": "speech",
+      "preview": "폐하께서"
+    },
+    {
+      "x": 680,
+      "y": 620,
+      "width": 120,
+      "height": 90,
+      "type": "speech",
+      "preview": "네."
+    },
+    {
+      "x": 820,
+      "y": 720,
+      "width": 90,
+      "height": 70,
+      "type": "sfx",
+      "preview": "즈득"
+    },
+    {
+      "x": 140,
+      "y": 920,
+      "width": 520,
+      "height": 130,
+      "type": "speech",
+      "preview": "조회가 끝나자마자"
+    }
+  ]
+}

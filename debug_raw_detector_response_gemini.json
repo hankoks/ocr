@@ -1,0 +1,167 @@
+{
+  "regions": [
+    {
+      "x": 860,
+      "y": 490,
+      "width": 250,
+      "height": 150,
+      "text_bbox": {
+        "x": 880,
+        "y": 550,
+        "width": 220,
+        "height": 100
+      },
+      "type": "speech",
+      "text": "그거면 됐어요.",
+      "text_lines": [
+        "그거면 됐어요."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal",
+      "preview": "그거면"
+    },
+    {
+      "x": 35,
+      "y": 1020,
+      "width": 200,
+      "height": 200,
+      "text_bbox": {
+        "x": 50,
+        "y": 1050,
+        "width": 180,
+        "height": 150
+      },
+      "type": "speech",
+      "text": "형이 싫다고 해도",
+      "text_lines": [
+        "형이",
+        "싫다고 해도"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal",
+      "preview": "형이"
+    },
+    {
+      "x": 1150,
+      "y": 1150,
+      "width": 250,
+      "height": 150,
+      "text_bbox": {
+        "x": 1170,
+        "y": 1170,
+        "width": 230,
+        "height": 130
+      },
+      "type": "sfx",
+      "text": "츄음",
+      "text_lines": [
+        "츄음"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "츄음"
+    },
+    {
+      "x": 1950,
+      "y": 1000,
+      "width": 300,
+      "height": 200,
+      "text_bbox": {
+        "x": 1970,
+        "y": 1020,
+        "width": 280,
+        "height": 180
+      },
+      "type": "speech",
+      "text": "이제 안 놔줄 거예요.",
+      "text_lines": [
+        "이제",
+        "안 놔줄 거예요."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal",
+      "preview": "이제"
+    },
+    {
+      "x": 1200,
+      "y": 1750,
+      "width": 150,
+      "height": 150,
+      "text_bbox": {
+        "x": 1220,
+        "y": 1770,
+        "width": 130,
+        "height": 130
+      },
+      "type": "sfx",
+      "text": "항아",
+      "text_lines": [
+        "항아"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "항아"
+    },
+    {
+      "x": 1950,
+      "y": 1550,
+      "width": 300,
+      "height": 150,
+      "text_bbox": {
+        "x": 1970,
+        "y": 1570,
+        "width": 280,
+        "height": 130
+      },
+      "type": "speech",
+      "text": ".....",
+      "text_lines": [
+        "....."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "....."
+    },
+    {
+      "x": 1150,
+      "y": 2000,
+      "width": 100,
+      "height": 200,
+      "text_bbox": {
+        "x": 1170,
+        "y": 2020,
+        "width": 80,
+        "height": 180
+      },
+      "type": "sfx",
+      "text": "슥",
+      "text_lines": [
+        "슥"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "슥"
+    },
+    {
+      "x": 1150,
+      "y": 2250,
+      "width": 250,
+      "height": 150,
+      "text_bbox": {
+        "x": 1170,
+        "y": 2270,
+        "width": 230,
+        "height": 130
+      },
+      "type": "speech",
+      "text": "...그래.",
+      "text_lines": [
+        "...그래."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal",
+      "preview": "...그래."
+    }
+  ],
+  "detection_time_ms": 87209
+}

@@ -1,0 +1,13 @@
+{
+  "id": "87cc65ce-ab3a-4c57-9961-a19dbfacb960",
+  "name": "Project 87cc65",
+  "createdAt": "2026-07-01T08:42:11.286Z",
+  "updatedAt": "2026-07-01T08:42:11.340Z",
+  "pages": [
+    "page001",
+    "page002"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 2,
+  "totalBubbles": 0
+}

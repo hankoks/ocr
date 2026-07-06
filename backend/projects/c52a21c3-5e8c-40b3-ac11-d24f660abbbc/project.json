@@ -1,0 +1,13 @@
+{
+  "id": "c52a21c3-5e8c-40b3-ac11-d24f660abbbc",
+  "name": "lensocr_composite_1777991543321.png",
+  "createdAt": "2026-07-02T16:38:59.685Z",
+  "updatedAt": "2026-07-02T16:55:39.995Z",
+  "pages": [
+    "page001",
+    "page002"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 2,
+  "totalBubbles": 0
+}

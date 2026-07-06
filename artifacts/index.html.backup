@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LensOCR — Intelligent Text Extraction</title>
+    <meta name="description" content="Extract text from images instantly with AI-powered OCR. Upload any image and get accurate text extraction in seconds." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="stylesheet" href="/src/style.css">
+    <link rel="stylesheet" href="/src/fonts.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- React Migration Mount Point -->
+      <div id="react-root"></div>
+
+      <!-- Main Working Area -->
+      <main class="main-content" style="display: none;" id="legacy-main-content">
+
+
+        <!-- Processing Panel (hidden by default) -->
+        <div id="processing-panel" class="processing-panel hidden">
+          <div class="results-grid">
+            <!-- Image Preview Column -->
+            <div class="preview-column">
+              <div class="panel-card">
+                <div class="panel-card-header">
+                  <div class="panel-card-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                      <circle cx="8.5" cy="8.5" r="1.5"/>
+                      <polyline points="21 15 16 10 5 21"/>
+                    </svg>
+                    <span>Image Preview</span>
+                  </div>
+                  <div class="preview-actions">
+                    <div class="zoom-controls">
+                      <button id="btn-zoom-out" class="btn-zoom" title="Zoom Out">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                      </button>
+                      <span id="zoom-display">100%</span>
+                      <button id="btn-zoom-in" class="btn-zoom" title="Zoom In">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                      </button>
+                      <button id="btn-zoom-reset" class="btn-zoom" title="Reset Zoom">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                      </button>
+                    </div>
+                    <div class="header-divider"></div>
+                    <button id="btn-toggle-clean" class="btn-ghost hidden" title="Toggle between Original and Clean image" style="color: var(--accent-primary);">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      <span>Show Original</span>
+                    </button>
+                    <button id="btn-upload-clean" class="btn-ghost" title="Upload a cleaned version of this page without resetting OCR">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                      </svg>
+                      Upload Clean
+                    </button>
+                    <input type="file" id="clean-file-input" accept="image/*" style="display: none;" />
+                    <button id="btn-new-image" class="btn-ghost" title="Upload new image">
+                  </div>
+                </div>
+                <div class="image-preview-wrapper" id="image-preview-wrapper">
+                  <div class="image-preview-container" id="image-preview-container">
+                    <img id="image-preview" alt="Uploaded image preview" />
+                    <!-- React Portal for Bubbles and Canvas Interactions -->
+                    <div id="react-canvas-portal" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 20;"></div>
+                    <!-- Draggable Text Overlay Container -->
+                    <div id="text-overlay-container" class="text-overlay-container hidden"></div>
+                    <!-- Cut Lines Overlay Container -->
+                    <div id="cut-lines-container" class="cut-lines-container"></div>
+                    <!-- Manual Bubble Drawing Container -->
+                    <div id="manual-bubble-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: crosshair; display: none; z-index: 10;"></div>
+                  </div>
+                </div>
+                <div class="image-meta" id="image-meta"></div>
+                <!-- Batch: Page Navigation Strip -->
+                <div id="page-nav-strip" class="page-nav-strip hidden">
+                  <div class="page-nav-header">
+                    <button id="btn-page-prev" class="btn-zoom" title="Previous Page" disabled>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <span id="page-nav-label" class="page-nav-label">Page 1 / 1</span>
+                    <button id="btn-page-next" class="btn-zoom" title="Next Page" disabled>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                  </div>
+                  <div id="page-thumbnails" class="page-thumbnails"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Results Column -->
+            <div class="results-column workflow-stepper">
+              
+              <!-- React Portal Mount Point for OCR Controls -->
+              <div id="ocr-controls-react-portal"></div>
+
+              <!-- STEP 1: Image & OCR (Legacy - hidden when React takes over) -->
+              <div id="ocr-controls-card" class="panel-card step-card active" style="display: none;">
+                <div class="panel-card-header step-header">
+                  <div class="step-title-group">
+                    <span class="step-number">1</span>
+                    <span class="step-title-text">Image & OCR</span>
+                  </div>
+                </div>
+                <div class="step-body ocr-controls-body" id="step-1-body">
+                  <div id="long-image-hint" class="long-image-hint hidden">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>Long webtoon detected. Manual Cut Lines OCR is recommended for better results.</span>
+                  </div>
+                  <div class="ocr-mode-selector" style="margin-bottom: var(--space-md);">
+                    <label class="selector-label">OCR Source</label>
+                    <div class="ocr-mode-options">
+                      <label class="ocr-mode-option">
+                        <input type="radio" name="ocr_source" id="ocr-source-local" value="local" checked />
+                        <span>Local OCR</span>
+                      </label>
+                      <label class="ocr-mode-option">
+                        <input type="radio" name="ocr_source" id="ocr-source-grok" value="grok" />
+                        <span>Grok Vision</span>
+                      </label>
+                      <label class="ocr-mode-option">
+                        <input type="radio" name="ocr_source" id="ocr-source-torii" value="torii" />
+                        <span>Torii OCR</span>
+                      </label>
+                      <label class="ocr-mode-option">
+                        <input type="radio" name="ocr_source" id="ocr-source-hybrid" value="hybrid" />
+                        <span>Hybrid</span>
+                      </label>
+                    </div>
+                  </div>
+                  <!-- Auto Inpaint Toggle -->
+                  <div class="ocr-mode-selector" style="margin-bottom: var(--space-md);">
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-secondary); cursor: pointer;">
+                      <input type="checkbox" id="auto-inpaint-toggle" checked style="accent-color: var(--accent-primary);" />
+                      Auto-clean after OCR (Torii AI inpainting)
+                    </label>
+                  </div>
+                  <div class="ocr-mode-selector">
+                    <label class="selector-label">OCR Mode</label>
+                    <div class="ocr-mode-options">
+                      <label class="ocr-mode-option">
+                        <input type="radio" name="ocr_mode" id="ocr-mode-auto" value="auto" checked />
+                        <span>Auto OCR</span>
+                      </label>
+                      <label class="ocr-mode-option">
+                        <input type="radio" name="ocr_mode" id="ocr-mode-manual" value="manual" />
+                        <span>Manual Cut Lines</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div id="cut-line-controls" class="cut-line-controls hidden">
+                    <div class="cut-line-buttons">
+                      <button id="btn-add-cut-line" class="btn-ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Cut Line</button>
+                      <button id="btn-clear-cut-lines" class="btn-ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Clear All</button>
+                    </div>
+                    <div id="cut-line-count" class="cut-line-count">No cut lines added</div>
+                  </div>
+                  <div id="language-card" class="ocr-mode-selector" style="margin-top: var(--space-md); margin-bottom: var(--space-md);">
+                    <label class="selector-label">OCR Language</label>
+                    <select id="language-select" class="engine-select">
+                      <option value="kor" selected>Korean</option>
+                      <option value="jpn">Japanese</option>
+                      <option value="chi_sim">Chinese (Simplified)</option>
+                      <option value="chi_tra">Chinese (Traditional)</option>
+                    </select>
+                  </div>
+
+                  <button id="btn-run-ocr" class="btn-translate">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <span id="run-ocr-btn-text">Run OCR</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Batch Progress Dashboard -->
+              <div id="batch-dashboard" class="panel-card batch-dashboard hidden">
+                <div class="panel-card-header">
+                  <div class="panel-card-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    <span>Batch Processing</span>
+                  </div>
+                  <div style="display: flex; gap: 6px; align-items: center;">
+                    <span id="batch-progress-percent" class="progress-percent">0%</span>
+                  </div>
+                </div>
+                <div class="progress-bar-track">
+                  <div id="batch-progress-bar" class="progress-bar-fill"></div>
+                </div>
+                <div class="batch-stats" id="batch-stats">
+                  <div class="batch-stat"><span class="batch-stat-value" id="batch-stat-done">0</span><span class="batch-stat-label">Done</span></div>
+                  <div class="batch-stat"><span class="batch-stat-value" id="batch-stat-active">0</span><span class="batch-stat-label">Active</span></div>
+                  <div class="batch-stat"><span class="batch-stat-value" id="batch-stat-pending">0</span><span class="batch-stat-label">Pending</span></div>
+                  <div class="batch-stat"><span class="batch-stat-value" id="batch-stat-failed" style="color: var(--error);">0</span><span class="batch-stat-label">Failed</span></div>
+                </div>
+                <p id="batch-status" class="progress-status">Ready to process...</p>
+                <div class="batch-controls" style="display: flex; gap: 6px; margin-top: 8px;">
+                  <button id="btn-batch-start" class="btn-translate" style="flex: 1; padding: 8px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <span id="batch-start-text">Run Batch OCR</span>
+                  </button>
+                  <button id="btn-batch-pause" class="btn-ghost" style="padding: 8px 12px;" disabled>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                  </button>
+                  <button id="btn-batch-retry" class="btn-ghost" style="padding: 8px 12px; color: var(--error);" disabled title="Retry failed pages">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Progress Card (single-image mode) -->
+              <div id="progress-card" class="panel-card progress-card">
+                <div class="panel-card-header">
+                  <div class="panel-card-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    </svg>
+                    <span>Processing</span>
+                  </div>
+                  <span id="progress-percent" class="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar-track">
+                  <div id="progress-bar" class="progress-bar-fill"></div>
+                </div>
+                <p id="progress-status" class="progress-status">Initializing OCR engine...</p>
+              </div>
+
+              <!-- STEP 2: Review Source Text (React Portal) -->
+              <div id="results-react-portal"></div>
+
+              <!-- STEP 3: Translate -->
+              <div id="translate-card" class="panel-card step-card disabled">
+                <div class="panel-card-header step-header">
+                  <div class="step-title-group">
+                    <span class="step-number">3</span>
+                    <span class="step-title-text">Translate</span>
+                  </div>
+                </div>
+                <div class="step-empty-state" id="step-3-empty">
+                  Review OCR text before translating.
+                </div>
+                <div class="translate-body step-body hidden" id="step-3-body">
+                  <!-- Translation Summary Panel -->
+                  <div id="translation-summary-panel" class="translation-summary-panel">
+                    <div class="summary-item">
+                      <span class="summary-label">Total Bubbles</span>
+                      <span class="summary-value" id="summary-total">0</span>
+                    </div>
+                    <div class="summary-item">
+                      <span class="summary-label">Eligible</span>
+                      <span class="summary-value" id="summary-eligible">0</span>
+                    </div>
+                    <div class="summary-item">
+                      <span class="summary-label">Torii Drafts</span>
+                      <span class="summary-value" id="summary-torii">0</span>
+                    </div>
+                    <div class="summary-item">
+                      <span class="summary-label">Translated</span>
+                      <span class="summary-value" id="summary-translated">0</span>
+                    </div>
+                    <div class="summary-item">
+                      <span class="summary-label">Missing</span>
+                      <span class="summary-value" id="summary-missing" style="color: var(--error);">0</span>
+                    </div>
+                  </div>
+
+                  <!-- React Portal Mount Point for Translate Settings -->
+                  <div id="translate-react-portal"></div>
+
+                  <div class="translation-settings-section" style="display: none;">
+                    <h4 class="section-title">Translation Settings</h4>
+                    <div class="overlay-controls-grid" style="margin-bottom: 12px; grid-template-columns: 1fr 1fr;">
+                      <div class="translate-field">
+                        <label for="translate-engine" class="selector-label">Engine</label>
+                        <select id="translate-engine" class="language-select">
+                          <option value="grok" selected>Grok (xAI)</option>
+                          <option value="openrouter">OpenRouter</option>
+                          <option value="ollama">Ollama (Local)</option>
+                        </select>
+                      </div>
+                      <div id="grok-status-container" class="translate-field">
+                        <div id="grok-status-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #ccc; display: inline-block; margin-right: 6px;"></div>
+                        <span id="grok-status-text" style="font-size: 0.72rem; color: rgba(255,255,255,0.7);">Checking...</span>
+                      </div>
+                      <div id="ollama-status-container" class="translate-field" style="display: none;">
+                        <div id="ollama-status-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #ccc; display: inline-block; margin-right: 6px;"></div>
+                        <span id="ollama-status-text" style="font-size: 0.72rem; color: rgba(255,255,255,0.7);">Checking...</span>
+                      </div>
+                      <div id="openrouter-status-container" class="translate-field" style="display: none;">
+                        <div id="openrouter-status-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #ccc; display: inline-block; margin-right: 6px;"></div>
+                        <span id="openrouter-status-text" style="font-size: 0.72rem; color: rgba(255,255,255,0.7);">Checking...</span>
+                      </div>
+                      <div id="ollama-model-field" class="translate-field" style="display: none;">
+                        <label for="ollama-model" class="selector-label">Ollama Model</label>
+                        <input type="text" id="ollama-model" class="language-select" value="llama3" placeholder="e.g. llama3" style="width: 100%; box-sizing: border-box;" />
+                      </div>
+                      <div id="openrouter-model-field" class="translate-field" style="display: none;">
+                        <label for="openrouter-model" class="selector-label">OpenRouter Model</label>
+                        <input type="text" id="openrouter-model" class="language-select" value="x-ai/grok-4.20" placeholder="e.g. x-ai/grok-4.20" style="width: 100%; box-sizing: border-box;" />
+                      </div>
+                      <div id="openrouter-reasoning-field" class="translate-field" style="display: none; margin-top: 12px; grid-column: 1 / -1;">
+                        <label for="openrouter-reasoning" class="selector-label">Reasoning Effort</label>
+                        <select id="openrouter-reasoning" class="language-select">
+                          <option value="none">None (Disabled)</option>
+                          <option value="low" selected>Low</option>
+                          <option value="medium">Medium</option>
+                          <option value="high">High</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <!-- Ollama Context Mode Settings (New) -->
+                    <div id="ollama-context-settings" class="translation-settings-section" style="display: none; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 12px; margin-top: 0;">
+                      <div class="translate-field" style="margin-bottom: 12px;">
+                        <label for="ollama-context-mode" class="selector-label">Ollama Context Mode</label>
+                        <select id="ollama-context-mode" class="language-select">
+                          <option value="none">None</option>
+                          <option value="nearby" selected>Nearby bubbles</option>
+                        </select>
+                      </div>
+
+                      <div id="ollama-nearby-controls">
+                        <div class="overlay-controls-grid" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                          <div class="translate-field">
+                            <label for="ollama-prev-count" class="selector-label">Prev. Bubbles</label>
+                            <input type="number" id="ollama-prev-count" class="language-select" value="2" min="0" max="5" style="width: 100%; box-sizing: border-box;" />
+                          </div>
+                          <div class="translate-field">
+                            <label for="ollama-next-count" class="selector-label">Next. Bubbles</label>
+                            <input type="number" id="ollama-next-count" class="language-select" value="2" min="0" max="5" style="width: 100%; box-sizing: border-box;" />
+                          </div>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                          <label style="display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: var(--text-secondary); cursor: pointer;">
+                            <input type="checkbox" id="ollama-use-torii-draft" checked style="accent-color: var(--accent-primary);" />
+                            Use Torii draft as reference
+                          </label>
+                          <label style="display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: var(--text-secondary); cursor: pointer;">
+                            <input type="checkbox" id="ollama-use-accepted-translations" checked style="accent-color: var(--accent-primary);" />
+                            Use previous accepted translations
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="translate-controls">
+                      <div class="translate-field">
+                        <label for="translate-target" class="selector-label">Translate to</label>
+                        <select id="translate-target" class="language-select">
+                          <option value="English">English</option>
+                          <option value="Arabic" selected>Arabic</option>
+                          <option value="French">French</option>
+                          <option value="German">German</option>
+                          <option value="Japanese">Japanese</option>
+                          <option value="Korean">Korean</option>
+                          <option value="Spanish">Spanish</option>
+                        </select>
+                      </div>
+                      <div class="ocr-review-translate-opt">
+                        <label style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-secondary); cursor: pointer;">
+                          <input type="checkbox" id="translate-needs-review" style="accent-color: var(--accent-primary);" />
+                          Incl. Needs Review
+                        </label>
+                      </div>
+                    </div>
+                    <button id="btn-translate" class="btn-translate" style="margin-top: 12px; width: 100%;">
+                      <svg id="translate-icon-send" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"/>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                      </svg>
+                      <div id="translate-spinner" class="translate-spinner hidden"></div>
+                      <span id="translate-btn-text">Run Translation for Eligible Bubbles</span>
+                    </button>
+                    <button id="btn-polish-all" class="btn-ghost" style="margin-top: 8px; width: 100%; border-color: rgba(120,87,255,0.3); color: #a18aff; background: rgba(120,87,255,0.05);">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                      </svg>
+                      <span id="btn-polish-all-text">Polish Full Page</span>
+                    </button>
+                    
+                    <div class="polish-mode-selector" style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; background: rgba(255,255,255,0.03); border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                      <div style="display: flex; align-items: center; gap: 8px;">
+                        <label for="polish-mode" class="selector-label" style="margin:0; font-size: 0.75rem;">Polish Mode</label>
+                        <select id="polish-mode" class="language-select" style="width: auto; padding: 2px 8px; font-size: 0.75rem;">
+                          <option value="bubble">Bubble</option>
+                          <option value="page" selected>Page / Scene</option>
+                        </select>
+                      </div>
+                      <div id="page-polish-options" style="display: flex; gap: 12px; align-items: center;">
+                        <label style="display: flex; align-items: center; gap: 4px; font-size: 0.65rem; color: var(--text-secondary); cursor: pointer;">
+                          <input type="checkbox" id="page-polish-use-korean" style="accent-color: var(--accent-primary);" />
+                          Use Korean
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 4px; font-size: 0.65rem; color: var(--text-secondary); cursor: pointer;">
+                          <input type="checkbox" id="page-polish-use-drafts" style="accent-color: var(--accent-primary);" />
+                          Include drafts
+                        </label>
+                      </div>
+                      <button id="btn-apply-all-polish" class="btn-ghost" style="padding: 4px 10px; font-size: 0.7rem; color: var(--accent-primary); border-color: var(--accent-primary); display: none;">
+                        Apply All Page Polish
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="glossary-panel" style="margin-top: 12px; border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; background: rgba(255,255,255,0.02);">
+                    <div id="glossary-header" style="padding: 8px 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.03);">
+                      <div style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600; color: var(--accent-primary);">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        Glossary / Protected Terms
+                      </div>
+                      <svg id="glossary-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform 0.2s;"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div id="glossary-body" class="hidden" style="padding: 12px;">
+                      <div id="glossary-list" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; max-height: 200px; overflow-y: auto; padding-right: 4px;">
+                        <!-- Terms will be injected here -->
+                      </div>
+                      <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                        <button id="btn-add-glossary-term" class="btn-ghost" style="flex: 1; font-size: 0.7rem; padding: 4px 8px;">+ Add Term</button>
+                        <button id="btn-export-glossary" class="btn-ghost" style="font-size: 0.7rem; padding: 4px 8px;">Export JSON</button>
+                        <button id="btn-import-glossary" class="btn-ghost" style="font-size: 0.7rem; padding: 4px 8px;">Import JSON</button>
+                        <input type="file" id="glossary-import-input" accept=".json" hidden />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Translation Workspace Area -->
+                  <div id="translation-workspace-area" class="translation-workspace-area">
+                    <div class="section-header">
+                      <h4 class="section-title">Translation Workspace</h4>
+                      <div class="workspace-actions">
+                        <button id="btn-copy-translation" class="btn-action" title="Copy all final translations">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                          </svg>
+                          <span>Copy All</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div id="translation-workspace-list" class="translation-workspace-list">
+                      <!-- Cards will be injected here -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 4: Clean & Typeset -->
+              <div id="overlay-card" class="panel-card step-card disabled">
+                <div class="panel-card-header step-header">
+                  <div class="step-title-group">
+                    <span class="step-number">4</span>
+                    <span class="step-title-text">Clean & Typeset</span>
+                  </div>
+                </div>
+                <div class="step-empty-state" id="step-4-empty">
+                  Apply Torii Auto Clean for clean bubbles.
+                </div>
+                <div class="overlay-body step-body hidden" id="step-4-body">
+                  <div class="overlay-controls-grid">
+                    
+                    <!-- ═══ Cleanup ═══ -->
+                    <div class="overlay-section-title" style="grid-column:1/-1;">Torii Auto Clean</div>
+                    <div class="overlay-field" style="grid-column:1/-1;">
+                      <button id="btn-apply-torii" class="btn-ghost" style="width:100%; justify-content:center; padding:8px; background:linear-gradient(135deg, rgba(120,87,255,0.12), rgba(0,200,150,0.12)); border:1px solid rgba(120,87,255,0.25);">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                        <span id="torii-btn-text">Apply Auto Clean</span>
+                      </button>
+                      <div id="torii-status" style="font-size:0.72rem; color:rgba(255,255,255,0.5); margin-top:4px;"></div>
+                    </div>
+
+                    <!-- ═══ Text Layers Preview ═══ -->
+                    <div class="overlay-section-title" style="grid-column:1/-1; margin-top:6px; display: flex; justify-content: space-between; align-items: center;">
+                      <span>Text Layers Preview</span>
+                      <select id="text-layer-filter" class="language-select" style="width: auto; padding: 2px 6px; font-size: 0.7rem;">
+                        <option value="all">All Layers</option>
+                        <option value="local_ocr">Local OCR</option>
+                        <option value="torii_ocr">Torii OCR</option>
+                        <option value="manual_ocr">Manual OCR</option>
+                        <option value="manual_text">Manual Text</option>
+                        <option value="missing_trans">Missing Translation</option>
+                        <option value="needs_review">Needs Review</option>
+                      </select>
+                    </div>
+                    <div class="overlay-field" style="grid-column:1/-1;">
+                      <div id="text-layers-list" class="text-result-container translation-textarea-container" style="max-height: 250px; padding: var(--space-sm); border: 1px solid var(--border-primary); border-radius: var(--radius-md); background: rgba(0,0,0,0.2);">
+                        <p class="placeholder-text" style="padding: 10px 0; font-size: 0.8rem;">No text layers available.</p>
+                      </div>
+                    </div>
+
+                    <!-- ═══ Preview Mode ═══ -->
+                    <div class="overlay-section-title" style="grid-column:1/-1; margin-top:6px;">Overlay Mode</div>
+                    <div class="overlay-field" style="grid-column:1/-1; display:flex; gap:10px; flex-wrap:wrap;">
+                      <div style="display:flex; align-items:center; gap:5px;">
+                        <input type="radio" name="overlay_mode" id="mode-edit" value="edit" checked />
+                        <label for="mode-edit" class="selector-label" style="margin:0;">Edit</label>
+                      </div>
+                      <div style="display:flex; align-items:center; gap:5px;">
+                        <input type="radio" name="overlay_mode" id="mode-trans" value="translation" />
+                        <label for="mode-trans" class="selector-label" style="margin:0;">Translation Preview</label>
+                      </div>
+                      <div style="display:flex; align-items:center; gap:5px;">
+                        <input type="radio" name="overlay_mode" id="mode-clean" value="clean" />
+                        <label for="mode-clean" class="selector-label" style="margin:0;">Clean Preview</label>
+                      </div>
+                    </div>
+
+                    <!-- ═══ Typography ═══ -->
+                    <div class="overlay-section-title" style="grid-column:1/-1; margin-top:6px;">Typography Tools</div>
+
+                    <div class="overlay-field" style="grid-column:1/-1;">
+                      <label for="overlay-font" class="selector-label">Font Family</label>
+                      <select id="overlay-font" class="language-select">
+                        <optgroup label="── Speech ──">
+                          <option value="CCMightyMouth, 'Comic Sans MS', cursive" selected>Speech — CC Mighty Mouth</option>
+                        </optgroup>
+                        <optgroup label="── Thought ──">
+                          <option value="CCMightyMouth, 'Comic Sans MS', cursive" data-style="italic">Thought — CC Mighty Mouth Italic</option>
+                        </optgroup>
+                        <optgroup label="── Narration ──">
+                          <option value="DomCasualBT, 'Segoe UI', sans-serif">Box — Dom Casual BT</option>
+                          <option value="DomDiagonalBT, 'Segoe UI', sans-serif">Outside — Dom Diagonal BT</option>
+                        </optgroup>
+                        <optgroup label="── Emphasis ──">
+                          <option value="ZapRaygun, Impact, sans-serif">Shouting — Zap Raygun</option>
+                          <option value="KomikaHand, 'Segoe UI', sans-serif">Stress — Komika Hand</option>
+                          <option value="KomikaBoo, 'Segoe UI', sans-serif">Stress — Komika Boo</option>
+                        </optgroup>
+                        <optgroup label="── Special ──">
+                          <option value="HeartWarming, cursive">Happiness — Heart Warming</option>
+                          <option value="ThrowMyHands, cursive">Happiness — Throw My Hands</option>
+                          <option value="CCTimSale, 'Segoe UI', sans-serif">Monsters — CC Tim Sale</option>
+                          <option value="FriendOrFoe, 'Segoe UI', sans-serif">System — Friend or Foe</option>
+                        </optgroup>
+                        <optgroup label="── Sides ──">
+                          <option value="CDXAmraam, 'Segoe UI', sans-serif">Sides — CDX Amraam</option>
+                          <option value="CDXStarstreak, 'Segoe UI', sans-serif">Sides — CDX Starstreak</option>
+                        </optgroup>
+                        <optgroup label="── Generic ──">
+                          <option value="Inter, sans-serif">Inter</option>
+                          <option value="Impact, sans-serif">Impact</option>
+                          <option value="Arial, sans-serif">Arial</option>
+                          <option value="'Comic Sans MS', cursive">Comic Sans</option>
+                        </optgroup>
+                      </select>
+                    </div>
+
+                    <div class="overlay-field">
+                      <label class="selector-label">Font Size</label>
+                      <div style="display:flex; align-items:center; gap:6px;">
+                        <input type="checkbox" id="font-size-auto" checked />
+                        <label for="font-size-auto" class="selector-label" style="margin:0; font-size:0.72rem;">Auto</label>
+                        <input type="range" id="font-size-slider" min="8" max="72" value="18" style="flex:1;" disabled />
+                        <span id="font-size-value" style="font-size:0.72rem; min-width:28px; text-align:right; opacity:0.7;">auto</span>
+                      </div>
+                    </div>
+
+                    <div class="overlay-field">
+                      <label class="selector-label">Text Align</label>
+                      <div style="display:flex; gap:4px;">
+                        <button class="btn-align" data-align="left" title="Left">◀</button>
+                        <button class="btn-align active" data-align="center" title="Center">◆</button>
+                        <button class="btn-align" data-align="right" title="Right">▶</button>
+                      </div>
+                    </div>
+
+                    <div class="overlay-field">
+                      <label class="selector-label">Line Height</label>
+                      <div style="display:flex; align-items:center; gap:6px;">
+                        <input type="range" id="line-height-slider" min="0.8" max="2.0" step="0.05" value="1.1" style="flex:1;" />
+                        <span id="line-height-value" style="font-size:0.72rem; min-width:28px; text-align:right; opacity:0.7;">1.1</span>
+                      </div>
+                    </div>
+
+                    <div class="overlay-field">
+                      <label class="selector-label">Letter Spacing</label>
+                      <div style="display:flex; align-items:center; gap:6px;">
+                        <input type="range" id="letter-spacing-slider" min="-2" max="6" step="0.5" value="0" style="flex:1;" />
+                        <span id="letter-spacing-value" style="font-size:0.72rem; min-width:28px; text-align:right; opacity:0.7;">0px</span>
+                      </div>
+                    </div>
+
+                    <!-- ═══ Style ═══ -->
+                    <div class="overlay-section-title" style="grid-column:1/-1; margin-top:6px;">Style</div>
+
+                    <div class="overlay-field">
+                      <label class="selector-label">Text Color</label>
+                      <input type="color" id="overlay-color" value="#000000" style="width:100%;" />
+                    </div>
+                    <div class="overlay-field">
+                      <label class="selector-label">Outline Color</label>
+                      <input type="color" id="overlay-stroke" value="#ffffff" style="width:100%;" />
+                    </div>
+                    <div class="overlay-field">
+                      <label class="selector-label">Outline Width</label>
+                      <div style="display:flex; align-items:center; gap:6px;">
+                        <input type="range" id="outline-width-slider" min="0" max="6" step="0.5" value="0.5" style="flex:1;" />
+                        <span id="outline-width-value" style="font-size:0.72rem; min-width:28px; text-align:right; opacity:0.7;">0.5px</span>
+                      </div>
+                    </div>
+
+                    <div class="overlay-field" style="display:flex; gap:6px;">
+                      <button id="btn-bold" class="btn-style-toggle" title="Bold">B</button>
+                      <button id="btn-italic" class="btn-style-toggle" title="Italic"><em>I</em></button>
+                    </div>
+
+                    <!-- ═══ Scope ═══ -->
+                    <div class="overlay-section-title" style="grid-column:1/-1; margin-top:6px;">Apply Scope</div>
+                    <div class="overlay-field" style="grid-column:1/-1; display:flex; gap:6px;">
+                      <button id="btn-apply-selected" class="btn-ghost" style="flex:1; justify-content:center; padding:6px; font-size:0.75rem;">Apply to Selected</button>
+                      <button id="btn-apply-all" class="btn-ghost" style="flex:1; justify-content:center; padding:6px; font-size:0.75rem;">Apply to All</button>
+                    </div>
+
+                    <!-- ═══ Actions ═══ -->
+                    <div class="overlay-section-title" style="grid-column:1/-1; margin-top:6px;">Actions</div>
+                    <div class="overlay-field" style="grid-column:1/-1; display:flex; gap:6px;">
+                      <button id="btn-reset-overlay" class="btn-ghost" style="flex:1; justify-content:center; padding:6px; font-size:0.75rem;">Reset Position</button>
+                      <button id="btn-reset-style" class="btn-ghost" style="flex:1; justify-content:center; padding:6px; font-size:0.75rem;">Reset Style</button>
+                    </div>
+
+                    <!-- ═══ Visual Typesetting (Visual Only) ═══ -->
+                    <div class="overlay-section-title" style="grid-column:1/-1; margin-top:6px;">Visual Typesetting</div>
+                    <div class="overlay-field" style="grid-column:1/-1; display:flex; gap:10px; flex-wrap:wrap; align-items: center;">
+                      <button id="btn-add-manual-bubble" class="btn-ghost" style="color: var(--accent-primary); border-color: var(--accent-primary); background: rgba(0, 212, 170, 0.1);">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                        <span>Add Text Bubble</span>
+                      </button>
+                      <select id="manual-bubble-preset" class="language-select" style="max-width: 140px;">
+                        <option value="speech">Speech</option>
+                        <option value="thought">Thought</option>
+                        <option value="box">Box</option>
+                        <option value="shouting">Shouting</option>
+                      </select>
+                      <div id="manual-bubbles-list" style="display:flex; flex-direction:column; gap:6px; width: 100%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 5: Export -->
+              <div id="export-card" class="panel-card step-card disabled">
+                <div class="panel-card-header step-header">
+                  <div class="step-title-group">
+                    <span class="step-number">5</span>
+                    <span class="step-title-text">Export</span>
+                  </div>
+                </div>
+                <div class="step-empty-state" id="step-5-empty">
+                  Preview your final result before export.
+                </div>
+                <div class="export-body step-body hidden" id="step-5-body">
+                  <div style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 12px; display: flex; gap: 8px; align-items: flex-start; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink: 0; margin-top: 2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <span>Export uses Torii cleaned image if available. Extracted text and visual text bubbles will be drawn on top of the original or cleaned image.</span>
+                  </div>
+                  
+                  <div id="quality-report-panel" class="quality-report-panel" style="margin-bottom: 20px;">
+                    <!-- Content will be injected by renderQualityReport -->
+                  </div>
+
+                  <button id="btn-download-composite" class="btn-translate btn-composite">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="7 10 12 15 17 10"/>
+                      <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>Download Image with Text</span>
+                  </button>
+
+                  <div class="project-actions" style="margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; gap: 8px;">
+                    <div style="font-size: 0.75rem; color: var(--text-tertiary); font-weight: 600; letter-spacing: 0.05rem;">PROJECT SESSION</div>
+                    <div style="display: flex; gap: 8px;">
+                      <button id="btn-save-project" class="btn-ghost" style="flex:1; justify-content:center; padding: 10px; font-size: 0.75rem; border: 1px solid rgba(0,212,170,0.2); background: rgba(0,212,170,0.02);">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                        <span>Save Project JSON</span>
+                      </button>
+                      <button id="btn-load-project" class="btn-ghost" style="flex:1; justify-content:center; padding: 10px; font-size: 0.75rem;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <span>Load Project JSON</span>
+                      </button>
+                      <input type="file" id="project-load-input" accept=".json" hidden />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Toast Notification -->
+      <div id="toast" class="toast hidden">
+        <span id="toast-message"></span>
+      </div>
+
+      <!-- Footer -->
+      <footer id="app-footer">
+        <p>All processing happens locally in your browser. Your images never leave your device.</p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

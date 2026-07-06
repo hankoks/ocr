@@ -1,0 +1,22 @@
+[
+  {
+    "x0": 198,
+    "y0": 0,
+    "x1": 590,
+    "y1": 140,
+    "type": "speech",
+    "preview": "가셨다고",
+    "text": "가셨다고 하던걸요.",
+    "text_lines": [
+      "가셨다고 하던걸요."
+    ],
+    "text_alignment": "center",
+    "reading_direction": "horizontal",
+    "text_bbox": {
+      "x0": 250,
+      "y0": 0,
+      "x1": 590,
+      "y1": 30
+    }
+  }
+]

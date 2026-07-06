@@ -1,0 +1,13 @@
+{
+  "id": "bfcadaa1-8025-48e8-8746-2b7708050e03",
+  "name": "Project bfcada",
+  "createdAt": "2026-07-01T08:25:21.847Z",
+  "updatedAt": "2026-07-01T08:25:21.860Z",
+  "pages": [
+    "page001",
+    "page002"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 2,
+  "totalBubbles": 0
+}

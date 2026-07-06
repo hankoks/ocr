@@ -1,0 +1,167 @@
+{
+  "onnx_time_ms": 153818,
+  "qwen_time_ms": 20183,
+  "total_time_ms": 174001,
+  "regions": [
+    {
+      "x0": -3,
+      "y0": 1567,
+      "x1": 387,
+      "y1": 2084,
+      "bubble_bbox": {
+        "x0": -3,
+        "y0": 1567,
+        "x1": 387,
+        "y1": 2084
+      },
+      "text_bbox": {
+        "x0": -3,
+        "y0": 1567,
+        "x1": 387,
+        "y1": 2084
+      },
+      "text": "“신이시\n간절히 바",
+      "text_lines": [
+        "“신이시",
+        "간절히 바"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal",
+      "type": "thought",
+      "preview": "“신이시\n간절히 바",
+      "confidence": 0.8274233341217041
+    },
+    {
+      "x0": 0,
+      "y0": 3195,
+      "x1": 800,
+      "y1": 3674,
+      "bubble_bbox": {
+        "x0": 0,
+        "y0": 3195,
+        "x1": 800,
+        "y1": 3674
+      },
+      "text_bbox": {
+        "x0": 0,
+        "y0": 3195,
+        "x1": 800,
+        "y1": 3674
+      },
+      "text": "저",
+      "text_lines": [
+        "저"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal",
+      "type": "speech",
+      "preview": "저",
+      "confidence": 0.7194194197654724
+    },
+    {
+      "x0": 145,
+      "y0": 5949,
+      "x1": 755,
+      "y1": 6357,
+      "bubble_bbox": {
+        "x0": 145,
+        "y0": 5949,
+        "x1": 755,
+        "y1": 6357
+      },
+      "text_bbox": {
+        "x0": 145,
+        "y0": 5949,
+        "x1": 755,
+        "y1": 6357
+      },
+      "text": "밤그레...",
+      "text_lines": [
+        "밤그레..."
+      ],
+      "text_alignment": "right",
+      "reading_direction": "horizontal",
+      "type": "speech",
+      "preview": "밤그레...",
+      "confidence": 0.6131502389907837
+    },
+    {
+      "x0": -1,
+      "y0": 2557,
+      "x1": 799,
+      "y1": 2845,
+      "bubble_bbox": {
+        "x0": -1,
+        "y0": 2557,
+        "x1": 799,
+        "y1": 2845
+      },
+      "text_bbox": {
+        "x0": -1,
+        "y0": 2557,
+        "x1": 799,
+        "y1": 2845
+      },
+      "text": "[NO_TEXT]",
+      "text_lines": [],
+      "text_alignment": "left",
+      "reading_direction": "horizontal",
+      "type": "text",
+      "preview": "[NO_TEXT]",
+      "confidence": 0.546190619468689
+    },
+    {
+      "x0": 203,
+      "y0": 140,
+      "x1": 605,
+      "y1": 419,
+      "bubble_bbox": {
+        "x0": 203,
+        "y0": 140,
+        "x1": 605,
+        "y1": 419
+      },
+      "text_bbox": {
+        "x0": 203,
+        "y0": 140,
+        "x1": 605,
+        "y1": 419
+      },
+      "text": "인형은 어느 날\n사랑에 빠졌습니다.",
+      "text_lines": [
+        "인형은 어느 날",
+        "사랑에 빠졌습니다."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal",
+      "type": "narration",
+      "preview": "인형은 어느 날\n사랑에 빠졌습니다.",
+      "confidence": 0.5078169703483582
+    },
+    {
+      "x0": 487,
+      "y0": 12153,
+      "x1": 805,
+      "y1": 12468,
+      "bubble_bbox": {
+        "x0": 487,
+        "y0": 12153,
+        "x1": 805,
+        "y1": 12468
+      },
+      "text_bbox": {
+        "x0": 487,
+        "y0": 12153,
+        "x1": 805,
+        "y1": 12468
+      },
+      "text": "[NO_TEXT]",
+      "text_lines": [],
+      "text_alignment": "left",
+      "reading_direction": "horizontal",
+      "type": "text",
+      "preview": "[NO_TEXT]",
+      "confidence": 0.41323110461235046
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "e4cf575b-6385-480d-ad56-3e5c70ed6e73",
+  "name": "project m9wed",
+  "createdAt": "2026-07-02T14:52:18.728Z",
+  "updatedAt": "2026-07-04T08:40:24.153Z",
+  "pages": [
+    "page001",
+    "page002"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 2,
+  "totalBubbles": 0
+}

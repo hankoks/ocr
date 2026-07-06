@@ -1,0 +1,164 @@
+[
+  {
+    "x0": 60,
+    "y0": 1490,
+    "x1": 310,
+    "y1": 1640,
+    "type": "speech",
+    "preview": "그거면",
+    "text": "그거면 됐어요.",
+    "text_lines": [
+      "그거면 됐어요."
+    ],
+    "text_alignment": "left",
+    "reading_direction": "horizontal",
+    "text_bbox": {
+      "x0": 80,
+      "y0": 1550,
+      "x1": 300,
+      "y1": 1650
+    }
+  },
+  {
+    "x0": 35,
+    "y0": 4020,
+    "x1": 235,
+    "y1": 4220,
+    "type": "speech",
+    "preview": "형이",
+    "text": "형이 싫다고 해도",
+    "text_lines": [
+      "형이",
+      "싫다고 해도"
+    ],
+    "text_alignment": "left",
+    "reading_direction": "horizontal",
+    "text_bbox": {
+      "x0": 50,
+      "y0": 4050,
+      "x1": 230,
+      "y1": 4200
+    }
+  },
+  {
+    "x0": 350,
+    "y0": 5150,
+    "x1": 600,
+    "y1": 5300,
+    "type": "sfx",
+    "preview": "츄음",
+    "text": "츄음",
+    "text_lines": [
+      "츄음"
+    ],
+    "text_alignment": "center",
+    "reading_direction": "horizontal",
+    "text_bbox": {
+      "x0": 370,
+      "y0": 5170,
+      "x1": 600,
+      "y1": 5300
+    }
+  },
+  {
+    "x0": 350,
+    "y0": 6000,
+    "x1": 650,
+    "y1": 6200,
+    "type": "speech",
+    "preview": "이제",
+    "text": "이제 안 놔줄 거예요.",
+    "text_lines": [
+      "이제",
+      "안 놔줄 거예요."
+    ],
+    "text_alignment": "left",
+    "reading_direction": "horizontal",
+    "text_bbox": {
+      "x0": 370,
+      "y0": 6020,
+      "x1": 650,
+      "y1": 6200
+    }
+  },
+  {
+    "x0": 400,
+    "y0": 5750,
+    "x1": 550,
+    "y1": 5900,
+    "type": "sfx",
+    "preview": "항아",
+    "text": "항아",
+    "text_lines": [
+      "항아"
+    ],
+    "text_alignment": "center",
+    "reading_direction": "horizontal",
+    "text_bbox": {
+      "x0": 420,
+      "y0": 5770,
+      "x1": 550,
+      "y1": 5900
+    }
+  },
+  {
+    "x0": 350,
+    "y0": 6550,
+    "x1": 650,
+    "y1": 6700,
+    "type": "speech",
+    "preview": ".....",
+    "text": ".....",
+    "text_lines": [
+      "....."
+    ],
+    "text_alignment": "center",
+    "reading_direction": "horizontal",
+    "text_bbox": {
+      "x0": 370,
+      "y0": 6570,
+      "x1": 650,
+      "y1": 6700
+    }
+  },
+  {
+    "x0": 350,
+    "y0": 9000,
+    "x1": 450,
+    "y1": 9200,
+    "type": "sfx",
+    "preview": "슥",
+    "text": "슥",
+    "text_lines": [
+      "슥"
+    ],
+    "text_alignment": "center",
+    "reading_direction": "horizontal",
+    "text_bbox": {
+      "x0": 370,
+      "y0": 9020,
+      "x1": 450,
+      "y1": 9200
+    }
+  },
+  {
+    "x0": 350,
+    "y0": 9250,
+    "x1": 600,
+    "y1": 9400,
+    "type": "speech",
+    "preview": "...그래.",
+    "text": "...그래.",
+    "text_lines": [
+      "...그래."
+    ],
+    "text_alignment": "left",
+    "reading_direction": "horizontal",
+    "text_bbox": {
+      "x0": 370,
+      "y0": 9270,
+      "x1": 600,
+      "y1": 9400
+    }
+  }
+]

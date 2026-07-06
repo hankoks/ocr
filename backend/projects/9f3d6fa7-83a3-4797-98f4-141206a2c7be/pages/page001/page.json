@@ -1,0 +1,117 @@
+{
+  "id": "page001",
+  "originalImage": "original.png",
+  "cleanImage": null,
+  "bubbles": [
+    {
+      "id": 1782879934611,
+      "originalText": "…그런데,\n진짜 아픈 것은\n아니겠지요?",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 165,
+        "y0": 75,
+        "x1": 540,
+        "y1": 395
+      },
+      "coverBox": {
+        "x0": 202.5,
+        "y0": 107,
+        "x1": 502.5,
+        "y1": 363
+      },
+      "translationBox": {
+        "x0": 195,
+        "y0": 119.80000000000001,
+        "x1": 510,
+        "y1": 350.2
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "…그런데,\n진짜 아픈 것은\n아니겠지요?",
+      "preview": "…그런데,",
+      "text_bbox": {
+        "x0": 210,
+        "y0": 140,
+        "x1": 460,
+        "y1": 320
+      },
+      "text_lines": [
+        "…그런데,",
+        "진짜 아픈 것은",
+        "아니겠지요?"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      },
+      "translationManuallyEdited": true,
+      "fontFamily": "Times New Roman",
+      "color": "#fb1818"
+    }
+  ],
+  "pipeline": {
+    "ocrCompleted": false,
+    "translationCompleted": false,
+    "cleanCompleted": false
+  },
+  "camera": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "uiState": {
+    "selectedBubbleId": 1782879934611,
+    "isSidebarExpanded": true,
+    "isLeftSidebarExpanded": true
+  }
+}

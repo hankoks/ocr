@@ -1,0 +1,25 @@
+{
+  "regions": [
+    {
+      "x": 198,
+      "y": 0,
+      "width": 392,
+      "height": 140,
+      "text_bbox": {
+        "x": 250,
+        "y": 0,
+        "width": 340,
+        "height": 30
+      },
+      "type": "speech",
+      "text": "가셨다고 하던걸요.",
+      "text_lines": [
+        "가셨다고 하던걸요."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "가셨다고"
+    }
+  ],
+  "detection_time_ms": 5726
+}

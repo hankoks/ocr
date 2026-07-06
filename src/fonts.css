@@ -1,0 +1,132 @@
+/* =============================================================
+   Comic / Manga Typesetting Font Stack
+   Drop .woff2 / .ttf / .otf files into public/fonts/ to activate.
+   Each @font-face has a graceful fallback chain.
+   ============================================================= */
+
+/* --- Speech (default dialogue) --- */
+@font-face {
+  font-family: 'CCMightyMouth';
+  src: url('/fonts/CCMightyMouth.woff2') format('woff2'),
+       url('/fonts/CCMightyMouth.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Thought (italic dialogue) --- */
+@font-face {
+  font-family: 'CCMightyMouth';
+  src: url('/fonts/CCMightyMouth-Italic.woff2') format('woff2'),
+       url('/fonts/CCMightyMouth-Italic.ttf') format('truetype');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* --- Box / Narration --- */
+@font-face {
+  font-family: 'DomCasualBT';
+  src: url('/fonts/DomCasualBT.woff2') format('woff2'),
+       url('/fonts/DomCasualBT.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Shouting --- */
+@font-face {
+  font-family: 'ZapRaygun';
+  src: url('/fonts/ZapRaygunV2-Italic.woff2') format('woff2'),
+       url('/fonts/ZapRaygunV2-Italic.ttf') format('truetype');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* --- Sides / Asides --- */
+@font-face {
+  font-family: 'CDXAmraam';
+  src: url('/fonts/CDXAmraam.woff2') format('woff2'),
+       url('/fonts/CDXAmraam.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CDXStarstreak';
+  src: url('/fonts/CDXStarstreak.woff2') format('woff2'),
+       url('/fonts/CDXStarstreak.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Outsides / Labels --- */
+@font-face {
+  font-family: 'DomDiagonalBT';
+  src: url('/fonts/DomDiagonalBT.woff2') format('woff2'),
+       url('/fonts/DomDiagonalBT.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Happiness --- */
+@font-face {
+  font-family: 'HeartWarming';
+  src: url('/fonts/HeartWarming.woff2') format('woff2'),
+       url('/fonts/HeartWarming.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ThrowMyHands';
+  src: url('/fonts/ThrowMyHandsUpintheAir.woff2') format('woff2'),
+       url('/fonts/ThrowMyHandsUpintheAir.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Stress --- */
+@font-face {
+  font-family: 'KomikaHand';
+  src: url('/fonts/KomikaHand.woff2') format('woff2'),
+       url('/fonts/KomikaHand.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KomikaBoo';
+  src: url('/fonts/KomikaBoo.woff2') format('woff2'),
+       url('/fonts/KomikaBoo.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- System / UI --- */
+@font-face {
+  font-family: 'FriendOrFoe';
+  src: url('/fonts/FriendorFoeTallBB.woff2') format('woff2'),
+       url('/fonts/FriendorFoeTallBB.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Monsters --- */
+@font-face {
+  font-family: 'CCTimSale';
+  src: url('/fonts/CCTimSaleBrush-Italic.woff2') format('woff2'),
+       url('/fonts/CCTimSaleBrush-Italic.ttf') format('truetype');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}

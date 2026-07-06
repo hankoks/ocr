@@ -1,0 +1,12 @@
+{
+  "id": "c4a2cdca-6707-4103-b1ab-e26e8947344b",
+  "name": "Project c4a2cd",
+  "createdAt": "2026-07-06T04:00:02.581Z",
+  "updatedAt": "2026-07-06T04:00:02.581Z",
+  "pages": [
+    "page001"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 1,
+  "totalBubbles": 0
+}

@@ -1,0 +1,12 @@
+{
+  "id": "7eccf6db-ae59-4a62-a612-fd72a7747c4c",
+  "name": "translated_webtoon_placeholder.jpg",
+  "createdAt": "2026-07-02T16:46:05.031Z",
+  "updatedAt": "2026-07-02T16:55:25.562Z",
+  "pages": [
+    "page001"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 1,
+  "totalBubbles": 0
+}

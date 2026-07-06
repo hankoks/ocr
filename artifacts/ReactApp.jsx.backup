@@ -1,0 +1,84 @@
+import React, { useEffect, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { createPortal } from 'react-dom';
+import useStore from './store.js';
+import Header from './components/layout/Header.jsx';
+import Hero from './components/layout/Hero.jsx';
+import UploadZone from './components/workflow/UploadZone.jsx';
+import OCRControls from './components/workflow/OCRControls.jsx';
+import TranslatePanel from './components/workflow/TranslatePanel.jsx';
+import ReviewTextPanel from './components/workflow/ReviewTextPanel.jsx';
+import CanvasWorkspace from './components/workspace/CanvasWorkspace.jsx';
+
+import { FontManager } from './services/FontManager.js';
+
+import WebtoonViewer from './components/workspace/WebtoonViewer.jsx';
+import ProgressTracker from './components/workflow/ProgressTracker.jsx';
+import RegionReviewList from './components/workflow/RegionReviewList.jsx';
+
+function App() {
+  const { bubbles, isProcessing, currentFile } = useStore();
+  const [ocrPortalTarget, setOcrPortalTarget] = useState(null);
+  const [translatePortalTarget, setTranslatePortalTarget] = useState(null);
+  const [resultsPortalTarget, setResultsPortalTarget] = useState(null);
+  const [canvasPortalTarget, setCanvasPortalTarget] = useState(null);
+
+  useEffect(() => {
+    setOcrPortalTarget(document.getElementById('ocr-controls-react-portal'));
+    setTranslatePortalTarget(document.getElementById('translate-react-portal'));
+    setResultsPortalTarget(document.getElementById('results-react-portal'));
+    setCanvasPortalTarget(document.getElementById('react-canvas-portal'));
+    
+    // Load local SFX fonts
+    FontManager.loadFonts();
+  }, []);
+
+  return (
+    <>
+      {/* Background Orbs */}
+      <div className="ambient-bg">
+        <div className="orb orb-1"></div>
+        <div className="orb orb-2"></div>
+      </div>
+
+      <Header />
+      <Hero />
+      <UploadZone />
+
+      {/* PHASE 2: Side-by-side verification mounts */}
+      {canvasPortalTarget && createPortal(
+        <WebtoonViewer />,
+        canvasPortalTarget
+      )}
+
+      {ocrPortalTarget && createPortal(
+        <div className="react-portal-container" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <ProgressTracker />
+          <OCRControls />
+        </div>,
+        ocrPortalTarget
+      )}
+
+      {translatePortalTarget && createPortal(
+        <TranslatePanel />,
+        translatePortalTarget
+      )}
+
+      {resultsPortalTarget && createPortal(
+        <div className="react-portal-container" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <RegionReviewList />
+          <ReviewTextPanel />
+        </div>,
+        resultsPortalTarget
+      )}
+    </>
+  );
+}
+
+export function mountReactApp() {
+  const container = document.getElementById('react-root');
+  if (container) {
+    const root = createRoot(container);
+    root.render(<App />);
+  }
+}

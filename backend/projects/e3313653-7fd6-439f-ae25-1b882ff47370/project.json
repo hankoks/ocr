@@ -1,0 +1,22 @@
+{
+  "id": "e3313653-7fd6-439f-ae25-1b882ff47370",
+  "name": "0223.jpg",
+  "createdAt": "2026-07-01T07:11:24.329Z",
+  "updatedAt": "2026-07-01T08:16:05.293Z",
+  "pages": [
+    "page001",
+    "page002",
+    "page003",
+    "page004",
+    "page005",
+    "page006",
+    "page007",
+    "page008",
+    "page009",
+    "page010",
+    "page011"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 11,
+  "totalBubbles": 0
+}

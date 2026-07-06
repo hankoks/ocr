@@ -1,0 +1,974 @@
+{
+  "id": "page002",
+  "version": 17,
+  "originalImage": "original.jpg",
+  "cleanImage": null,
+  "bubbles": [
+    {
+      "id": 1783003618357,
+      "originalText": "히힛",
+      "translatedText": "Hee hee",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 50,
+        "y0": 1440,
+        "x1": 200,
+        "y1": 1540
+      },
+      "coverBox": {
+        "x0": 65,
+        "y0": 1450,
+        "x1": 185,
+        "y1": 1530
+      },
+      "translationBox": {
+        "x0": 62,
+        "y0": 1454,
+        "x1": 188,
+        "y1": 1526
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "sfx",
+      "text": "히힛",
+      "preview": "히",
+      "text_bbox": {
+        "x0": 50,
+        "y0": 1440,
+        "x1": 200,
+        "y1": 1540
+      },
+      "text_lines": [
+        "히힛"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003618358,
+      "originalText": "탁",
+      "translatedText": "Thud",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 120,
+        "y0": 6170,
+        "x1": 300,
+        "y1": 6320
+      },
+      "coverBox": {
+        "x0": 138,
+        "y0": 6185,
+        "x1": 282,
+        "y1": 6305
+      },
+      "translationBox": {
+        "x0": 134.4,
+        "y0": 6191,
+        "x1": 285.6,
+        "y1": 6299
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "sfx",
+      "text": "탁",
+      "preview": "탁",
+      "text_bbox": {
+        "x0": 120,
+        "y0": 6170,
+        "x1": 300,
+        "y1": 6320
+      },
+      "text_lines": [
+        "탁"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003618359,
+      "originalText": "벌떡",
+      "translatedText": "Bolt",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 280,
+        "y0": 7200,
+        "x1": 480,
+        "y1": 7400
+      },
+      "coverBox": {
+        "x0": 300,
+        "y0": 7220,
+        "x1": 460,
+        "y1": 7380
+      },
+      "translationBox": {
+        "x0": 296,
+        "y0": 7228,
+        "x1": 464,
+        "y1": 7372
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "sfx",
+      "text": "벌떡",
+      "preview": "벌",
+      "text_bbox": {
+        "x0": 280,
+        "y0": 7200,
+        "x1": 480,
+        "y1": 7400
+      },
+      "text_lines": [
+        "벌떡"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003618360,
+      "originalText": "저벅",
+      "translatedText": "Step",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 70,
+        "y0": 9000,
+        "x1": 220,
+        "y1": 9100
+      },
+      "coverBox": {
+        "x0": 85,
+        "y0": 9010,
+        "x1": 205,
+        "y1": 9090
+      },
+      "translationBox": {
+        "x0": 82,
+        "y0": 9014,
+        "x1": 208,
+        "y1": 9086
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "sfx",
+      "text": "저벅",
+      "preview": "저",
+      "text_bbox": {
+        "x0": 70,
+        "y0": 9000,
+        "x1": 220,
+        "y1": 9100
+      },
+      "text_lines": [
+        "저벅"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003618361,
+      "originalText": "저벅",
+      "translatedText": "Step",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 150,
+        "y0": 8850,
+        "x1": 300,
+        "y1": 8950
+      },
+      "coverBox": {
+        "x0": 165,
+        "y0": 8860,
+        "x1": 285,
+        "y1": 8940
+      },
+      "translationBox": {
+        "x0": 162,
+        "y0": 8864,
+        "x1": 288,
+        "y1": 8936
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "sfx",
+      "text": "저벅",
+      "preview": "저",
+      "text_bbox": {
+        "x0": 150,
+        "y0": 8850,
+        "x1": 300,
+        "y1": 8950
+      },
+      "text_lines": [
+        "저벅"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003618362,
+      "originalText": "달그락",
+      "translatedText": "Clatter",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 350,
+        "y0": 12250,
+        "x1": 500,
+        "y1": 12350
+      },
+      "coverBox": {
+        "x0": 365,
+        "y0": 12260,
+        "x1": 485,
+        "y1": 12340
+      },
+      "translationBox": {
+        "x0": 362,
+        "y0": 12264,
+        "x1": 488,
+        "y1": 12336
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "sfx",
+      "text": "달그락",
+      "preview": "달",
+      "text_bbox": {
+        "x0": 350,
+        "y0": 12250,
+        "x1": 500,
+        "y1": 12350
+      },
+      "text_lines": [
+        "달그락"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003618363,
+      "originalText": "부릅",
+      "translatedText": "Glaring",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 350,
+        "y0": 10000,
+        "x1": 500,
+        "y1": 10100
+      },
+      "coverBox": {
+        "x0": 365,
+        "y0": 10010,
+        "x1": 485,
+        "y1": 10090
+      },
+      "translationBox": {
+        "x0": 362,
+        "y0": 10014,
+        "x1": 488,
+        "y1": 10086
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "sfx",
+      "text": "부릅",
+      "preview": "부",
+      "text_bbox": {
+        "x0": 350,
+        "y0": 10000,
+        "x1": 500,
+        "y1": 10100
+      },
+      "text_lines": [
+        "부릅"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003618364,
+      "originalText": "??",
+      "translatedText": "??",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 350,
+        "y0": 8400,
+        "x1": 450,
+        "y1": 8500
+      },
+      "coverBox": {
+        "x0": 360,
+        "y0": 8410,
+        "x1": 440,
+        "y1": 8490
+      },
+      "translationBox": {
+        "x0": 358,
+        "y0": 8414,
+        "x1": 442,
+        "y1": 8486
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "??",
+      "preview": "?",
+      "text_bbox": {
+        "x0": 350,
+        "y0": 8400,
+        "x1": 450,
+        "y1": 8500
+      },
+      "text_lines": [
+        "??"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "manual_1783003641622",
+      "bbox": {
+        "x0": 536.3659188649232,
+        "y0": 11030.916746655614,
+        "x1": 551.764622516186,
+        "y1": 11123.420818784485
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783003645998",
+      "bbox": {
+        "x0": 585.6133778004819,
+        "y0": 9103.496802006777,
+        "x1": 599.5400952215446,
+        "y1": 9167.128935393961
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783003651133",
+      "bbox": {
+        "x0": 542.9160157136424,
+        "y0": 6981.101984175047,
+        "x1": 553.219521957869,
+        "y1": 7039.07395041677
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783003654122",
+      "bbox": {
+        "x0": 293.5765964398702,
+        "y0": 5883.545478763215,
+        "x1": 328.11036090305345,
+        "y1": 5936.761961978705
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783003655187",
+      "bbox": {
+        "x0": 474.012668537811,
+        "y0": 5529.036565182885,
+        "x1": 491.90234607018033,
+        "y1": 5625.958081810055
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783003656226",
+      "bbox": {
+        "x0": 438.43728377159056,
+        "y0": 4966.974345099594,
+        "x1": 454.74170815210243,
+        "y1": 5010.2264490393145
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783003657660",
+      "bbox": {
+        "x0": 679.3187297717086,
+        "y0": 4507.68095145144,
+        "x1": 695.6232275787637,
+        "y1": 4523.87190158829
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    }
+  ],
+  "pipeline": {
+    "ocrCompleted": false,
+    "translationCompleted": false,
+    "cleanCompleted": false
+  },
+  "camera": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "uiState": {
+    "selectedBubbleId": 1783003618359,
+    "isSidebarExpanded": true,
+    "isLeftSidebarExpanded": true
+  }
+}

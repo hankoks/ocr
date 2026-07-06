@@ -1,0 +1,13 @@
+{
+  "id": "555ebc13-b2ce-4e74-972f-2d7c72dd0afe",
+  "name": "0w3.jpg",
+  "createdAt": "2026-07-01T06:55:34.007Z",
+  "updatedAt": "2026-07-01T07:03:46.103Z",
+  "pages": [
+    "page001",
+    "page002"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 2,
+  "totalBubbles": 0
+}

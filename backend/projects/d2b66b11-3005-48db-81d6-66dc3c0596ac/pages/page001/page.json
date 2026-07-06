@@ -1,0 +1,1590 @@
+{
+  "id": "page001",
+  "version": 23,
+  "originalImage": "original.jpg",
+  "cleanImage": null,
+  "bubbles": [
+    {
+      "id": 1783003489645,
+      "originalText": "않았으니까요.",
+      "translatedText": "Because he didn't.",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 200,
+        "y0": 1000,
+        "x1": 700,
+        "y1": 1150
+      },
+      "coverBox": {
+        "x0": 250,
+        "y0": 1015,
+        "x1": 650,
+        "y1": 1135
+      },
+      "translationBox": {
+        "x0": 240,
+        "y0": 1021,
+        "x1": 660,
+        "y1": 1129
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "않았으니까요.",
+      "preview": "않았으니까요.",
+      "text_bbox": {
+        "x0": 300,
+        "y0": 1010,
+        "x1": 700,
+        "y1": 1110
+      },
+      "text_lines": [
+        "않았으니까요."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003489646,
+      "originalText": "그래도\n인간은 아닐 겁니다.",
+      "translatedText": "Still,\nhe probably isn't human.",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 20,
+        "y0": 400,
+        "x1": 320,
+        "y1": 600
+      },
+      "coverBox": {
+        "x0": 50,
+        "y0": 420,
+        "x1": 290,
+        "y1": 580
+      },
+      "translationBox": {
+        "x0": 44,
+        "y0": 428,
+        "x1": 296,
+        "y1": 572
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "그래도\n인간은 아닐 겁니다.",
+      "preview": "그래도",
+      "text_bbox": {
+        "x0": 30,
+        "y0": 450,
+        "x1": 310,
+        "y1": 600
+      },
+      "text_lines": [
+        "그래도",
+        "인간은 아닐 겁니다."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003489647,
+      "originalText": "목에 총을 맞고도\n병원에 가지",
+      "translatedText": "Even after getting shot in the neck,\nhe doesn't go to the hospital",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 20,
+        "y0": 600,
+        "x1": 320,
+        "y1": 800
+      },
+      "coverBox": {
+        "x0": 50,
+        "y0": 620,
+        "x1": 290,
+        "y1": 780
+      },
+      "translationBox": {
+        "x0": 44,
+        "y0": 628,
+        "x1": 296,
+        "y1": 772
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "목에 총을 맞고도\n병원에 가지",
+      "preview": "목에 총을 맞고도",
+      "text_bbox": {
+        "x0": 30,
+        "y0": 650,
+        "x1": 310,
+        "y1": 800
+      },
+      "text_lines": [
+        "목에 총을 맞고도",
+        "병원에 가지"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003489648,
+      "originalText": "뭔가 자꾸 의문이 남는군.",
+      "translatedText": "Something keeps raising questions.",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 20,
+        "y0": 800,
+        "x1": 320,
+        "y1": 900
+      },
+      "coverBox": {
+        "x0": 50,
+        "y0": 810,
+        "x1": 290,
+        "y1": 890
+      },
+      "translationBox": {
+        "x0": 44,
+        "y0": 814,
+        "x1": 296,
+        "y1": 886
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "뭔가 자꾸 의문이 남는군.",
+      "preview": "뭔가 자꾸 의문이 남는군.",
+      "text_bbox": {
+        "x0": 30,
+        "y0": 850,
+        "x1": 310,
+        "y1": 900
+      },
+      "text_lines": [
+        "뭔가 자꾸 의문이 남는군."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003489649,
+      "originalText": "라델을 직접\n만나봐야겠군요.",
+      "translatedText": "I guess I'll have to meet Radel in person.",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 200,
+        "y0": 5000,
+        "x1": 700,
+        "y1": 5200
+      },
+      "coverBox": {
+        "x0": 250,
+        "y0": 5020,
+        "x1": 650,
+        "y1": 5180
+      },
+      "translationBox": {
+        "x0": 240,
+        "y0": 5028,
+        "x1": 660,
+        "y1": 5172
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "라델을 직접\n만나봐야겠군요.",
+      "preview": "라델을 직접",
+      "text_bbox": {
+        "x0": 300,
+        "y0": 5050,
+        "x1": 700,
+        "y1": 5200
+      },
+      "text_lines": [
+        "라델을 직접",
+        "만나봐야겠군요."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003489650,
+      "originalText": "그렇죠.",
+      "translatedText": "Right.",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 200,
+        "y0": 2300,
+        "x1": 400,
+        "y1": 2450
+      },
+      "coverBox": {
+        "x0": 220,
+        "y0": 2315,
+        "x1": 380,
+        "y1": 2435
+      },
+      "translationBox": {
+        "x0": 216,
+        "y0": 2321,
+        "x1": 384,
+        "y1": 2429
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "그렇죠.",
+      "preview": "그렇죠.",
+      "text_bbox": {
+        "x0": 250,
+        "y0": 2350,
+        "x1": 400,
+        "y1": 2450
+      },
+      "text_lines": [
+        "그렇죠."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003489651,
+      "originalText": "그렇기는\n한데...",
+      "translatedText": "That may be,\nbut...",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 200,
+        "y0": 2500,
+        "x1": 600,
+        "y1": 2800
+      },
+      "coverBox": {
+        "x0": 240,
+        "y0": 2530,
+        "x1": 560,
+        "y1": 2770
+      },
+      "translationBox": {
+        "x0": 232,
+        "y0": 2542,
+        "x1": 568,
+        "y1": 2758
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "그렇기는\n한데...",
+      "preview": "그렇기는",
+      "text_bbox": {
+        "x0": 300,
+        "y0": 2550,
+        "x1": 650,
+        "y1": 2800
+      },
+      "text_lines": [
+        "그렇기는",
+        "한데..."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003489652,
+      "originalText": "시엔의 집에 있어시\n불러내기가\n쉽지 않습니다.",
+      "translatedText": "Since he's at Sien's house,\nit's not easy to lure him out.",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 0,
+        "y0": 2900,
+        "x1": 600,
+        "y1": 3200
+      },
+      "coverBox": {
+        "x0": 60,
+        "y0": 2930,
+        "x1": 540,
+        "y1": 3170
+      },
+      "translationBox": {
+        "x0": 48,
+        "y0": 2942,
+        "x1": 552,
+        "y1": 3158
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "시엔의 집에 있어시\n불러내기가\n쉽지 않습니다.",
+      "preview": "시엔의 집에 있어시",
+      "text_bbox": {
+        "x0": 50,
+        "y0": 2950,
+        "x1": 600,
+        "y1": 3200
+      },
+      "text_lines": [
+        "시엔의 집에 있어시",
+        "불러내기가",
+        "쉽지 않습니다."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003489653,
+      "originalText": "스스로\n나오게 해야죠.",
+      "translatedText": "We need to make him come out\non his own.",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 400,
+        "y0": 7600,
+        "x1": 700,
+        "y1": 7800
+      },
+      "coverBox": {
+        "x0": 430,
+        "y0": 7620,
+        "x1": 670,
+        "y1": 7780
+      },
+      "translationBox": {
+        "x0": 424,
+        "y0": 7628,
+        "x1": 676,
+        "y1": 7772
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "스스로\n나오게 해야죠.",
+      "preview": "스스로",
+      "text_bbox": {
+        "x0": 450,
+        "y0": 7650,
+        "x1": 700,
+        "y1": 7800
+      },
+      "text_lines": [
+        "스스로",
+        "나오게 해야죠."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003489654,
+      "originalText": "아직 누나가 낳은\n친조카가 살아 있으니\n이걸 이용해 보죠.",
+      "translatedText": "Since his sister's biological nephew\nis still alive,\nlet's use that.",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 0,
+        "y0": 10000,
+        "x1": 600,
+        "y1": 10300
+      },
+      "coverBox": {
+        "x0": 60,
+        "y0": 10030,
+        "x1": 540,
+        "y1": 10270
+      },
+      "translationBox": {
+        "x0": 48,
+        "y0": 10042,
+        "x1": 552,
+        "y1": 10258
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "speech",
+      "text": "아직 누나가 낳은\n친조카가 살아 있으니\n이걸 이용해 보죠.",
+      "preview": "아직 누나가 낳은",
+      "text_bbox": {
+        "x0": 50,
+        "y0": 10050,
+        "x1": 600,
+        "y1": 10300
+      },
+      "text_lines": [
+        "아직 누나가 낳은",
+        "친조카가 살아 있으니",
+        "이걸 이용해 보죠."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003489655,
+      "originalText": "히죽",
+      "translatedText": "Heh",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 400,
+        "y0": 11300,
+        "x1": 500,
+        "y1": 11400
+      },
+      "coverBox": {
+        "x0": 410,
+        "y0": 11310,
+        "x1": 490,
+        "y1": 11390
+      },
+      "translationBox": {
+        "x0": 408,
+        "y0": 11314,
+        "x1": 492,
+        "y1": 11386
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "sfx",
+      "text": "히죽",
+      "preview": "히죽",
+      "text_bbox": {
+        "x0": 450,
+        "y0": 11350,
+        "x1": 500,
+        "y1": 11400
+      },
+      "text_lines": [
+        "히죽"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003489656,
+      "originalText": "톡..",
+      "translatedText": "Tap..",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 400,
+        "y0": 3300,
+        "x1": 500,
+        "y1": 3400
+      },
+      "coverBox": {
+        "x0": 410,
+        "y0": 3310,
+        "x1": 490,
+        "y1": 3390
+      },
+      "translationBox": {
+        "x0": 408,
+        "y0": 3314,
+        "x1": 492,
+        "y1": 3386
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "sfx",
+      "text": "톡..",
+      "preview": "톡..",
+      "text_bbox": {
+        "x0": 450,
+        "y0": 3350,
+        "x1": 500,
+        "y1": 3400
+      },
+      "text_lines": [
+        "톡.."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      },
+      "fontFamily": "Arial"
+    },
+    {
+      "id": 1783003489657,
+      "originalText": "톡톡",
+      "translatedText": "Tap tap",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 400,
+        "y0": 3400,
+        "x1": 500,
+        "y1": 3500
+      },
+      "coverBox": {
+        "x0": 410,
+        "y0": 3410,
+        "x1": 490,
+        "y1": 3490
+      },
+      "translationBox": {
+        "x0": 408,
+        "y0": 3414,
+        "x1": 492,
+        "y1": 3486
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "sfx",
+      "text": "톡톡",
+      "preview": "톡톡",
+      "text_bbox": {
+        "x0": 450,
+        "y0": 3450,
+        "x1": 500,
+        "y1": 3500
+      },
+      "text_lines": [
+        "톡톡"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": 1783003489658,
+      "originalText": "스윽..",
+      "translatedText": "Swish..",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 20,
+        "y0": 8600,
+        "x1": 120,
+        "y1": 8700
+      },
+      "coverBox": {
+        "x0": 30,
+        "y0": 8610,
+        "x1": 110,
+        "y1": 8690
+      },
+      "translationBox": {
+        "x0": 28,
+        "y0": 8614,
+        "x1": 112,
+        "y1": 8686
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "type": "sfx",
+      "text": "스윽..",
+      "preview": "스윽..",
+      "text_bbox": {
+        "x0": 30,
+        "y0": 8650,
+        "x1": 80,
+        "y1": 8700
+      },
+      "text_lines": [
+        "스윽.."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "typography": {
+        "fontFamily": "WildWords",
+        "fontStyle": "normal",
+        "fontSize": null,
+        "isAutoSize": true,
+        "textAlign": "center",
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "color": "#000000",
+        "outlineColor": "#ffffff",
+        "outlineWidth": 0.5,
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "manual_1783003558773",
+      "bbox": {
+        "x0": 435.9024963378906,
+        "y0": 13649.550750732422,
+        "x1": 453.9024963378906,
+        "y1": 13728.750793457031
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783003691755",
+      "bbox": {
+        "x0": 283.8958336659202,
+        "y0": 2198.289097544659,
+        "x1": 296.80352888240935,
+        "y1": 2238.597488176485
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783003692653",
+      "bbox": {
+        "x0": 363.6008991390332,
+        "y0": 1803.4720697618427,
+        "x1": 373.67794064728014,
+        "y1": 1897.2227345486242
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783003698055",
+      "bbox": {
+        "x0": 588.6364954360062,
+        "y0": 143.1849035713389,
+        "x1": 600.0722216991287,
+        "y1": 244.52167485813666
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783010005520",
+      "bbox": {
+        "x0": 532.8299560546875,
+        "y0": 1682.6399383544922,
+        "x1": 560.2300415039062,
+        "y1": 1818.4398803710938
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783010006539",
+      "bbox": {
+        "x0": 943.4100494384766,
+        "y0": 2668.619857788086,
+        "x1": 989.4100494384766,
+        "y1": 2834.4198608398438
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783010007764",
+      "bbox": {
+        "x0": 632.0399780273438,
+        "y0": 3831.589698791504,
+        "x1": 647.2398986816406,
+        "y1": 3917.9899291992188
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783010008745",
+      "bbox": {
+        "x0": 1192.5498962402344,
+        "y0": 4743.699996948242,
+        "x1": 1226.549877166748,
+        "y1": 4850.0999755859375
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1783010009958",
+      "bbox": {
+        "x0": 748.469970703125,
+        "y0": 5492.299987792969,
+        "x1": 759.6698913574219,
+        "y1": 5566.899963378906
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    }
+  ],
+  "pipeline": {
+    "ocrCompleted": false,
+    "translationCompleted": false,
+    "cleanCompleted": false
+  },
+  "camera": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "uiState": {
+    "selectedBubbleId": 1783003489656,
+    "isSidebarExpanded": true,
+    "isLeftSidebarExpanded": true
+  }
+}

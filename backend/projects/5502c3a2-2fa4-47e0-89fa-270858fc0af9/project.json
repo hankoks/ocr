@@ -1,0 +1,13 @@
+{
+  "id": "5502c3a2-2fa4-47e0-89fa-270858fc0af9",
+  "name": "E2E Test",
+  "createdAt": "2026-07-01T08:43:09.156Z",
+  "updatedAt": "2026-07-04T08:11:58.993Z",
+  "pages": [
+    "page001",
+    "page002"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 2,
+  "totalBubbles": 0
+}

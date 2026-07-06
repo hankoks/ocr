@@ -1,0 +1,12 @@
+{
+  "id": "50ccf555-d2dc-489d-8732-b304342cf13e",
+  "name": "Project 50ccf5",
+  "createdAt": "2026-07-06T03:57:47.872Z",
+  "updatedAt": "2026-07-06T03:57:47.872Z",
+  "pages": [
+    "page001"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 1,
+  "totalBubbles": 0
+}

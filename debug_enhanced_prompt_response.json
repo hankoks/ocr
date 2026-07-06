@@ -1,0 +1,107 @@
+{
+  "regions": [
+    {
+      "x": 1675,
+      "y": 200,
+      "width": 340,
+      "height": 300,
+      "text_bbox": {
+        "x": 1780,
+        "y": 315,
+        "width": 270,
+        "height": 120
+      },
+      "type": "speech",
+      "text": "폐하께서 정안궁에 가셨다고?",
+      "text_lines": [
+        "폐하께서",
+        "정안궁에",
+        "가셨다고?"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "폐하께서"
+    },
+    {
+      "x": 2050,
+      "y": 720,
+      "width": 260,
+      "height": 240,
+      "text_bbox": {
+        "x": 2150,
+        "y": 815,
+        "width": 40,
+        "height": 30
+      },
+      "type": "speech",
+      "text": "네.",
+      "text_lines": [
+        "네."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "네."
+    },
+    {
+      "x": 1000,
+      "y": 980,
+      "width": 400,
+      "height": 120,
+      "text_bbox": {
+        "x": 1060,
+        "y": 990,
+        "width": 280,
+        "height": 40
+      },
+      "type": "speech",
+      "text": "가셨냐고 하던걸요.",
+      "text_lines": [
+        "가셨냐고 하던걸요."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "가셨냐고"
+    },
+    {
+      "x": 200,
+      "y": 1850,
+      "width": 400,
+      "height": 150,
+      "text_bbox": {
+        "x": 260,
+        "y": 1880,
+        "width": 320,
+        "height": 100
+      },
+      "type": "speech",
+      "text": "조회가 끝나자마자 서둘러서 바로",
+      "text_lines": [
+        "조회가 끝나자마자",
+        "서둘러서 바로"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal",
+      "preview": "조회가"
+    },
+    {
+      "x": 620,
+      "y": 1070,
+      "width": 160,
+      "height": 120,
+      "text_bbox": {
+        "x": 620,
+        "y": 1070,
+        "width": 160,
+        "height": 120
+      },
+      "type": "sfx",
+      "text": "꼬덕",
+      "text_lines": [
+        "꼬덕"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal",
+      "preview": "꼬덕"
+    }
+  ]
+}

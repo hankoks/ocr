@@ -1,0 +1,120 @@
+{
+  "id": "page001",
+  "version": 27,
+  "originalImage": "original.png",
+  "cleanImage": "original.png",
+  "bubbles": [
+    {
+      "id": 1783152875184,
+      "originalText": "…그런데,\n진짜 아픈 것은\n아니겠지요?",
+      "translatedText": "…But,\nit isn't really\npainful, is it?",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 192.32247924804688,
+        "y0": 130.66995239257812,
+        "x1": 505.5224914550781,
+        "y1": 317.4700012207031
+      },
+      "coverBox": {
+        "x0": 200.6,
+        "y0": 106,
+        "x1": 493.4,
+        "y1": 362
+      },
+      "translationBox": {
+        "x0": 193.28,
+        "y0": 118.80000000000001,
+        "x1": 500.72,
+        "y1": 349.2
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "Comic Sans MS",
+      "fontStyle": "italic",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": 41,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#000000",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "…그런데,\n진짜 아픈 것은\n아니겠지요?",
+      "preview": "…그런데,",
+      "text_bbox": {
+        "x0": 278,
+        "y0": 142,
+        "x1": 466,
+        "y1": 302
+      },
+      "text_lines": [
+        "…그런데,",
+        "진짜 아픈 것은",
+        "아니겠지요?"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal"
+    }
+  ],
+  "pipeline": {
+    "ocrCompleted": false,
+    "translationCompleted": false,
+    "cleanCompleted": false
+  },
+  "camera": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "uiState": {
+    "selectedBubbleId": 1783152875184,
+    "isSidebarExpanded": true,
+    "isLeftSidebarExpanded": true
+  }
+}
