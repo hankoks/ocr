@@ -2,18 +2,18 @@ import { z } from 'zod';
 
 export const BubbleDetectionSchema = z.array(
   z.object({
-    x: z.number(),
-    y: z.number(),
-    width: z.number(),
-    height: z.number(),
+    x: z.coerce.number(),
+    y: z.coerce.number(),
+    width: z.coerce.number(),
+    height: z.coerce.number(),
     type: z.string().optional(),
     preview: z.string().optional(),
     text: z.string().optional(),
     text_bbox: z.object({
-      x: z.number(),
-      y: z.number(),
-      width: z.number(),
-      height: z.number()
+      x: z.coerce.number(),
+      y: z.coerce.number(),
+      width: z.coerce.number(),
+      height: z.coerce.number()
     }).optional(),
     text_lines: z.array(z.string()).optional(),
     text_alignment: z.enum(['left', 'center', 'right', 'justify']).optional(),

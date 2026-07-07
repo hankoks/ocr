@@ -1,0 +1,12 @@
+{
+  "id": "88415f20-66fd-4c99-8a0c-1b815e1f17ae",
+  "name": "New Project",
+  "createdAt": "2026-07-07T00:08:47.161Z",
+  "updatedAt": "2026-07-07T00:08:50.734Z",
+  "pages": [
+    "page001"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 1,
+  "totalBubbles": 0
+}

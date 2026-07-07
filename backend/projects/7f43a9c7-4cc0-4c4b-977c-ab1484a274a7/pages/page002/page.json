@@ -1,0 +1,56 @@
+{
+  "id": "page002",
+  "version": 10,
+  "originalImage": "original.jpg",
+  "cleanImage": null,
+  "bubbles": [
+    {
+      "id": "manual_1783382539830",
+      "bbox": {
+        "x0": 642.3224754333496,
+        "y0": 2300.229965209961,
+        "x1": 652.3224792480469,
+        "y1": 2359.8299560546875
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    }
+  ],
+  "pipeline": {
+    "ocrCompleted": false,
+    "translationCompleted": false,
+    "cleanCompleted": false
+  },
+  "camera": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "uiState": {
+    "selectedBubbleId": "manual_1783382539830",
+    "isSidebarExpanded": true,
+    "isLeftSidebarExpanded": true
+  }
+}

@@ -470,4 +470,65 @@ router.put('/settings', (req, res) => {
   }
 });
 
+// ==========================================
+// QUEUE METRICS
+// ==========================================
+
+router.get('/queue', (req, res) => {
+  try {
+    const db = getDb();
+    const todaySeconds = Math.floor(Date.now() / 1000) - 86400; // last 24h for "today" stats
+    
+    // Status counts
+    const counts = db.prepare(`SELECT status, COUNT(*) as c FROM jobs GROUP BY status`).all();
+    const statusMap = { pending: 0, processing: 0, completed: 0, failed: 0, cancelled: 0 };
+    counts.forEach(row => { statusMap[row.status] = row.c; });
+
+    // Today stats
+    const completedToday = db.prepare(`SELECT COUNT(*) as c FROM jobs WHERE status = 'completed' AND updatedAt >= ?`).get(todaySeconds).c;
+    const failedToday = db.prepare(`SELECT COUNT(*) as c FROM jobs WHERE status = 'failed' AND updatedAt >= ?`).get(todaySeconds).c;
+
+    // Retry counts
+    const totalRetries = db.prepare(`SELECT SUM(retryCount) as s FROM jobs WHERE retryCount > 0`).get().s || 0;
+
+    // Averages (using SQLite AVG and unixepoch timestamps)
+    // Queue Wait Time = startedAt - createdAt
+    // Processing Time = completedAt - startedAt
+    const avgWait = db.prepare(`SELECT AVG(startedAt - createdAt) as avgWait FROM jobs WHERE startedAt IS NOT NULL`).get().avgWait || 0;
+    
+    const avgProcessing = db.prepare(`
+      SELECT type, AVG(completedAt - startedAt) as avgProc 
+      FROM jobs 
+      WHERE status = 'completed' AND startedAt IS NOT NULL AND completedAt IS NOT NULL
+      GROUP BY type
+    `).all();
+
+    let avgOcrProcessing = 0;
+    let avgTranslationProcessing = 0;
+    avgProcessing.forEach(row => {
+      if (row.type === 'ocr') avgOcrProcessing = row.avgProc;
+      if (row.type === 'translation') avgTranslationProcessing = row.avgProc;
+    });
+
+    const avgProcessingOverall = db.prepare(`
+      SELECT AVG(completedAt - startedAt) as avgProc 
+      FROM jobs 
+      WHERE status = 'completed' AND startedAt IS NOT NULL AND completedAt IS NOT NULL
+    `).get().avgProc || 0;
+
+    respond(res, {
+      statusMap,
+      completedToday,
+      failedToday,
+      totalRetries,
+      avgWaitTime: Math.round(avgWait),
+      avgProcessingTime: Math.round(avgProcessingOverall),
+      avgOcrTime: Math.round(avgOcrProcessing),
+      avgTranslationTime: Math.round(avgTranslationProcessing)
+    });
+  } catch (err) {
+    respondError(res, err.message, 500);
+  }
+});
+
 export default router;

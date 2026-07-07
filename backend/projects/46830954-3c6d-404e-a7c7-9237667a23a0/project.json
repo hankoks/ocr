@@ -1,0 +1,12 @@
+{
+  "id": "46830954-3c6d-404e-a7c7-9237667a23a0",
+  "name": "04.jpg",
+  "createdAt": "2026-07-06T15:41:15.949Z",
+  "updatedAt": "2026-07-06T15:41:15.950Z",
+  "pages": [
+    "page001"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 1,
+  "totalBubbles": 0
+}

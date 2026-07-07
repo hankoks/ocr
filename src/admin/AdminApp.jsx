@@ -7,6 +7,7 @@ import DashboardPage from './pages/DashboardPage.jsx';
 import UsersPage from './pages/UsersPage.jsx';
 import UserProfilePage from './pages/UserProfilePage.jsx';
 import ProjectsPage from './pages/ProjectsPage.jsx';
+import QueueMonitorPage from './pages/QueueMonitorPage.jsx';
 import ActivityPage from './pages/ActivityPage.jsx';
 import AuditLogsPage from './pages/AuditLogsPage.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
@@ -26,6 +27,7 @@ export default function AdminApp() {
               <Route path="/users" component={UsersPage} />
               <Route path="/users/:id" component={UserProfilePage} />
               <Route path="/projects" component={ProjectsPage} />
+              <Route path="/queue" component={QueueMonitorPage} />
               <Route path="/activity" component={ActivityPage} />
               <Route path="/logs" component={AuditLogsPage} />
               <Route path="/settings" component={SettingsPage} />

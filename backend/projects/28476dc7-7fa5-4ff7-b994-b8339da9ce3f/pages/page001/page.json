@@ -1,0 +1,1467 @@
+{
+  "id": "page001",
+  "version": 22,
+  "originalImage": "original.jpg",
+  "cleanImage": null,
+  "bubbles": [
+    {
+      "id": 1783334311313,
+      "originalText": "그런 것 같군요.",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 270,
+        "y0": 2000,
+        "x1": 680,
+        "y1": 2150
+      },
+      "coverBox": {
+        "x0": 311,
+        "y0": 2015,
+        "x1": 639,
+        "y1": 2135
+      },
+      "translationBox": {
+        "x0": 302.8,
+        "y0": 2021,
+        "x1": 647.2,
+        "y1": 2129
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "그런 것 같군요.",
+      "preview": "그런 것 같군요.",
+      "text_bbox": {
+        "x0": 350,
+        "y0": 2000,
+        "x1": 720,
+        "y1": 2100
+      },
+      "text_lines": [
+        "그런 것 같군요."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783334311314,
+      "originalText": "네,\n계속 인간 사회에서\n생활하려면 호적변경이\n필요했을 겁니다.",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 10,
+        "y0": 400,
+        "x1": 630,
+        "y1": 850
+      },
+      "coverBox": {
+        "x0": 72,
+        "y0": 445,
+        "x1": 568,
+        "y1": 805
+      },
+      "translationBox": {
+        "x0": 59.6,
+        "y0": 463,
+        "x1": 580.4,
+        "y1": 787
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "네,\n계속 인간 사회에서\n생활하려면 호적변경이\n필요했을 겁니다.",
+      "preview": "네,",
+      "text_bbox": {
+        "x0": 30,
+        "y0": 530,
+        "x1": 610,
+        "y1": 880
+      },
+      "text_lines": [
+        "네,",
+        "계속 인간 사회에서",
+        "생활하려면 호적변경이",
+        "필요했을 겁니다."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783334311315,
+      "originalText": "멈칫",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 80,
+        "y0": 2590,
+        "x1": 280,
+        "y1": 2690
+      },
+      "coverBox": {
+        "x0": 100,
+        "y0": 2600,
+        "x1": 260,
+        "y1": 2680
+      },
+      "translationBox": {
+        "x0": 96,
+        "y0": 2604,
+        "x1": 264,
+        "y1": 2676
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "ZapRaygun",
+      "fontStyle": "italic",
+      "fontWeight": "bold",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#ff0000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 1.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "sfx",
+      "text": "멈칫",
+      "preview": "멈칫",
+      "text_bbox": {
+        "x0": 80,
+        "y0": 2590,
+        "x1": 280,
+        "y1": 2690
+      },
+      "text_lines": [
+        "멈칫"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783334311316,
+      "originalText": "아니었습니다.",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 30,
+        "y0": 3900,
+        "x1": 580,
+        "y1": 4100
+      },
+      "coverBox": {
+        "x0": 85,
+        "y0": 3920,
+        "x1": 525,
+        "y1": 4080
+      },
+      "translationBox": {
+        "x0": 74,
+        "y0": 3928,
+        "x1": 536,
+        "y1": 4072
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "아니었습니다.",
+      "preview": "아니었습니다.",
+      "text_bbox": {
+        "x0": 30,
+        "y0": 3900,
+        "x1": 580,
+        "y1": 4100
+      },
+      "text_lines": [
+        "아니었습니다."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783334311317,
+      "originalText": "어느 마니의\n혈통인지\n확인 불가?",
+      "translatedText": "anaaaaaaaaaa",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 166.3714163643973,
+        "y0": 877.2143118722097,
+        "x1": 666.3714163643973,
+        "y1": 1177.2143118722097
+      },
+      "coverBox": {
+        "x0": 250,
+        "y0": 1020,
+        "x1": 650,
+        "y1": 1260
+      },
+      "translationBox": {
+        "x0": 240,
+        "y0": 1032,
+        "x1": 660,
+        "y1": 1248
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "어느 마니의\n혈통인지\n확인 불가?",
+      "preview": "어느 마니의",
+      "text_bbox": {
+        "x0": 200,
+        "y0": 990,
+        "x1": 700,
+        "y1": 1290
+      },
+      "text_lines": [
+        "어느 마니의",
+        "혈통인지",
+        "확인 불가?"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "translationManuallyEdited": true
+    },
+    {
+      "id": 1783334311318,
+      "originalText": "누나도 부모 쪽도\n마니와의 접점을\n찾을 수 없었습니다.",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 100,
+        "y0": 6330,
+        "x1": 700,
+        "y1": 6630
+      },
+      "coverBox": {
+        "x0": 160,
+        "y0": 6360,
+        "x1": 640,
+        "y1": 6600
+      },
+      "translationBox": {
+        "x0": 148,
+        "y0": 6372,
+        "x1": 652,
+        "y1": 6588
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "누나도 부모 쪽도\n마니와의 접점을\n찾을 수 없었습니다.",
+      "preview": "누나도 부모 쪽도",
+      "text_bbox": {
+        "x0": 100,
+        "y0": 6330,
+        "x1": 700,
+        "y1": 6630
+      },
+      "text_lines": [
+        "누나도 부모 쪽도",
+        "마니와의 접점을",
+        "찾을 수 없었습니다."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783334311319,
+      "originalText": "그리고 라델은\n혼혈의 특징인\n붉은 눈이",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 100,
+        "y0": 7530,
+        "x1": 650,
+        "y1": 7830
+      },
+      "coverBox": {
+        "x0": 155,
+        "y0": 7560,
+        "x1": 595,
+        "y1": 7800
+      },
+      "translationBox": {
+        "x0": 144,
+        "y0": 7572,
+        "x1": 606,
+        "y1": 7788
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "그리고 라델은\n혼혈의 특징인\n붉은 눈이",
+      "preview": "그리고 라델은",
+      "text_bbox": {
+        "x0": 100,
+        "y0": 7530,
+        "x1": 650,
+        "y1": 7830
+      },
+      "text_lines": [
+        "그리고 라델은",
+        "혼혈의 특징인",
+        "붉은 눈이"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783334311320,
+      "originalText": "그거야\n콘텍트 렌즈로도\n감출 수 있죠.",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 200,
+        "y0": 7530,
+        "x1": 700,
+        "y1": 7830
+      },
+      "coverBox": {
+        "x0": 250,
+        "y0": 7560,
+        "x1": 650,
+        "y1": 7800
+      },
+      "translationBox": {
+        "x0": 240,
+        "y0": 7572,
+        "x1": 660,
+        "y1": 7788
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "그거야\n콘텍트 렌즈로도\n감출 수 있죠.",
+      "preview": "그거야",
+      "text_bbox": {
+        "x0": 200,
+        "y0": 7530,
+        "x1": 700,
+        "y1": 7830
+      },
+      "text_lines": [
+        "그거야",
+        "콘텍트 렌즈로도",
+        "감출 수 있죠."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783334311321,
+      "originalText": "흠...",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 100,
+        "y0": 10100,
+        "x1": 350,
+        "y1": 10250
+      },
+      "coverBox": {
+        "x0": 125,
+        "y0": 10115,
+        "x1": 325,
+        "y1": 10235
+      },
+      "translationBox": {
+        "x0": 120,
+        "y0": 10121,
+        "x1": 330,
+        "y1": 10229
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "흠...",
+      "preview": "흠...",
+      "text_bbox": {
+        "x0": 100,
+        "y0": 10100,
+        "x1": 350,
+        "y1": 10250
+      },
+      "text_lines": [
+        "흠..."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783334311322,
+      "originalText": "이상하네.",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 300,
+        "y0": 11070,
+        "x1": 600,
+        "y1": 11170
+      },
+      "coverBox": {
+        "x0": 330,
+        "y0": 11080,
+        "x1": 570,
+        "y1": 11160
+      },
+      "translationBox": {
+        "x0": 324,
+        "y0": 11084,
+        "x1": 576,
+        "y1": 11156
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "이상하네.",
+      "preview": "이상하네.",
+      "text_bbox": {
+        "x0": 300,
+        "y0": 11070,
+        "x1": 600,
+        "y1": 11170
+      },
+      "text_lines": [
+        "이상하네."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783334311323,
+      "originalText": "시엔의 집을\n상시 주시하던\n저격수의 증언에 따르면\n그럴 가능성은\n없다는 의견입니다.",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 150,
+        "y0": 11370,
+        "x1": 700,
+        "y1": 11770
+      },
+      "coverBox": {
+        "x0": 205,
+        "y0": 11410,
+        "x1": 645,
+        "y1": 11730
+      },
+      "translationBox": {
+        "x0": 194,
+        "y0": 11426,
+        "x1": 656,
+        "y1": 11714
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "시엔의 집을\n상시 주시하던\n저격수의 증언에 따르면\n그럴 가능성은\n없다는 의견입니다.",
+      "preview": "시엔의 집을",
+      "text_bbox": {
+        "x0": 150,
+        "y0": 11370,
+        "x1": 700,
+        "y1": 11770
+      },
+      "text_lines": [
+        "시엔의 집을",
+        "상시 주시하던",
+        "저격수의 증언에 따르면",
+        "그럴 가능성은",
+        "없다는 의견입니다."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783334311324,
+      "originalText": "시엔 그 놈이\n집의 모든 창을\n방탄으로\n변경했다는 건",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 200,
+        "y0": 11400,
+        "x1": 700,
+        "y1": 11800
+      },
+      "coverBox": {
+        "x0": 250,
+        "y0": 11440,
+        "x1": 650,
+        "y1": 11760
+      },
+      "translationBox": {
+        "x0": 240,
+        "y0": 11456,
+        "x1": 660,
+        "y1": 11744
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "시엔 그 놈이\n집의 모든 창을\n방탄으로\n변경했다는 건",
+      "preview": "시엔 그 놈이",
+      "text_bbox": {
+        "x0": 200,
+        "y0": 11400,
+        "x1": 700,
+        "y1": 11800
+      },
+      "text_lines": [
+        "시엔 그 놈이",
+        "집의 모든 창을",
+        "방탄으로",
+        "변경했다는 건"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783334311325,
+      "originalText": "그게...",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 100,
+        "y0": 4800,
+        "x1": 400,
+        "y1": 4950
+      },
+      "coverBox": {
+        "x0": 130,
+        "y0": 4815,
+        "x1": 370,
+        "y1": 4935
+      },
+      "translationBox": {
+        "x0": 124,
+        "y0": 4821,
+        "x1": 376,
+        "y1": 4929
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "그게...",
+      "preview": "그게...",
+      "text_bbox": {
+        "x0": 100,
+        "y0": 4800,
+        "x1": 400,
+        "y1": 4950
+      },
+      "text_lines": [
+        "그게..."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783334311326,
+      "originalText": "알아있나는 건데...",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 150,
+        "y0": 9950,
+        "x1": 550,
+        "y1": 10050
+      },
+      "coverBox": {
+        "x0": 190,
+        "y0": 9960,
+        "x1": 510,
+        "y1": 10040
+      },
+      "translationBox": {
+        "x0": 182,
+        "y0": 9964,
+        "x1": 518,
+        "y1": 10036
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "알아있나는 건데...",
+      "preview": "알아있나는 건데...",
+      "text_bbox": {
+        "x0": 150,
+        "y0": 9950,
+        "x1": 550,
+        "y1": 10050
+      },
+      "text_lines": [
+        "알아있나는 건데..."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783334311327,
+      "originalText": "라델이라는 녀석이",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 100,
+        "y0": 12800,
+        "x1": 600,
+        "y1": 12950
+      },
+      "coverBox": {
+        "x0": 150,
+        "y0": 12815,
+        "x1": 550,
+        "y1": 12935
+      },
+      "translationBox": {
+        "x0": 140,
+        "y0": 12821,
+        "x1": 560,
+        "y1": 12929
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "라델이라는 녀석이",
+      "preview": "라델이라는 녀석이",
+      "text_bbox": {
+        "x0": 100,
+        "y0": 12800,
+        "x1": 600,
+        "y1": 12950
+      },
+      "text_lines": [
+        "라델이라는 녀석이"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    }
+  ],
+  "pipeline": {
+    "ocrCompleted": false,
+    "translationCompleted": false,
+    "cleanCompleted": false
+  },
+  "camera": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "uiState": {
+    "selectedBubbleId": 1783334311317,
+    "isSidebarExpanded": true,
+    "isLeftSidebarExpanded": true
+  }
+}

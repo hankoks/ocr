@@ -1,3 +1,6 @@
+import { authFetch } from '../auth/authApi.js';
+import { getSocket } from '../auth/socketClient.js';
+
 export const OcrService = {
   
   /**
@@ -18,25 +21,128 @@ export const OcrService = {
    * @param {Function} onProgress 
    * @returns {Object} { bubbles, fullText }
    */
-  async runGrokOCR(file, onProgress) {
-    onProgress(20, 'Detecting text regions using Grok Vision...');
+  async runGrokOCR(file, onProgress, signal, projectId = null) {
+    onProgress(10, 'Uploading image to background queue...');
     
     // Convert to data URL
     const imageDataUrl = await this.fileToDataUrl(file);
 
-    // Step 1: Detect Bubbles
-    const detectRes = await authFetch('/api/detect-bubbles', {
+    // Step 1: Dispatch to Background Job Queue
+    const dispatchRes = await authFetch('/api/v2/jobs', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image: imageDataUrl })
+      body: JSON.stringify({ 
+        type: 'ocr',
+        projectId,
+        payload: { image: imageDataUrl }
+      })
     });
     
-    if (!detectRes.ok) {
-      const err = await detectRes.json().catch(()=>({}));
-      throw new Error(err.error || 'Bubble detection failed');
+    if (!dispatchRes.ok) {
+      const err = await dispatchRes.json().catch(()=>({}));
+      throw new Error(err.error || 'Failed to dispatch OCR job');
     }
     
-    const { regions } = await detectRes.json();
+    const { data: { jobId } } = await dispatchRes.json();
+
+    // Step 2: Listen for completion via Socket.IO with REST fallback
+    let regions = [];
+    
+    await new Promise((resolve, reject) => {
+      const socket = getSocket();
+      let fallbackInterval;
+
+      const cleanup = () => {
+        clearInterval(fallbackInterval);
+        if (socket) {
+          socket.off('job:progress', onJobProgress);
+          socket.off('job:completed', onJobCompleted);
+          socket.off('job:failed', onJobFailed);
+          socket.off('job:cancelled', onJobCancelled);
+        }
+      };
+
+      const handleSignal = () => {
+        if (signal && signal.aborted) {
+          cleanup();
+          authFetch(`/api/v2/jobs/${jobId}/cancel`, { method: 'POST' }).catch(console.error);
+          reject(new Error('OCR job was aborted by user'));
+        }
+      };
+
+      if (signal) {
+        signal.addEventListener('abort', handleSignal);
+      }
+
+      // Socket Listeners
+      const onJobProgress = (data) => {
+        if (data.jobId === jobId || data.id === jobId) {
+          if (data.progressMessage) onProgress(data.progress, data.progressMessage);
+        }
+      };
+      
+      const onJobCompleted = (data) => {
+        const id = data.jobId || data.id;
+        if (id === jobId) {
+          regions = data.result?.regions || data.result || [];
+          cleanup();
+          resolve();
+        }
+      };
+      
+      const onJobFailed = (data) => {
+        const id = data.jobId || data.id;
+        if (id === jobId && data.status === 'failed') {
+          cleanup();
+          reject(new Error(data.error || 'OCR job failed'));
+        } else if (id === jobId && data.status === 'pending') {
+          onProgress(data.progress || 0, `Retrying... (${data.retryCount})`);
+        }
+      };
+      
+      const onJobCancelled = (data) => {
+        const id = data.jobId || data.id;
+        if (id === jobId) {
+          cleanup();
+          reject(new Error('OCR job was cancelled'));
+        }
+      };
+
+      if (socket) {
+        socket.on('job:progress', onJobProgress);
+        socket.on('job:completed', onJobCompleted);
+        socket.on('job:failed', onJobFailed);
+        socket.on('job:cancelled', onJobCancelled);
+      }
+
+      // Low-frequency REST fallback
+      const checkRest = async () => {
+        handleSignal(); // Check abort
+        try {
+          const pollRes = await authFetch(`/api/v2/jobs/${jobId}`);
+          if (!pollRes.ok) return;
+          const { data: job } = await pollRes.json();
+          
+          if (job.status === 'failed') {
+            cleanup();
+            reject(new Error(job.error || 'OCR job failed'));
+          } else if (job.status === 'cancelled') {
+            cleanup();
+            reject(new Error('OCR job was cancelled'));
+          } else if (job.status === 'completed') {
+            regions = job.result?.regions || job.result || [];
+            cleanup();
+            resolve();
+          } else if (job.progressMessage) {
+            onProgress(job.progress, job.progressMessage);
+          }
+        } catch (err) {
+          console.error('OCR fallback poll failed:', err);
+        }
+      };
+
+      fallbackInterval = setInterval(checkRest, 10000); // 10s fallback
+    });
 
     if (regions.length === 0) {
       throw new Error('No text regions detected by Grok Vision.');

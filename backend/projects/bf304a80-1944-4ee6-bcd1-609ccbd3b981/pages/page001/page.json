@@ -1,0 +1,442 @@
+{
+  "id": "page001",
+  "version": 31,
+  "originalImage": "original.jpg",
+  "cleanImage": null,
+  "bubbles": [
+    {
+      "id": 1783336336763,
+      "originalText": "YOU'RE UP EARLY?",
+      "translatedText": "YOU'RE UP EARLY?",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 308,
+        "y0": 225.00003051757812,
+        "x1": 588,
+        "y1": 505.0000305175781
+      },
+      "coverBox": {
+        "x0": 123,
+        "y0": 1043,
+        "x1": 347,
+        "y1": 1267
+      },
+      "translationBox": {
+        "x0": 117.4,
+        "y0": 1054.2,
+        "x1": 352.6,
+        "y1": 1255.8
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "YOU'RE UP EARLY?",
+      "preview": "YOU'RE",
+      "text_bbox": {
+        "x0": 165,
+        "y0": 1125,
+        "x1": 325,
+        "y1": 1205
+      },
+      "text_lines": [
+        "YOU'RE UP",
+        "EARLY?"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783336336764,
+      "originalText": "LOOK WHO'S TALKING.",
+      "translatedText": "LOOK WHO'S TALKINHello world from Tab 2!G.",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 460,
+        "y0": 1230,
+        "x1": 710,
+        "y1": 1480
+      },
+      "coverBox": {
+        "x0": 485,
+        "y0": 1255,
+        "x1": 685,
+        "y1": 1455
+      },
+      "translationBox": {
+        "x0": 480,
+        "y0": 1265,
+        "x1": 690,
+        "y1": 1445
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "LOOK WHO'S TALKING.",
+      "preview": "LOOK",
+      "text_bbox": {
+        "x0": 505,
+        "y0": 1335,
+        "x1": 685,
+        "y1": 1375
+      },
+      "text_lines": [
+        "LOOK WHO'S",
+        "TALKING."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "translationManuallyEdited": true
+    },
+    {
+      "id": 1783336336765,
+      "originalText": "I CAME A BIT LATE.",
+      "translatedText": "I CAME A BIT LATE.",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 40,
+        "y0": 1760,
+        "x1": 310,
+        "y1": 1980
+      },
+      "coverBox": {
+        "x0": 67,
+        "y0": 1782,
+        "x1": 283,
+        "y1": 1958
+      },
+      "translationBox": {
+        "x0": 61.6,
+        "y0": 1790.8,
+        "x1": 288.4,
+        "y1": 1949.2
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "speech",
+      "text": "I CAME A BIT LATE.",
+      "preview": "I CAME",
+      "text_bbox": {
+        "x0": 85,
+        "y0": 1865,
+        "x1": 265,
+        "y1": 1925
+      },
+      "text_lines": [
+        "I CAME A BIT",
+        "LATE."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783336336766,
+      "originalText": "SO HE STAYED UP ALL NIGHT?",
+      "translatedText": "SO HE STAYED UP ALL NIGHT?",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 360,
+        "y0": 2000,
+        "x1": 710,
+        "y1": 2350
+      },
+      "coverBox": {
+        "x0": 395,
+        "y0": 2035,
+        "x1": 675,
+        "y1": 2315
+      },
+      "translationBox": {
+        "x0": 388,
+        "y0": 2049,
+        "x1": 682,
+        "y1": 2301
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "italic",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "thought",
+      "text": "SO HE STAYED UP ALL NIGHT?",
+      "preview": "SO HE",
+      "text_bbox": {
+        "x0": 450,
+        "y0": 2175,
+        "x1": 630,
+        "y1": 2235
+      },
+      "text_lines": [
+        "SO HE STAYED UP",
+        "ALL NIGHT?"
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": "manual_1783338918849",
+      "bbox": {
+        "x0": 544,
+        "y0": 410,
+        "x1": 736,
+        "y1": 502
+      },
+      "originalText": "",
+      "translatedText": "Test5Tab2Edit",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      },
+      "translationManuallyEdited": true
+    }
+  ],
+  "pipeline": {
+    "ocrCompleted": false,
+    "translationCompleted": false,
+    "cleanCompleted": false
+  },
+  "camera": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "uiState": {
+    "selectedBubbleId": "manual_1783338918849",
+    "isSidebarExpanded": true,
+    "isLeftSidebarExpanded": true
+  }
+}

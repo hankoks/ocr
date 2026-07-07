@@ -1,0 +1,12 @@
+{
+  "id": "bf304a80-1944-4ee6-bcd1-609ccbd3b981",
+  "name": "row-1-column-1 (2).jpg",
+  "createdAt": "2026-07-06T11:11:55.227Z",
+  "updatedAt": "2026-07-06T12:02:16.483Z",
+  "pages": [
+    "page001"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 1,
+  "totalBubbles": 0
+}

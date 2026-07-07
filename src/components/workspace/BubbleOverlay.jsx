@@ -2,15 +2,21 @@ import React from 'react';
 import useStore from '../../store.js';
 import { useBubbleDrag } from './useBubbleDrag.js';
 import { getBubbleContainerStyle, getBubbleTextStyle, getBubbleSfxStyle } from '../../utils/bubbleStyleUtils.js';
+import { useAuth } from '../../auth/AuthContext.jsx';
 
 export default React.memo(function BubbleOverlay({ id, index }) {
   const bubble = useStore(state => state.bubbles.find(b => b.id === id));
   const selectedBubbleId = useStore(state => state.selectedBubbleId);
   const setSelectedBubbleId = useStore(state => state.setSelectedBubbleId);
   const moveModeBubbleId = useStore(state => state.moveModeBubbleId);
+  const lockedBubbles = useStore(state => state.lockedBubbles);
   const { handlePointerDown } = useBubbleDrag();
+  const { user } = useAuth();
 
   if (!bubble || !bubble.bbox) return null;
+
+  const lockInfo = lockedBubbles[id];
+  const isLockedByOther = lockInfo && lockInfo.userId !== user?.id;
 
   const isSelected = selectedBubbleId === id;
   const isMovingThis = moveModeBubbleId === id;
@@ -101,8 +107,14 @@ export default React.memo(function BubbleOverlay({ id, index }) {
   return (
     <div 
       className="react-bubble-overlay"
-      style={style}
+      style={{
+        ...style,
+        border: isLockedByOther ? '2px dashed #ff8800' : style.border,
+        opacity: isLockedByOther ? 0.6 : 1,
+        pointerEvents: isLockedByOther ? 'none' : 'auto'
+      }}
       onPointerDown={(e) => {
+        if (isLockedByOther) return;
         if (!moveModeBubbleId) {
           handlePointerDown(e, bubble);
           setSelectedBubbleId(id);
@@ -111,12 +123,31 @@ export default React.memo(function BubbleOverlay({ id, index }) {
         }
       }}
       onClick={(e) => {
+        if (isLockedByOther) return;
         e.stopPropagation();
         if (!moveModeBubbleId) {
           setSelectedBubbleId(id);
         }
       }}
     >
+      {isLockedByOther && (
+        <div style={{
+          position: 'absolute',
+          top: '-24px',
+          right: '0px',
+          background: '#ff8800',
+          color: '#fff',
+          padding: '2px 6px',
+          fontSize: '12px',
+          fontWeight: 'bold',
+          borderRadius: '4px',
+          whiteSpace: 'nowrap',
+          boxShadow: '0 2px 4px rgba(0,0,0,0.5)',
+          pointerEvents: 'none'
+        }}>
+          🔒 {lockInfo.userName}
+        </div>
+      )}
       {index !== undefined && (
         <div style={badgeStyle}>
           [{index}] {typeDisplay}

@@ -1,6 +1,6 @@
 {
   "id": "page001",
-  "version": 1,
+  "version": 8,
   "originalImage": null,
   "cleanImage": null,
   "bubbles": [],
@@ -14,5 +14,9 @@
     "panX": 0,
     "panY": 0
   },
-  "uiState": null
+  "uiState": {
+    "selectedBubbleId": null,
+    "isSidebarExpanded": true,
+    "isLeftSidebarExpanded": true
+  }
 }

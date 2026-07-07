@@ -1,0 +1,14 @@
+{
+  "id": "d9645d08-a6ca-4413-a112-6ec420d90775",
+  "name": "Project d9645d",
+  "createdAt": "2026-07-07T03:11:59.948Z",
+  "updatedAt": "2026-07-07T03:12:10.298Z",
+  "pages": [
+    "page001",
+    "page002",
+    "page003"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 3,
+  "totalBubbles": 0
+}

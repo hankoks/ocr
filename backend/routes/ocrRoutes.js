@@ -62,7 +62,23 @@ router.post('/detect-bubbles', async (req, res) => {
   const payloadSizeBytes = Buffer.from(base64Data, 'base64').length;
 
   try {
-    // 1. GRID TILER FOR TALL WEBTOONS
+    const result = await processDetectBubbles(image, provider);
+    return res.json(result);
+  } catch (err) {
+    console.error('[OCRRoutes] Error:', err.message);
+    return res.status(502).json({ error: err.message, raw: err.raw });
+  }
+});
+
+// Extracted logic for reuse in Job Queue
+export async function processDetectBubbles(image, provider, onProgress = () => {}) {
+  const activeProvider = provider || process.env.VISION_DETECTOR_PROVIDER || 'grok';
+  
+  const base64Data = image.split(',')[1];
+
+  onProgress(20, 'Tiling image for AI detection...');
+
+  // 1. GRID TILER FOR TALL WEBTOONS
     // Qwen struggles with extreme aspect ratios (e.g. 1:15). We slice the image into 1000px blocks
     // and tile them into a roughly square grid (e.g. 3200x4000) for perfect bounding box accuracy.
     const buffer = Buffer.from(base64Data, 'base64');
@@ -130,14 +146,17 @@ If no text regions exist, return {"regions": []}`;
 
     const startTime = Date.now();
     
-    // Always use Qwen for single-pass as it performs the best
     const model = process.env.OCR_VISION_MODEL || 'qwen/qwen2.5-vl-72b-instruct';
+    
+    onProgress(50, 'AI request: Waiting for vision model inference...');
     
     const result = await callGrok(
       [{ role: 'system', content: systemPrompt }, userMessage],
       { model, temperature: 0, maxTokens: 16384, responseFormat: { type: 'json_object' } }
     );
     const detectionTime = Date.now() - startTime;
+
+    onProgress(80, 'Parsing AI response...');
 
     // Parse JSON from response
     let regions = [];
@@ -175,11 +194,9 @@ If no text regions exist, return {"regions": []}`;
             fs.writeFileSync(`debug_failed_raw_response_${activeProvider}.txt`, result);
           }).catch(() => {});
           
-          return res.status(502).json({ 
-            error: 'Model returned invalid JSON for bubble detection.', 
-            parseError: jsonErr.message,
-            rawResponsePreview: result.substring(0, 500) 
-          });
+          const errorObj = new Error('Model returned invalid JSON for bubble detection.');
+          errorObj.raw = result.substring(0, 500);
+          throw errorObj;
         }
       }
       
@@ -206,7 +223,9 @@ If no text regions exist, return {"regions": []}`;
         fs.writeFileSync(`debug_failed_raw_response_${activeProvider}.txt`, result);
       }).catch(() => {});
       
-      return res.status(502).json({ error: 'Model returned invalid JSON for bubble detection.', raw: result.substring(0, 1000) });
+      const errorObj = new Error('Model returned invalid JSON for bubble detection.');
+      errorObj.raw = result.substring(0, 1000);
+      throw errorObj;
     }
 
     // Un-map grid coordinates back to original image
@@ -277,12 +296,9 @@ If no text regions exist, return {"regions": []}`;
       fs.writeFileSync(`debug_normalized_response_${activeProvider}.json`, JSON.stringify(normalized, null, 2));
     }).catch(() => {});
 
-    return res.json({ regions: normalized, total_detected: normalized.length, detection_time_ms: detectionTime, provider: activeProvider });
-  } catch (err) {
-    console.error('[OCRRoutes] Error:', err.message);
-    return res.status(502).json({ error: err.message });
-  }
-});
+    onProgress(95, 'Saving results...');
+    return { regions: normalized, total_detected: normalized.length, detection_time_ms: detectionTime, provider: activeProvider };
+}
 
 router.post('/torii/auto-clean', async (req, res) => {
   const { image } = req.body;

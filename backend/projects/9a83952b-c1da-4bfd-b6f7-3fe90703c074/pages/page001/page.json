@@ -1,0 +1,799 @@
+{
+  "id": "page001",
+  "version": 28,
+  "originalImage": "original.jpg",
+  "cleanImage": null,
+  "bubbles": [
+    {
+      "id": 1783380706035,
+      "originalText": "끝닿봄을 맡게 된 날이 엊그제 같은데\n벌써 시즌 1이 마무리되었네요.",
+      "translatedText": "tttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 130,
+        "y0": 580,
+        "x1": 680,
+        "y1": 680
+      },
+      "coverBox": {
+        "x0": 185,
+        "y0": 590,
+        "x1": 625,
+        "y1": 670
+      },
+      "translationBox": {
+        "x0": 174,
+        "y0": 594,
+        "x1": 636,
+        "y1": 666
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "Comic Sans MS",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": 36,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "text",
+      "text": "끝닿봄을 맡게 된 날이 엊그제 같은데\n벌써 시즌 1이 마무리되었네요.",
+      "preview": "끝닿",
+      "text_bbox": {
+        "x0": 130,
+        "y0": 580,
+        "x1": 680,
+        "y1": 680
+      },
+      "text_lines": [
+        "끝닿봄을 맡게 된 날이 엊그제 같은데",
+        "벌써 시즌 1이 마무리되었네요."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal",
+      "translationManuallyEdited": true
+    },
+    {
+      "id": 1783380706036,
+      "originalText": "앞으로도 함께할 많은 회차가 남았지만\n여기까지 올 수 있게 도와주신 PD님과\n늘 멋진 퀄리티로 콘티를 전달해 주시는\n각색 작가님께 감사 인사 전합니다.",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 120,
+        "y0": 730,
+        "x1": 690,
+        "y1": 930
+      },
+      "coverBox": {
+        "x0": 177,
+        "y0": 750,
+        "x1": 633,
+        "y1": 910
+      },
+      "translationBox": {
+        "x0": 165.6,
+        "y0": 758,
+        "x1": 644.4,
+        "y1": 902
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "text",
+      "text": "앞으로도 함께할 많은 회차가 남았지만\n여기까지 올 수 있게 도와주신 PD님과\n늘 멋진 퀄리티로 콘티를 전달해 주시는\n각색 작가님께 감사 인사 전합니다.",
+      "preview": "앞으",
+      "text_bbox": {
+        "x0": 120,
+        "y0": 730,
+        "x1": 690,
+        "y1": 930
+      },
+      "text_lines": [
+        "앞으로도 함께할 많은 회차가 남았지만",
+        "여기까지 올 수 있게 도와주신 PD님과",
+        "늘 멋진 퀄리티로 콘티를 전달해 주시는",
+        "각색 작가님께 감사 인사 전합니다."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783380706037,
+      "originalText": "무엇보다 끝닿봄을 보러\n찾아와주시는 독자님들께\n정말 감사드리며,\n즐겁게 감상하셨기를 바랍니다.\n애정 담긴 댓글들도 다 챙겨보고 있습니다ㅎㅎ",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 200,
+        "y0": 1000,
+        "x1": 650,
+        "y1": 1220
+      },
+      "coverBox": {
+        "x0": 245,
+        "y0": 1022,
+        "x1": 605,
+        "y1": 1198
+      },
+      "translationBox": {
+        "x0": 236,
+        "y0": 1030.8,
+        "x1": 614,
+        "y1": 1189.2
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "text",
+      "text": "무엇보다 끝닿봄을 보러\n찾아와주시는 독자님들께\n정말 감사드리며,\n즐겁게 감상하셨기를 바랍니다.\n애정 담긴 댓글들도 다 챙겨보고 있습니다ㅎㅎ",
+      "preview": "무엇",
+      "text_bbox": {
+        "x0": 200,
+        "y0": 1000,
+        "x1": 650,
+        "y1": 1220
+      },
+      "text_lines": [
+        "무엇보다 끝닿봄을 보러",
+        "찾아와주시는 독자님들께",
+        "정말 감사드리며,",
+        "즐겁게 감상하셨기를 바랍니다.",
+        "애정 담긴 댓글들도 다 챙겨보고 있습니다ㅎㅎ"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783380706038,
+      "originalText": "그럼 휴식 기간을 가진 후에 잘 정비하여\n시즌 2로 다시 뵙겠습니다.",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 110,
+        "y0": 1310,
+        "x1": 690,
+        "y1": 1410
+      },
+      "coverBox": {
+        "x0": 168,
+        "y0": 1320,
+        "x1": 632,
+        "y1": 1400
+      },
+      "translationBox": {
+        "x0": 156.4,
+        "y0": 1324,
+        "x1": 643.6,
+        "y1": 1396
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "text",
+      "text": "그럼 휴식 기간을 가진 후에 잘 정비하여\n시즌 2로 다시 뵙겠습니다.",
+      "preview": "그럼",
+      "text_bbox": {
+        "x0": 110,
+        "y0": 1310,
+        "x1": 690,
+        "y1": 1410
+      },
+      "text_lines": [
+        "그럼 휴식 기간을 가진 후에 잘 정비하여",
+        "시즌 2로 다시 뵙겠습니다."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783380706039,
+      "originalText": "감사합니다.",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 310,
+        "y0": 1460,
+        "x1": 490,
+        "y1": 1510
+      },
+      "coverBox": {
+        "x0": 328,
+        "y0": 1465,
+        "x1": 472,
+        "y1": 1505
+      },
+      "translationBox": {
+        "x0": 324.4,
+        "y0": 1467,
+        "x1": 475.6,
+        "y1": 1503
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "text",
+      "text": "감사합니다.",
+      "preview": "감사",
+      "text_bbox": {
+        "x0": 310,
+        "y0": 1460,
+        "x1": 490,
+        "y1": 1510
+      },
+      "text_lines": [
+        "감사합니다."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783380706040,
+      "originalText": "시즌 1 완결\n감사합니다!",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 80,
+        "y0": 1800,
+        "x1": 300,
+        "y1": 1900
+      },
+      "coverBox": {
+        "x0": 102,
+        "y0": 1810,
+        "x1": 278,
+        "y1": 1890
+      },
+      "translationBox": {
+        "x0": 97.6,
+        "y0": 1814,
+        "x1": 282.4,
+        "y1": 1886
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "text",
+      "text": "시즌 1 완결\n감사합니다!",
+      "preview": "시즌",
+      "text_bbox": {
+        "x0": 80,
+        "y0": 1800,
+        "x1": 300,
+        "y1": 1900
+      },
+      "text_lines": [
+        "시즌 1 완결",
+        "감사합니다!"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783380706041,
+      "originalText": "submit@crackent.com\ncrack_webtoon",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 540,
+        "y0": 3010,
+        "x1": 740,
+        "y1": 3060
+      },
+      "coverBox": {
+        "x0": 560,
+        "y0": 3015,
+        "x1": 720,
+        "y1": 3055
+      },
+      "translationBox": {
+        "x0": 556,
+        "y0": 3017,
+        "x1": 724,
+        "y1": 3053
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "text",
+      "text": "submit@crackent.com\ncrack_webtoon",
+      "preview": "subm",
+      "text_bbox": {
+        "x0": 540,
+        "y0": 3010,
+        "x1": 740,
+        "y1": 3060
+      },
+      "text_lines": [
+        "submit@crackent.com",
+        "crack_webtoon"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal"
+    },
+    {
+      "id": 1783380706042,
+      "originalText": "원작 피아A\n그림 파건\n각색 철중이\n프로듀싱 크랙ENT\n타이틀 크랙ENT_브랜딩팀",
+      "translatedText": "",
+      "toriiTranslatedText": "",
+      "translationError": null,
+      "sourceType": "local_ocr",
+      "ocrStatus": "ok",
+      "ocrIssues": [],
+      "needsReview": false,
+      "reviewed": false,
+      "skipTranslation": false,
+      "manuallyAdded": false,
+      "manuallyEdited": false,
+      "toriiDraftUsed": false,
+      "bbox": {
+        "x0": 510,
+        "y0": 2790,
+        "x1": 760,
+        "y1": 2970
+      },
+      "coverBox": {
+        "x0": 535,
+        "y0": 2808,
+        "x1": 735,
+        "y1": 2952
+      },
+      "translationBox": {
+        "x0": 530,
+        "y0": 2815.2,
+        "x1": 740,
+        "y1": 2944.8
+      },
+      "translationCandidates": {
+        "torii": {
+          "text": "",
+          "status": "empty",
+          "error": ""
+        },
+        "ollama": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "gemini": {
+          "text": "",
+          "status": "idle",
+          "error": ""
+        },
+        "manual": {
+          "text": "",
+          "status": "idle"
+        },
+        "polish": {
+          "text": "",
+          "status": "idle",
+          "error": "",
+          "warning": "",
+          "source": ""
+        }
+      },
+      "fontFamily": "CCMightyMouth",
+      "fontStyle": "normal",
+      "fontWeight": "normal",
+      "textDecoration": "none",
+      "fontSize": null,
+      "autoFitText": true,
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "lineHeight": 1.1,
+      "letterSpacing": 0,
+      "color": "#000000",
+      "strokeColor": "#ffffff",
+      "strokeWidth": 0.5,
+      "opacity": 1,
+      "rotation": 0,
+      "paddingTop": 4,
+      "paddingRight": 4,
+      "paddingBottom": 4,
+      "paddingLeft": 4,
+      "type": "text",
+      "text": "원작 피아A\n그림 파건\n각색 철중이\n프로듀싱 크랙ENT\n타이틀 크랙ENT_브랜딩팀",
+      "preview": "원작",
+      "text_bbox": {
+        "x0": 510,
+        "y0": 2790,
+        "x1": 760,
+        "y1": 2970
+      },
+      "text_lines": [
+        "원작 피아A",
+        "그림 파건",
+        "각색 철중이",
+        "프로듀싱 크랙ENT",
+        "타이틀 크랙ENT_브랜딩팀"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "horizontal"
+    }
+  ],
+  "pipeline": {
+    "ocrCompleted": false,
+    "translationCompleted": false,
+    "cleanCompleted": false
+  },
+  "camera": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "uiState": {
+    "selectedBubbleId": null,
+    "isSidebarExpanded": true,
+    "isLeftSidebarExpanded": true
+  }
+}

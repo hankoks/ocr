@@ -1,0 +1,14 @@
+{
+  "id": "27cf43ba-e360-4ade-b430-151b23f78e09",
+  "name": "Project 27cf43",
+  "createdAt": "2026-07-07T00:59:37.685Z",
+  "updatedAt": "2026-07-07T00:59:44.763Z",
+  "pages": [
+    "page001",
+    "page002",
+    "page003"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 3,
+  "totalBubbles": 0
+}

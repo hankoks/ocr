@@ -1,0 +1,12 @@
+{
+  "id": "601c1847-a413-41ee-b77c-d46875a0d219",
+  "name": "06project.jpg",
+  "createdAt": "2026-07-06T10:18:30.396Z",
+  "updatedAt": "2026-07-06T10:20:19.594Z",
+  "pages": [
+    "page001"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 1,
+  "totalBubbles": 0
+}

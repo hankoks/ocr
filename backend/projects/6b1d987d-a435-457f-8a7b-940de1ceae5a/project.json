@@ -1,0 +1,14 @@
+{
+  "id": "6b1d987d-a435-457f-8a7b-940de1ceae5a",
+  "name": "Project 6b1d98",
+  "createdAt": "2026-07-07T02:29:48.053Z",
+  "updatedAt": "2026-07-07T02:29:57.764Z",
+  "pages": [
+    "page001",
+    "page002",
+    "page003"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 3,
+  "totalBubbles": 0
+}

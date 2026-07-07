@@ -1,0 +1,12 @@
+{
+  "id": "a9765522-bb00-4860-ba49-6cef5156e113",
+  "name": "Project a97655",
+  "createdAt": "2026-07-06T12:06:18.971Z",
+  "updatedAt": "2026-07-06T12:06:18.971Z",
+  "pages": [
+    "page001"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 1,
+  "totalBubbles": 0
+}

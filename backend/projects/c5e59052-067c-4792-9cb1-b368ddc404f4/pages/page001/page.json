@@ -1,0 +1,90 @@
+{
+  "id": "page001",
+  "version": 15,
+  "originalImage": "original.jpg",
+  "cleanImage": null,
+  "bubbles": [
+    {
+      "id": "manual_1783391230336",
+      "bbox": {
+        "x0": 262.3000183105469,
+        "y0": 323.00001525878906,
+        "x1": 287.2999572753906,
+        "y1": 472.6000213623047
+      },
+      "originalText": "",
+      "translatedText": "jsklsl;s",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      },
+      "translationManuallyEdited": true
+    },
+    {
+      "id": "manual_1783391287795",
+      "bbox": {
+        "x0": 592.7999877929688,
+        "y0": 293,
+        "x1": 608.4000244140625,
+        "y1": 309.3999938964844
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    }
+  ],
+  "pipeline": {
+    "ocrCompleted": false,
+    "translationCompleted": false,
+    "cleanCompleted": false
+  },
+  "camera": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "uiState": {
+    "selectedBubbleId": "manual_1783391230336",
+    "isSidebarExpanded": true,
+    "isLeftSidebarExpanded": true
+  }
+}

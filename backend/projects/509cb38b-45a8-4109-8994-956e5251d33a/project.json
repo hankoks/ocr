@@ -1,0 +1,14 @@
+{
+  "id": "509cb38b-45a8-4109-8994-956e5251d33a",
+  "name": "Project 509cb3",
+  "createdAt": "2026-07-07T01:14:50.837Z",
+  "updatedAt": "2026-07-07T01:14:56.914Z",
+  "pages": [
+    "page001",
+    "page002",
+    "page003"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 3,
+  "totalBubbles": 0
+}

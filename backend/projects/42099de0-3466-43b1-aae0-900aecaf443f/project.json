@@ -1,0 +1,14 @@
+{
+  "id": "42099de0-3466-43b1-aae0-900aecaf443f",
+  "name": "Project 42099d",
+  "createdAt": "2026-07-07T03:16:07.943Z",
+  "updatedAt": "2026-07-07T03:16:18.014Z",
+  "pages": [
+    "page001",
+    "page002",
+    "page003"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 3,
+  "totalBubbles": 0
+}

@@ -1,0 +1,12 @@
+{
+  "id": "a4104cbe-f257-48e0-95cd-f20a1342e45f",
+  "name": "05f.jpg",
+  "createdAt": "2026-07-06T11:08:35.666Z",
+  "updatedAt": "2026-07-07T00:12:36.675Z",
+  "pages": [
+    "page001"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 1,
+  "totalBubbles": 0
+}

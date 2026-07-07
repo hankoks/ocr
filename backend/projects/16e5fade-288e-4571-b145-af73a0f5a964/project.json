@@ -1,0 +1,12 @@
+{
+  "id": "16e5fade-288e-4571-b145-af73a0f5a964",
+  "name": "art1",
+  "createdAt": "2026-07-06T10:02:49.983Z",
+  "updatedAt": "2026-07-06T10:07:37.835Z",
+  "pages": [
+    "page001"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 1,
+  "totalBubbles": 0
+}

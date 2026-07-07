@@ -98,6 +98,30 @@ export function initDatabase() {
     )
   `);
 
+    // ==========================================
+    // PHASE 3: BACKGROUND JOBS SCHEMA
+    // ==========================================
+    db.exec(`
+      CREATE TABLE IF NOT EXISTS jobs (
+        id TEXT PRIMARY KEY,
+        userId INTEGER,
+        projectId TEXT,
+        type TEXT NOT NULL,
+        status TEXT DEFAULT 'pending',
+        progress INTEGER DEFAULT 0,
+        progressMessage TEXT,
+        payloadPath TEXT,
+        result TEXT,
+        error TEXT,
+        retryCount INTEGER DEFAULT 0,
+        createdAt INTEGER NOT NULL DEFAULT (unixepoch()),
+        updatedAt INTEGER NOT NULL DEFAULT (unixepoch()),
+        startedAt INTEGER,
+        completedAt INTEGER,
+        FOREIGN KEY (userId) REFERENCES users(id)
+      )
+    `);
+
   // ═══ SYSTEM SETTINGS ═══
   db.exec(`
     CREATE TABLE IF NOT EXISTS system_settings (
@@ -117,6 +141,8 @@ export function initDatabase() {
     CREATE INDEX IF NOT EXISTS idx_audit_logs_userId ON audit_logs(userId);
     CREATE INDEX IF NOT EXISTS idx_audit_logs_action ON audit_logs(action);
     CREATE INDEX IF NOT EXISTS idx_audit_logs_createdAt ON audit_logs(createdAt);
+    CREATE INDEX IF NOT EXISTS idx_jobs_status ON jobs(status);
+    CREATE INDEX IF NOT EXISTS idx_jobs_type ON jobs(type);
   `);
 
   // ═══ MIGRATIONS ═══

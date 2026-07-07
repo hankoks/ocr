@@ -1,0 +1,14 @@
+{
+  "id": "22d270af-1711-4fa8-a36e-9c473e89e818",
+  "name": "Project 22d270",
+  "createdAt": "2026-07-07T01:09:57.810Z",
+  "updatedAt": "2026-07-07T01:10:03.259Z",
+  "pages": [
+    "page001",
+    "page002",
+    "page003"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 3,
+  "totalBubbles": 0
+}

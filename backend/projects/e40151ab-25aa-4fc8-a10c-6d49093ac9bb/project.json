@@ -1,0 +1,14 @@
+{
+  "id": "e40151ab-25aa-4fc8-a10c-6d49093ac9bb",
+  "name": "Project e40151",
+  "createdAt": "2026-07-07T03:03:00.985Z",
+  "updatedAt": "2026-07-07T03:03:10.928Z",
+  "pages": [
+    "page001",
+    "page002",
+    "page003"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 3,
+  "totalBubbles": 0
+}

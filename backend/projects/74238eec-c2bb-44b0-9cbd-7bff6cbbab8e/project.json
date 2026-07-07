@@ -1,0 +1,12 @@
+{
+  "id": "74238eec-c2bb-44b0-9cbd-7bff6cbbab8e",
+  "name": "ss",
+  "createdAt": "2026-07-06T10:56:31.180Z",
+  "updatedAt": "2026-07-06T11:00:46.028Z",
+  "pages": [
+    "page001"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 1,
+  "totalBubbles": 0
+}

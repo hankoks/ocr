@@ -1,0 +1,22 @@
+{
+  "id": "page002",
+  "version": 2,
+  "originalImage": "original.jpg",
+  "cleanImage": null,
+  "bubbles": [],
+  "pipeline": {
+    "ocrCompleted": false,
+    "translationCompleted": false,
+    "cleanCompleted": false
+  },
+  "camera": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "uiState": {
+    "selectedBubbleId": null,
+    "isSidebarExpanded": true,
+    "isLeftSidebarExpanded": true
+  }
+}

@@ -10,31 +10,7 @@ import CanvasWorkspace from './CanvasWorkspace.jsx';
 // Wait, the easiest way is to create an inner component or pass down methods from the render prop
 // BubbleLayer replaced by CanvasWorkspace
 
-function ViewerInner({ imageSrc, imageRef }) {
-  React.useEffect(() => {
-    console.log("ViewerInner MOUNTED");
-    return () => console.log("ViewerInner UNMOUNTED");
-  }, []);
-
-  React.useEffect(() => {
-    console.log("ViewerInner imageSrc changed to:", imageSrc);
-  }, [imageSrc]);
-
-  return (
-    <>
-      <img 
-        ref={imageRef}
-        src={imageSrc} 
-        alt="Webtoon" 
-        style={{ display: 'block', maxWidth: 'none' }}
-        onLoad={(e) => {
-          useStore.setState({ imageWidth: e.target.naturalWidth, imageHeight: e.target.naturalHeight });
-        }}
-      />
-      <CanvasWorkspace />
-    </>
-  );
-}
+import WebtoonPageContainer from './WebtoonPageContainer.jsx';
 
 function NavigationBinder({ transformMethods, containerRef, imageRef }) {
   useBubbleNavigation(transformMethods, containerRef, imageRef);
@@ -42,30 +18,34 @@ function NavigationBinder({ transformMethods, containerRef, imageRef }) {
 }
 
 export default function WebtoonViewer() {
-  const currentFile = useStore(state => state.currentFile);
+  const currentProjectId = useStore(state => state.currentProjectId);
+  const currentPageId = useStore(state => state.currentPageId);
+  const projectMeta = useStore(state => state.projectMeta);
+  const viewMode = useStore(state => state.viewMode);
+  
   const moveModeBubbleId = useStore(state => state.moveModeBubbleId);
   const placementModeBubbleId = useStore(state => state.placementModeBubbleId);
   const cameraState = useStore(state => state.cameraState);
   const setCameraState = useStore(state => state.setCameraState);
+  
   const imageRef = useRef(null);
   const containerRef = useRef(null);
 
-  const [imageSrc, setImageSrc] = React.useState(null);
-
-  React.useEffect(() => {
-    if (currentFile) {
-      const url = URL.createObjectURL(currentFile);
-      setImageSrc(url);
-      return () => URL.revokeObjectURL(url);
-    } else {
-      setImageSrc(document.getElementById('image-preview')?.src || null);
+  // Determine which pages to render based on viewMode
+  const pagesToRender = React.useMemo(() => {
+    if (!projectMeta || !projectMeta.pages) {
+      return currentPageId ? [currentPageId] : [];
     }
-  }, [currentFile]);
+    if (viewMode === 'single') {
+      return currentPageId ? [currentPageId] : [];
+    }
+    return projectMeta.pages; // 'webtoon' mode returns all pages
+  }, [viewMode, currentPageId, projectMeta]);
 
-  if (!imageSrc) {
+  if (pagesToRender.length === 0) {
     return (
       <div style={{ display: 'flex', height: '100%', alignItems: 'center', justifyContent: 'center', color: '#666' }}>
-        No image uploaded.
+        No pages to display.
       </div>
     );
   }
@@ -99,8 +79,14 @@ export default function WebtoonViewer() {
             </div>
             
             <TransformComponent wrapperStyle={{ width: '100%', height: '100%' }}>
-              <div style={{ position: 'relative' }}>
-                <ViewerInner imageSrc={imageSrc} imageRef={imageRef} />
+              <div ref={imageRef} style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
+                {pagesToRender.map((pid, idx) => (
+                  <WebtoonPageContainer 
+                    key={pid} 
+                    pageId={pid} 
+                    projectId={currentProjectId}
+                  />
+                ))}
               </div>
             </TransformComponent>
             

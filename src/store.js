@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { authFetch, API_BASE } from './auth/authApi.js';
+import { getSocket } from './auth/socketClient.js';
 import { OcrService } from './services/OcrService.js';
 import { TranslationService } from './services/TranslationService.js';
 import { ExportService } from './services/ExportService.js';
@@ -10,6 +11,31 @@ import { PIPELINE_TYPES, PIPELINE_STATUS, PIPELINE_EVENTS, PIPELINE_HISTORY_LIMI
 // --- Pipeline Manager Infrastructure (module-level, not serialized) ---
 export const pipelineEvents = new EventTarget();
 const _abortControllers = new Map();
+const _debounceTimers = new Map();
+export const clientId = crypto.randomUUID();
+export const processedEvents = new Set();
+
+function debounceSocketEmit(socket, projectId, pageId, bubbleId, partialData) {
+  if (!socket || !socket.connected) return;
+  const key = `${projectId}:${bubbleId}`;
+  const state = _debounceTimers.get(key) || { pendingData: {} };
+  
+  state.pendingData = { ...state.pendingData, ...partialData };
+  _debounceTimers.set(key, state);
+  
+  clearTimeout(state.timer);
+  state.timer = setTimeout(() => {
+    socket.emit('bubble:update', { 
+      projectId, 
+      pageId, 
+      bubbleId, 
+      partialData: state.pendingData,
+      eventId: crypto.randomUUID(),
+      clientId 
+    });
+    _debounceTimers.delete(key);
+  }, 80); // 80ms throttle to prevent flooding
+}
 
 /** Persist only job metadata to localStorage (no images, OCR data, translations). */
 function _persistJobHistory(jobs) {
@@ -24,17 +50,34 @@ function _persistJobHistory(jobs) {
 }
 
 const useStore = create((set, get) => ({
+  clientId,
   bubbles: [],
   currentFile: null,
-
+  
+  // Real-time locking dictionary
+  lockedBubbles: {},
   
   // Project Management
   currentProjectId: null,
   currentPageId: null,
+  activeHoverPageId: null, // Tracks which page is currently under the cursor in Webtoon Mode
+  viewMode: 'single', // 'single' or 'webtoon'
+  setViewMode: (mode) => set((state) => {
+    if (mode === 'single' && state.currentPageId && state.pagesCache[state.currentPageId]) {
+      const pageState = state.pagesCache[state.currentPageId].state;
+      return {
+        viewMode: mode,
+        bubbles: pageState.bubbles || [],
+        pastBubbles: pageState.pastBubbles || [],
+        futureBubbles: pageState.futureBubbles || [],
+        cameraState: pageState.camera || { zoom: 1, panX: 0, panY: 0 }
+      };
+    }
+    return { viewMode: mode };
+  }),
+  
   projectMeta: null,
   pagesCache: {}, // { [pageId]: { state: { bubbles, pipeline, camera, uiState, originalImage, cleanImage, currentFile, version }, dirty: false, loadedAt: number, lastSavedAt: number, status: 'loading' | 'ready' | 'saving' | 'error', saveQueued: false } }
-  cameraState: { zoom: 1, panX: 0, panY: 0 },
-  isSaving: false,
   cameraState: { zoom: 1, panX: 0, panY: 0 },
   isSaving: false,
   
@@ -86,9 +129,12 @@ const useStore = create((set, get) => ({
   setProjectMeta: (meta) => set({ projectMeta: meta }),
   setCameraState: (camera) => set({ cameraState: camera }),
   
-  retrySavePage: async (pageId) => {
+  retrySavePage: async (pageIdParam) => {
+    const pageId = pageIdParam || get().currentPageId;
     const state = get();
     if (!state.currentProjectId || !pageId) return;
+
+    console.error(`[Store] savePage called for page ${pageId}`, new Error().stack);
     
     const cachedPage = get().pagesCache[pageId];
     if (!cachedPage || !cachedPage.dirty) return;
@@ -133,6 +179,10 @@ const useStore = create((set, get) => ({
             draft.pagesCache[pageId].status = 'ready';
             if (data.version) {
               draft.pagesCache[pageId].state.version = data.version;
+              const socket = getSocket();
+              if (socket.connected && state.currentProjectId) {
+                socket.emit('page:saved', { projectId: state.currentProjectId, pageId, version: data.version });
+              }
             }
             if (draft.pagesCache[pageId].saveQueued) {
               draft.pagesCache[pageId].saveQueued = false;
@@ -152,22 +202,23 @@ const useStore = create((set, get) => ({
     }
   },
 
-  savePage: async () => {
+  savePage: async (pageIdParam) => {
+    const pageId = pageIdParam || get().currentPageId;
     const state = get();
-    if (!state.currentProjectId || !state.currentPageId) return;
+    if (!state.currentProjectId || !pageId) return;
 
     // First sync the current active state to cache to ensure we have latest data
     state.syncCurrentStateToCache(true);
     
     // Grab the freshly synced cache
-    const cachedPage = get().pagesCache[state.currentPageId];
+    const cachedPage = get().pagesCache[pageId];
     if (!cachedPage || !cachedPage.dirty) return; // Skip if clean
     
     if (cachedPage.status === 'saving') {
       // Save already in progress, queue the next save
       set((draft) => {
-        if (draft.pagesCache[draft.currentPageId]) {
-          draft.pagesCache[draft.currentPageId].saveQueued = true;
+        if (draft.pagesCache[pageId]) {
+          draft.pagesCache[pageId].saveQueued = true;
         }
         return { pagesCache: draft.pagesCache };
       });
@@ -178,8 +229,8 @@ const useStore = create((set, get) => ({
     
     // Set status to saving
     set((draft) => {
-      if (draft.pagesCache[draft.currentPageId]) {
-        draft.pagesCache[draft.currentPageId].status = 'saving';
+      if (draft.pagesCache[pageId]) {
+        draft.pagesCache[pageId].status = 'saving';
       }
       return { pagesCache: draft.pagesCache };
     });
@@ -197,7 +248,7 @@ const useStore = create((set, get) => ({
         uiState: cachedPage.state.uiState
       };
 
-      const res = await authFetch(`/api/projects/${state.currentProjectId}/pages/${state.currentPageId}`, {
+      const res = await authFetch(`/api/projects/${state.currentProjectId}/pages/${pageId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -210,21 +261,25 @@ const useStore = create((set, get) => ({
       const data = await res.json();
       
       // Delete IDB recovery data upon successful backend save
-      await deleteRecoveryData(`ocr_recovery_${state.currentProjectId}_${state.currentPageId}`);
+      await deleteRecoveryData(`ocr_recovery_${state.currentProjectId}_${pageId}`);
       
       // Mark as clean on success
       set((draft) => {
-        if (draft.pagesCache[draft.currentPageId]) {
-          draft.pagesCache[draft.currentPageId].dirty = false;
-          draft.pagesCache[draft.currentPageId].lastSavedAt = Date.now();
-          draft.pagesCache[draft.currentPageId].status = 'ready';
+        if (draft.pagesCache[pageId]) {
+          draft.pagesCache[pageId].dirty = false;
+          draft.pagesCache[pageId].lastSavedAt = Date.now();
+          draft.pagesCache[pageId].status = 'ready';
           if (data.version) {
-            draft.pagesCache[draft.currentPageId].state.version = data.version;
+            draft.pagesCache[pageId].state.version = data.version;
+            const socket = getSocket();
+            if (socket.connected && draft.currentProjectId) {
+              socket.emit('page:saved', { projectId: draft.currentProjectId, pageId, version: data.version });
+            }
           }
-          if (draft.pagesCache[draft.currentPageId].saveQueued) {
-            draft.pagesCache[draft.currentPageId].saveQueued = false;
+          if (draft.pagesCache[pageId].saveQueued) {
+            draft.pagesCache[pageId].saveQueued = false;
             // A new modification happened during this save, requeue
-            setTimeout(() => get().savePage(), 0);
+            setTimeout(() => get().savePage(pageId), 0);
           }
         }
         return { pagesCache: draft.pagesCache };
@@ -232,10 +287,11 @@ const useStore = create((set, get) => ({
     } catch (err) {
       console.error('[Store] Auto-save failed:', err);
       set((draft) => {
-        if (draft.pagesCache[draft.currentPageId]) {
-          draft.pagesCache[draft.currentPageId].status = 'error';
+        const nextCache = { ...draft.pagesCache };
+        if (nextCache[pageId]) {
+          nextCache[pageId].status = 'error';
         }
-        return { pagesCache: draft.pagesCache };
+        return { pagesCache: nextCache };
       });
     } finally {
       set({ isSaving: false });
@@ -244,7 +300,7 @@ const useStore = create((set, get) => ({
 
   syncCurrentStateToCache: (markDirty = false) => {
     const state = get();
-    if (!state.currentPageId) return;
+    if (!state.currentPageId || state.viewMode === 'webtoon') return;
     
     set((draft) => {
       const existing = draft.pagesCache[draft.currentPageId];
@@ -288,7 +344,7 @@ const useStore = create((set, get) => ({
     // Save current state to backend immediately
     if (state.currentPageId) {
       state.syncCurrentStateToCache();
-      await state.savePage();
+      await state.savePage(state.currentPageId);
     }
     
     await state.loadPage(pageId);
@@ -298,20 +354,22 @@ const useStore = create((set, get) => ({
     const state = get();
     const projectId = state.currentProjectId;
     
-    // If already cached, just swap state
+    // If already cached, just swap state if in single mode
     if (state.pagesCache[pageId]) {
-      const cached = state.pagesCache[pageId].state;
-      set({
-        currentPageId: pageId,
-        bubbles: cached.bubbles || [],
-        cameraState: cached.camera || { zoom: 1, panX: 0, panY: 0 },
-        selectedBubbleId: cached.uiState?.selectedBubbleId || null,
-        isSidebarExpanded: cached.uiState?.isSidebarExpanded ?? true,
-        isLeftSidebarExpanded: cached.uiState?.isLeftSidebarExpanded ?? true,
-        currentFile: cached.currentFile || null,
-        pastBubbles: [],
-        futureBubbles: []
-      });
+      if (state.viewMode === 'single') {
+        const cached = state.pagesCache[pageId].state;
+        set({
+          currentPageId: pageId,
+          bubbles: cached.bubbles || [],
+          cameraState: cached.camera || { zoom: 1, panX: 0, panY: 0 },
+          selectedBubbleId: cached.uiState?.selectedBubbleId || null,
+          isSidebarExpanded: cached.uiState?.isSidebarExpanded ?? true,
+          isLeftSidebarExpanded: cached.uiState?.isLeftSidebarExpanded ?? true,
+          currentFile: cached.currentFile || null,
+          pastBubbles: [],
+          futureBubbles: []
+        });
+      }
       return;
     }
 
@@ -364,33 +422,40 @@ const useStore = create((set, get) => ({
         console.error('IDB get fail', err);
       }
 
-      set((draft) => ({
-        pagesCache: {
-          ...draft.pagesCache,
-          [pageId]: {
-            state: finalPageData,
-            dirty: isRecovered, // If we recovered it, it needs to be saved to the backend
-            loadedAt: Date.now(),
-            lastSavedAt: Date.now(),
-            status: 'ready',
-            saveQueued: false
+      set((draft) => {
+        const updates = {
+          pagesCache: {
+            ...draft.pagesCache,
+            [pageId]: {
+              state: finalPageData,
+              dirty: isRecovered, // If we recovered it, it needs to be saved to the backend
+              loadedAt: Date.now(),
+              lastSavedAt: Date.now(),
+              status: 'ready',
+              saveQueued: false
+            }
           }
-        },
-        currentPageId: pageId,
-        bubbles: finalPageData.bubbles || [],
-        cameraState: finalPageData.camera || { zoom: 1, panX: 0, panY: 0 },
-        selectedBubbleId: finalPageData.uiState?.selectedBubbleId || null,
-        isSidebarExpanded: finalPageData.uiState?.isSidebarExpanded ?? true,
-        isLeftSidebarExpanded: finalPageData.uiState?.isLeftSidebarExpanded ?? true,
-        currentFile: currentFileBlob,
-        pastBubbles: [],
-        futureBubbles: []
-      }));
+        };
+        
+        if (draft.viewMode === 'single') {
+          updates.currentPageId = pageId;
+          updates.bubbles = finalPageData.bubbles || [];
+          updates.cameraState = finalPageData.camera || { zoom: 1, panX: 0, panY: 0 };
+          updates.selectedBubbleId = finalPageData.uiState?.selectedBubbleId || null;
+          updates.isSidebarExpanded = finalPageData.uiState?.isSidebarExpanded ?? true;
+          updates.isLeftSidebarExpanded = finalPageData.uiState?.isLeftSidebarExpanded ?? true;
+          updates.currentFile = currentFileBlob;
+          updates.pastBubbles = [];
+          updates.futureBubbles = [];
+        }
+        
+        return updates;
+      });
       
       if (isRecovered) {
         toast.success('Recovered unsaved changes from previous session');
         // Trigger save to immediately persist the recovered data
-        setTimeout(() => get().savePage(), 100);
+        setTimeout(() => get().savePage(pageId), 100);
       }
     } catch (err) {
       console.error('[Store] Load page failed:', err);
@@ -401,6 +466,12 @@ const useStore = create((set, get) => ({
         }
         return { pagesCache: draft.pagesCache };
       });
+    } finally {
+      // After DB load finishes, request any missed real-time events
+      const socket = getSocket();
+      if (socket.connected && projectId) {
+        socket.emit('project:request_replay', { projectId, pageId });
+      }
     }
   },
 
@@ -442,58 +513,181 @@ const useStore = create((set, get) => ({
   },
 
   // Undo/Redo Actions
-  saveHistoryState: () => set((state) => ({
-    pastBubbles: [...state.pastBubbles, structuredClone(state.bubbles)],
-    futureBubbles: []
-  })),
-  undo: () => set((state) => {
-    if (state.pastBubbles.length === 0) return state;
-    const previous = state.pastBubbles[state.pastBubbles.length - 1];
-    const newPast = state.pastBubbles.slice(0, -1);
-    return {
-      pastBubbles: newPast,
-      futureBubbles: [structuredClone(state.bubbles), ...state.futureBubbles],
-      bubbles: previous
-    };
-  }),
-  redo: () => set((state) => {
-    if (state.futureBubbles.length === 0) return state;
-    const next = state.futureBubbles[0];
-    const newFuture = state.futureBubbles.slice(1);
-    return {
-      pastBubbles: [...state.pastBubbles, structuredClone(state.bubbles)],
-      futureBubbles: newFuture,
-      bubbles: next
-    };
-  }),
+  undo: () => {
+    const targetPageId = get().activeHoverPageId || get().currentPageId;
+    if (targetPageId) get().undoPage(targetPageId);
+  },
+  redo: () => {
+    const targetPageId = get().activeHoverPageId || get().currentPageId;
+    if (targetPageId) get().redoPage(targetPageId);
+  },
 
   // State Updates
-  setBubbles: (bubbles) => set((state) => {
-    state.saveHistoryState();
-    return { bubbles };
-  }),
-  updateBubble: (id, updates) => set((state) => {
-    state.saveHistoryState();
-    return {
-      bubbles: state.bubbles.map((b) => (String(b.id) === String(id) ? { ...b, ...updates } : b))
+  setBubbles: (bubbles) => {
+    const targetPageId = get().activeHoverPageId || get().currentPageId;
+    if (targetPageId) {
+      set((state) => state._syncPageBubbles(
+        state, targetPageId,
+        () => bubbles,
+        (past, currentBubbles) => [...past, structuredClone(currentBubbles)],
+        () => []
+      ));
+    }
+  },
+
+  // -- PAGE-SPECIFIC BUBBLE ACTIONS (Webtoon Mode) --
+  _syncPageBubbles: (state, pageId, bubblesFn, pastBubblesFn, futureBubblesFn, skipSocketSync = false) => {
+    const cachedPage = state.pagesCache[pageId];
+    if (!cachedPage) return state;
+    const currentBubbles = cachedPage.state?.bubbles || [];
+    const currentPast = cachedPage.state?.pastBubbles || [];
+    const currentFuture = cachedPage.state?.futureBubbles || [];
+
+    const newBubbles = bubblesFn ? bubblesFn(currentBubbles) : currentBubbles;
+    const newPast = pastBubblesFn ? pastBubblesFn(currentPast, currentBubbles) : currentPast;
+    const newFuture = futureBubblesFn ? futureBubblesFn(currentFuture, currentFuture) : currentFuture;
+
+    const newPagesCache = {
+      ...state.pagesCache,
+      [pageId]: {
+        ...cachedPage,
+        state: {
+          ...cachedPage.state,
+          bubbles: newBubbles,
+          pastBubbles: newPast,
+          futureBubbles: newFuture
+        },
+        dirty: skipSocketSync ? cachedPage.dirty : true,
+        lastSavedAt: skipSocketSync ? cachedPage.lastSavedAt : null
+      }
     };
-  }),
-  removeBubble: (id) => set((state) => {
-    state.saveHistoryState();
+
+    // Mark as dirty and schedule auto-save only if this was a local action
+    if (!skipSocketSync) {
+      if (cachedPage.state.autoSaveTimer) clearTimeout(cachedPage.state.autoSaveTimer);
+      const newTimer = setTimeout(() => {
+        get().savePage(pageId);
+      }, 2000);
+      newPagesCache[pageId].state.autoSaveTimer = newTimer;
+    }
+
+    // If this page is currently active, also sync to the global legacy 'bubbles' state
+    const isActive = (state.activeHoverPageId || state.currentPageId) === pageId;
+    
     return {
-      bubbles: state.bubbles.filter((b) => b.id !== id)
+      pagesCache: newPagesCache,
+      ...(isActive ? { bubbles: newBubbles, pastBubbles: newPast, futureBubbles: newFuture } : {})
     };
+  },
+
+  addPageBubble: (pageId, bubble, skipSocketSync = false) => set((state) => {
+    if (!skipSocketSync && state.currentProjectId) {
+      const socket = getSocket();
+      if (socket.connected) {
+        socket.emit('bubble:created', { projectId: state.currentProjectId, pageId, bubble, eventId: crypto.randomUUID(), clientId });
+      }
+    }
+    return state._syncPageBubbles(
+      state, pageId, 
+      (bubbles) => [...bubbles, bubble], 
+      (past, currentBubbles) => [...past, structuredClone(currentBubbles)], 
+      () => [],
+      skipSocketSync
+    );
   }),
-  addBubble: (bubble) => set((state) => {
-    state.saveHistoryState();
-    return {
-      bubbles: [...state.bubbles, bubble]
-    };
+
+  updatePageBubble: (pageId, id, updates, skipSocketSync = false) => set((state) => {
+    if (!skipSocketSync && state.currentProjectId) {
+      const socket = getSocket();
+      debounceSocketEmit(socket, state.currentProjectId, pageId, id, updates);
+    }
+    return state._syncPageBubbles(
+      state, pageId, 
+      (bubbles) => bubbles.map(b => (String(b.id) === String(id) ? { ...b, ...updates } : b)),
+      (past, currentBubbles) => [...past, structuredClone(currentBubbles)],
+      () => [],
+      skipSocketSync
+    );
   }),
+
+  removePageBubble: (pageId, id, skipSocketSync = false) => set((state) => {
+    if (!skipSocketSync && state.currentProjectId) {
+      const socket = getSocket();
+      if (socket.connected) {
+        socket.emit('bubble:deleted', { projectId: state.currentProjectId, pageId, bubbleId: id, eventId: crypto.randomUUID(), clientId });
+      }
+    }
+    return state._syncPageBubbles(
+      state, pageId,
+      (bubbles) => bubbles.filter(b => String(b.id) !== String(id)),
+      (past, currentBubbles) => [...past, structuredClone(currentBubbles)],
+      () => [],
+      skipSocketSync
+    );
+  }),
+
+  undoPage: (pageId) => set((state) => {
+    return state._syncPageBubbles(
+      state, pageId,
+      (bubbles) => {
+        const past = state.pagesCache[pageId]?.state?.pastBubbles || [];
+        return past.length > 0 ? past[past.length - 1] : bubbles;
+      },
+      (past) => past.length > 0 ? past.slice(0, -1) : past,
+      (future) => {
+        const past = state.pagesCache[pageId]?.state?.pastBubbles || [];
+        const bubbles = state.pagesCache[pageId]?.state?.bubbles || [];
+        return past.length > 0 ? [structuredClone(bubbles), ...future] : future;
+      }
+    );
+  }),
+
+  redoPage: (pageId) => set((state) => {
+    return state._syncPageBubbles(
+      state, pageId,
+      (bubbles) => {
+        const future = state.pagesCache[pageId]?.state?.futureBubbles || [];
+        return future.length > 0 ? future[0] : bubbles;
+      },
+      (past) => {
+        const future = state.pagesCache[pageId]?.state?.futureBubbles || [];
+        const bubbles = state.pagesCache[pageId]?.state?.bubbles || [];
+        return future.length > 0 ? [...past, structuredClone(bubbles)] : past;
+      },
+      (future) => future.length > 0 ? future.slice(1) : future
+    );
+  }),
+  updateBubble: (id, updates, skipSocketSync = false) => {
+    const targetPageId = get().activeHoverPageId || get().currentPageId;
+    if (targetPageId) get().updatePageBubble(targetPageId, id, updates, skipSocketSync);
+  },
+  removeBubble: (id, skipSocketSync = false) => {
+    const targetPageId = get().activeHoverPageId || get().currentPageId;
+    if (targetPageId) get().removePageBubble(targetPageId, id, skipSocketSync);
+    // Unselect bubble if removed
+    if (String(get().selectedBubbleId) === String(id)) {
+      set({ selectedBubbleId: null });
+    }
+  },
+  addBubble: (bubble, skipSocketSync = false) => {
+    const targetPageId = get().activeHoverPageId || get().currentPageId;
+    if (targetPageId) get().addPageBubble(targetPageId, bubble, skipSocketSync);
+  },
   
   // Selection state for Canvas interaction
   selectedBubbleId: null,
-  setSelectedBubbleId: (id) => set({ selectedBubbleId: id }),
+  setSelectedBubbleId: (id) => set((state) => {
+    const socket = getSocket();
+    if (state.currentProjectId && socket.connected) {
+      if (state.selectedBubbleId && String(state.selectedBubbleId) !== String(id)) {
+        socket.emit('bubble:unlock', { projectId: state.currentProjectId, bubbleId: state.selectedBubbleId });
+      }
+      if (id && String(state.selectedBubbleId) !== String(id)) {
+        socket.emit('bubble:lock', { projectId: state.currentProjectId, bubbleId: id });
+      }
+    }
+    return { selectedBubbleId: id };
+  }),
   placementModeBubbleId: null,
   setPlacementModeBubbleId: (id) => set({ placementModeBubbleId: id }),
   moveModeBubbleId: null,
@@ -1033,6 +1227,10 @@ const useStore = create((set, get) => ({
 }));
 
 export default useStore;
+if (typeof window !== 'undefined') {
+  window.useStore = useStore;
+  import('./auth/socketClient.js').then(m => window.getSocket = m.getSocket);
+}
 if (typeof window !== 'undefined') window.useStore = useStore;
 
 let saveTimeout = null;

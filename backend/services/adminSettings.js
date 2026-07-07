@@ -14,7 +14,12 @@ class AdminSettingsService {
       maintenance_mode: false,
       allow_signup: true,
       default_ocr_engine: 'tesseract',
-      default_translation_engine: 'ollama'
+      default_translation_engine: 'ollama',
+      max_concurrent_ocr: 2,
+      max_concurrent_translation: 5,
+      max_retries: 3,
+      retry_delay_ms: 5000,
+      job_retention_days: 7
     };
     this.initialized = false;
   }

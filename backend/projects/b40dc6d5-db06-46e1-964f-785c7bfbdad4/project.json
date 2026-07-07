@@ -1,0 +1,12 @@
+{
+  "id": "b40dc6d5-db06-46e1-964f-785c7bfbdad4",
+  "name": "Sync Test 1783349119821",
+  "createdAt": "2026-07-06T14:45:19.830Z",
+  "updatedAt": "2026-07-06T14:45:19.830Z",
+  "pages": [
+    "page001"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 1,
+  "totalBubbles": 0
+}

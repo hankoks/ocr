@@ -22,7 +22,11 @@ import FloatingToolbar from './components/workspace/FloatingToolbar.jsx';
 import TextPropertiesPanel from './components/workflow/TextPropertiesPanel.jsx';
 import ProjectSidebar from './components/workspace/ProjectSidebar.jsx';
 import Dashboard from './components/workspace/Dashboard.jsx';
+import JobTracker from './components/ui/JobTracker.jsx';
 import { Toaster } from 'react-hot-toast';
+import PresenceIndicator from './components/workspace/PresenceIndicator.jsx';
+import { useCollaboration } from './hooks/useCollaboration.js';
+import { connectSocket, disconnectSocket, getSocket } from './auth/socketClient.js';
 
 // ─── Auth ────────────────────────────────────────────────────────
 import { AuthProvider, useAuth } from './auth/AuthContext.jsx';
@@ -43,9 +47,28 @@ function App() {
   const selectedBubbleId = useStore(state => state.selectedBubbleId);
 
   const currentProjectId = useStore(state => state.currentProjectId);
+  const currentPageId = useStore(state => state.currentPageId);
+  const viewMode = useStore(state => state.viewMode);
   const undo = useStore(state => state.undo);
   const redo = useStore(state => state.redo);
   const saveProject = useStore(state => state.saveProject);
+  const { user } = useAuth();
+
+  // Connect socket when user is logged in
+  useEffect(() => {
+    if (user) {
+      connectSocket();
+      return () => disconnectSocket();
+    }
+  }, [user]);
+
+  // Join project room when project changes
+  useEffect(() => {
+    if (currentProjectId && user) {
+      const socket = getSocket();
+      socket.emit('join_project', currentProjectId);
+    }
+  }, [currentProjectId, user]);
 
   useEffect(() => {
     FontManager.loadFonts();
@@ -84,6 +107,7 @@ function App() {
       <div style={{ width: '100vw', height: '100vh', overflow: 'hidden' }}>
         <Dashboard />
         <Toaster position="bottom-right" toastOptions={{ style: { background: '#333', color: '#fff' } }} />
+        <JobTracker />
       </div>
     );
   }
@@ -139,7 +163,12 @@ function App() {
         position: 'relative', 
         transition: 'all 0.3s ease-in-out' 
       }}>
-        <WebtoonViewer />
+        {viewMode === 'webtoon' ? (
+          <WebtoonViewer />
+        ) : (
+          <CanvasWorkspace pageId={currentPageId} />
+        )}
+        <PresenceIndicator projectId={currentProjectId} />
         
         {/* Floating Toolbar will be overlaid inside WebtoonViewer or right here */}
         {currentFile && (
@@ -216,6 +245,7 @@ function App() {
       )}
       
       <Toaster position="bottom-right" toastOptions={{ style: { background: '#333', color: '#fff' } }} />
+      <JobTracker />
     </div>
   );
 }

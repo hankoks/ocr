@@ -1,0 +1,14 @@
+{
+  "id": "65022442-de03-4307-a66e-385543be752d",
+  "name": "Project 650224",
+  "createdAt": "2026-07-07T03:00:42.522Z",
+  "updatedAt": "2026-07-07T03:00:51.740Z",
+  "pages": [
+    "page001",
+    "page002",
+    "page003"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 3,
+  "totalBubbles": 0
+}

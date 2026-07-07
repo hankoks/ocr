@@ -1,0 +1,13 @@
+{
+  "id": "e67114e1-803f-4207-b6cf-4afab9d40a2c",
+  "name": "Project e67114",
+  "createdAt": "2026-07-06T15:15:59.914Z",
+  "updatedAt": "2026-07-06T15:16:00.334Z",
+  "pages": [
+    "page001",
+    "page002"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 2,
+  "totalBubbles": 0
+}

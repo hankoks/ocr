@@ -1,0 +1,14 @@
+{
+  "id": "acd371c5-4ab2-4227-8b01-d6ca17400329",
+  "name": "Project acd371",
+  "createdAt": "2026-07-07T01:02:19.227Z",
+  "updatedAt": "2026-07-07T01:02:24.506Z",
+  "pages": [
+    "page001",
+    "page002",
+    "page003"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 3,
+  "totalBubbles": 0
+}

@@ -6,14 +6,14 @@ export default function WebtoonMinimap({ transformState, transformMethods, image
   const mapRef = useRef(null);
   
   // Calculate aspect ratios and coordinates safely
-  const imgWidth = imageRef.current?.naturalWidth || 1000;
-  const imgHeight = imageRef.current?.naturalHeight || 3000;
+  const imgWidth = imageRef.current?.clientWidth || 1000;
+  const imgHeight = imageRef.current?.clientHeight || 3000;
   
   const mapWidth = 120; // Fixed minimap width
   const mapHeight = (imgHeight / imgWidth) * mapWidth;
   const mapScale = mapWidth / imgWidth;
 
-  const { positionX, positionY, scale } = transformState;
+  const { positionX = 0, positionY = 0, scale = 1 } = transformState || {};
   
   // Calculate the current viewport rectangle relative to the image
   const containerW = containerRef.current?.clientWidth || 800;
@@ -70,18 +70,18 @@ export default function WebtoonMinimap({ transformState, transformMethods, image
           background: '#222' 
         }}
       >
-        {/* Draw Bubbles */}
-        {bubbles.map(b => {
+        {/* Draw Bubbles (Only in single mode for now, or active page) */}
+        {useStore.getState().viewMode === 'single' && bubbles.map(b => {
           const isSelected = b.id === selectedBubbleId;
           return (
             <div 
               key={`map-b-${b.id}`}
               style={{
                 position: 'absolute',
-                left: b.bbox.x0 * mapScale,
-                top: b.bbox.y0 * mapScale,
-                width: (b.bbox.x1 - b.bbox.x0) * mapScale,
-                height: (b.bbox.y1 - b.bbox.y0) * mapScale,
+                left: (b.bbox?.x0 || b.x || 0) * mapScale,
+                top: (b.bbox?.y0 || b.y || 0) * mapScale,
+                width: ((b.bbox?.x1 || 100) - (b.bbox?.x0 || 0)) * mapScale,
+                height: ((b.bbox?.y1 || 50) - (b.bbox?.y0 || 0)) * mapScale,
                 background: isSelected ? '#7857ff' : 'rgba(255,255,255,0.4)',
                 boxShadow: isSelected ? '0 0 4px #7857ff' : 'none',
                 borderRadius: '2px'

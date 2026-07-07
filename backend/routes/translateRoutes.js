@@ -9,63 +9,67 @@ router.post('/translate', async (req, res) => {
   const { prompt, engine, ollamaModel, taskType, systemPrompt } = req.body;
   if (!prompt) return res.status(400).json({ error: 'Prompt is required' });
 
+  try {
+    const result = await processTranslation(req.body);
+    return res.json({ translatedText: result });
+  } catch (err) {
+    console.error('[TranslateRoutes] Error:', err.message);
+    const status = err.message.includes('Unknown engine') ? 400 : 502;
+    return res.status(status).json({ error: err.message, taskType });
+  }
+});
+
+// Extracted logic for reuse in Job Queue
+export async function processTranslation(payload, onProgress = () => {}) {
+  const { prompt, engine, ollamaModel, taskType, systemPrompt } = payload;
+  if (!prompt) throw new Error('Prompt is required');
+
+  onProgress(20, 'Preparing translation context...');
+
   if (engine === 'grok') {
-    try {
-      const messages = [];
-      if (systemPrompt) messages.push({ role: 'system', content: systemPrompt });
-      messages.push({ role: 'user', content: prompt });
+    const messages = [];
+    if (systemPrompt) messages.push({ role: 'system', content: systemPrompt });
+    messages.push({ role: 'user', content: prompt });
 
-      const model = taskType === 'page_polish' ? 'grok-3-mini-fast' : 'grok-3-mini-fast';
-      const result = await callGrok(messages, {
-        model,
-        temperature: taskType === 'page_polish' ? 0.2 : 0.3,
-        maxTokens: taskType === 'page_polish' ? 8192 : 2048
-      });
-
-      return res.json({ translatedText: result });
-    } catch (err) {
-      console.error('[TranslateRoutes] Grok Error:', err.message);
-      return res.status(502).json({ error: err.message, taskType });
-    }
+    const model = 'grok-3-mini-fast';
+    const isLarge = taskType === 'page_polish' || taskType === 'batch_translate' || taskType === 'chapter_translate';
+    onProgress(50, 'AI request: Waiting for Grok inference...');
+    
+    return await callGrok(messages, {
+      model,
+      temperature: isLarge ? 0.2 : 0.3,
+      maxTokens: isLarge ? 8192 : 2048
+    });
   }
 
   if (engine === 'openrouter') {
-    try {
-      const messages = [];
-      if (systemPrompt) messages.push({ role: 'system', content: systemPrompt });
-      messages.push({ role: 'user', content: prompt });
+    const messages = [];
+    if (systemPrompt) messages.push({ role: 'system', content: systemPrompt });
+    messages.push({ role: 'user', content: prompt });
 
-      const model = req.body.openrouterModel || process.env.GROK_TEXT_MODEL || 'x-ai/grok-4.3';
-      const result = await callOpenRouter(messages, {
-        model,
-        reasoningEffort: req.body.openrouterReasoning,
-        temperature: taskType === 'page_polish' ? 0.2 : 0.3,
-        maxTokens: taskType === 'page_polish' ? 8192 : 2048
-      });
-
-      return res.json({ translatedText: result });
-    } catch (err) {
-      console.error('[TranslateRoutes] OpenRouter Error:', err.message);
-      return res.status(502).json({ error: err.message, taskType });
-    }
+    const model = payload.openrouterModel || process.env.GROK_TEXT_MODEL || 'x-ai/grok-4.3';
+    const isLarge = taskType === 'page_polish' || taskType === 'batch_translate' || taskType === 'chapter_translate';
+    onProgress(50, `AI request: Waiting for OpenRouter inference (${model})...`);
+    
+    return await callOpenRouter(messages, {
+      model,
+      reasoningEffort: payload.openrouterReasoning,
+      temperature: isLarge ? 0.2 : 0.3,
+      maxTokens: isLarge ? 8192 : 2048
+    });
   }
 
   if (engine === 'ollama') {
-    try {
-      const result = await callOllama(prompt, {
-        model: ollamaModel,
-        taskType,
-        options: req.body.options
-      });
-      return res.json({ translatedText: result });
-    } catch (error) {
-      console.error('[TranslateRoutes] Ollama Error:', error.message);
-      return res.status(500).json({ error: error.message, taskType });
-    }
+    onProgress(50, `AI request: Waiting for Ollama inference (${ollamaModel})...`);
+    return await callOllama(prompt, {
+      model: ollamaModel,
+      taskType,
+      options: payload.options
+    });
   }
 
-  return res.status(400).json({ error: `Unknown engine: ${engine}. Use 'grok', 'openrouter', or 'ollama'.` });
-});
+  throw new Error(`Unknown engine: ${engine}. Use 'grok', 'openrouter', or 'ollama'.`);
+}
 
 router.post('/translate/batch', async (req, res) => {
   const { prompt, engine, ollamaModel, systemPrompt } = req.body;

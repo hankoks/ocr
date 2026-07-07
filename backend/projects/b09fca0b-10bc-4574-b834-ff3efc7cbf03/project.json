@@ -1,0 +1,13 @@
+{
+  "id": "b09fca0b-10bc-4574-b834-ff3efc7cbf03",
+  "name": "Project b09fca",
+  "createdAt": "2026-07-06T23:21:50.172Z",
+  "updatedAt": "2026-07-06T23:30:04.491Z",
+  "pages": [
+    "page001",
+    "page002"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 2,
+  "totalBubbles": 0
+}

@@ -1,0 +1,25 @@
+{
+  "id": "page002",
+  "version": 2,
+  "originalImage": null,
+  "cleanImage": null,
+  "bubbles": [
+    {
+      "id": "b2",
+      "x": 20,
+      "y": 20,
+      "text": "Page 2 Text"
+    }
+  ],
+  "pipeline": {
+    "ocrCompleted": false,
+    "translationCompleted": false,
+    "cleanCompleted": false
+  },
+  "camera": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "uiState": null
+}

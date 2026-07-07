@@ -1,0 +1,13 @@
+{
+  "id": "651d9006-bd24-4a6d-b661-5631941740fd",
+  "name": "Project 651d90",
+  "createdAt": "2026-07-06T22:36:25.103Z",
+  "updatedAt": "2026-07-06T22:36:25.183Z",
+  "pages": [
+    "page001",
+    "page002"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 2,
+  "totalBubbles": 0
+}

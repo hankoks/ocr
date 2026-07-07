@@ -1,0 +1,13 @@
+{
+  "id": "4161ae3f-3bb4-4f35-b83f-0f2faefdabb4",
+  "name": "Project 4161ae",
+  "createdAt": "2026-07-06T23:16:50.741Z",
+  "updatedAt": "2026-07-06T23:16:54.755Z",
+  "pages": [
+    "page001",
+    "page002"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 2,
+  "totalBubbles": 0
+}

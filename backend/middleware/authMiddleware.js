@@ -58,7 +58,7 @@ export function generateToken() {
  * @param {string} token
  * @returns {object|null}
  */
-function lookupSession(token) {
+export function lookupSession(token) {
   const db = getDb();
   const now = Math.floor(Date.now() / 1000);
 
@@ -81,7 +81,7 @@ function lookupSession(token) {
  * @param {import('express').Request} req
  * @returns {string|null}
  */
-function extractToken(req) {
+export function extractToken(req) {
   const cookieHeader = req.headers.cookie;
   if (!cookieHeader) return null;
 

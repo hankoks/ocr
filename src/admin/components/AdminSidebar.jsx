@@ -42,6 +42,7 @@ export default function AdminSidebar() {
         <NavItem href="/users" label="Users" icon="👥" />
         
         <div style={{ padding: '0 24px', fontSize: '11px', textTransform: 'uppercase', color: '#555', marginTop: '24px', marginBottom: '8px', letterSpacing: '1px' }}>Monitoring</div>
+        <NavItem href="/queue" label="Queue Monitor" icon="⏳" />
         <NavItem href="/activity" label="Employee Activity" icon="⚡" />
         <NavItem href="/logs" label="Audit Logs" icon="🛡️" />
         

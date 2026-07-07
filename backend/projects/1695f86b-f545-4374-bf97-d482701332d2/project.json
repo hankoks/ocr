@@ -1,0 +1,14 @@
+{
+  "id": "1695f86b-f545-4374-bf97-d482701332d2",
+  "name": "Project 1695f8",
+  "createdAt": "2026-07-07T00:54:56.506Z",
+  "updatedAt": "2026-07-07T00:55:01.433Z",
+  "pages": [
+    "page001",
+    "page002",
+    "page003"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 3,
+  "totalBubbles": 0
+}

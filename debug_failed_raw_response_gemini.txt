@@ -1,20 +1,144 @@
 {
   "regions": [
     {
-      "x": 15,
-      "y": 35,
-      "width": 100,
-      "height": 50,
-      "type": "narration",
-      "preview": "인행은 어느 날"
-    },
-    {
-      "x": 20,
-      "y": 290,
-      "width": 90,
-      "height": 15,
+      "x": 1870, "y": 0, "width": 410, "height": 150,
+      "text_bbox": {"x": 1950, "y": 0, "width": 370, "height": 100},
       "type": "speech",
-      "preview": "“나… 이 사람과 입 맞추고 싶어.”"
+      "text": "그런 것 같군요.",
+      "text_lines": ["그런 것 같군요."],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "그런 것 같군요."
     },
     {
-      "x": 30,
+      "x": 10, "y": 400, "width": 620, "height": 450,
+      "text_bbox": {"x": 30, "y": 520, "width": 580, "height": 300},
+      "type": "speech",
+      "text": "네,\n계속 인간 사회에서\n생활하려면 호적변경이\n필요했을 겁니다.",
+      "text_lines": ["네,", "계속 인간 사회에서", "생활하려면 호적변경이", "필요했을 겁니다."],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "네,"
+    },
+    {
+      "x": 1680, "y": 590, "width": 200, "height": 100,
+      "text_bbox": {"x": 1680, "y": 590, "width": 200, "height": 100},
+      "type": "sfx",
+      "text": "멈칫",
+      "text_lines": ["멈칫"],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "멈칫"
+    },
+    {
+      "x": 2420, "y": 900, "width": 550, "height": 150,
+      "text_bbox": {"x": 2450, "y": 920, "width": 520, "height": 120},
+      "type": "speech",
+      "text": "아니었습니다.",
+      "text_lines": ["아니었습니다."],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "아니었습니다."
+    },
+    {
+      "x": 200, "y": 990, "width": 500, "height": 300,
+      "text_bbox": {"x": 230, "y": 1020, "width": 450, "height": 250},
+      "type": "speech",
+      "text": "어느 마니의\n혈통인지\n확인 불가?",
+      "text_lines": ["어느 마니의", "혈통인지", "확인 불가?"],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "어느 마니의"
+    },
+    {
+      "x": 1700, "y": 1320, "width": 600, "height": 350,
+      "text_bbox": {"x": 1730, "y": 1350, "width": 570, "height": 300},
+      "type": "speech",
+      "text": "누나도 부모 쪽도\n마니와의 접점을\n찾을 수 없었습니다.",
+      "text_lines": ["누나도 부모 쪽도", "마니와의 접점을", "찾을 수 없었습니다."],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "누나도 부모 쪽도"
+    },
+    {
+      "x": 1650, "y": 1760, "width": 500, "height": 200,
+      "text_bbox": {"x": 1680, "y": 1790, "width": 470, "height": 150},
+      "type": "speech",
+      "text": "그리고 라델은\n혼혈의 특징인\n붉은 눈이",
+      "text_lines": ["그리고 라델은", "혼혈의 특징인", "붉은 눈이"],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "그리고 라델은"
+    },
+    {
+      "x": 2500, "y": 1520, "width": 550, "height": 300,
+      "text_bbox": {"x": 2530, "y": 1550, "width": 520, "height": 250},
+      "type": "speech",
+      "text": "그거야\n콘텍트 렌즈로도\n감출 수 있죠.",
+      "text_lines": ["그거야", "콘텍트 렌즈로도", "감출 수 있죠."],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "그거야"
+    },
+    {
+      "x": 1700, "y": 2080, "width": 250, "height": 150,
+      "text_bbox": {"x": 1730, "y": 2110, "width": 220, "height": 100},
+      "type": "speech",
+      "text": "흠...",
+      "text_lines": ["흠..."],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "흠..."
+    },
+    {
+      "x": 2700, "y": 2060, "width": 300, "height": 100,
+      "text_bbox": {"x": 2730, "y": 2090, "width": 270, "height": 70},
+      "type": "speech",
+      "text": "이상하네.",
+      "text_lines": ["이상하네."],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "이상하네."
+    },
+    {
+      "x": 2550, "y": 2360, "width": 550, "height": 400,
+      "text_bbox": {"x": 2580, "y": 2390, "width": 520, "height": 350},
+      "type": "speech",
+      "text": "시엔 그 놈이\n집의 모든 창을\n방탄으로\n변경했다는 건",
+      "text_lines": ["시엔 그 놈이", "집의 모든 창을", "방탄으로", "변경했다는 건"],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "시엔 그 놈이"
+    },
+    {
+      "x": 900, "y": 2120, "width": 650, "height": 450,
+      "text_bbox": {"x": 930, "y": 2150, "width": 620, "height": 400},
+      "type": "speech",
+      "text": "시엔의 집을\n상시 주시하던\n저격수의 증언에 따르면\n그럴 가능성은\n없다는 의견입니다.",
+      "text_lines": ["시엔의 집을", "상시 주시하던", "저격수의 증언에 따르면", "그럴 가능성은", "없다는 의견입니다."],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "시엔의 집을"
+    },
+    {
+      "x": 950, "y": 2940, "width": 400, "height": 100,
+      "text_bbox": {"x": 980, "y": 2970, "width": 370, "height": 70},
+      "type": "speech",
+      "text": "알아있나는 건데...",
+      "text_lines": ["알아있나는 건데..."],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "알아있나는 건데..."
+    },
+    {
+      "x": 100, "y": "3780", "width": 350, "height": 150,
+      "text_bbox": {"x": 130, "y": "3810", "width": 320, "height": 100},
+      "type": "speech",
+      "text": "라델이라는 녀석이",
+      "text_lines": ["라델이라는 녀석이"],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "라델이라는 녀석이"
+    }
+  ]
+}

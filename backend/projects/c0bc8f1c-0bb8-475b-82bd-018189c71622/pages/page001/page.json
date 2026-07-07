@@ -1,0 +1,33 @@
+{
+  "id": "page001",
+  "version": 4,
+  "originalImage": null,
+  "cleanImage": null,
+  "bubbles": [
+    {
+      "id": "b1",
+      "bbox": {
+        "x0": 10,
+        "y0": 10,
+        "x1": 50,
+        "y1": 50
+      },
+      "text": "Page 1 Text"
+    }
+  ],
+  "pipeline": {
+    "ocrCompleted": false,
+    "translationCompleted": false,
+    "cleanCompleted": false
+  },
+  "camera": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "uiState": {
+    "selectedBubbleId": null,
+    "isSidebarExpanded": true,
+    "isLeftSidebarExpanded": true
+  }
+}

@@ -11,7 +11,9 @@ export default function FloatingToolbar() {
     runTranslationPipeline, 
     runExportPipeline,
     setCurrentFile,
-    isSaving
+    isSaving,
+    viewMode,
+    setViewMode
   } = useStore();
 
   // Granular pipeline selector — only re-renders when activeJobId changes

@@ -1,0 +1,13 @@
+{
+  "id": "a6278fcb-53c2-47dd-91d2-703250158e5c",
+  "name": "02q.jpg",
+  "createdAt": "2026-07-07T00:33:43.682Z",
+  "updatedAt": "2026-07-07T00:34:27.888Z",
+  "pages": [
+    "page001",
+    "page002"
+  ],
+  "currentPageId": "page001",
+  "totalPages": 2,
+  "totalBubbles": 0
+}

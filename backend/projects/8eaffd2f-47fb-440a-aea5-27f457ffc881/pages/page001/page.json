@@ -1,0 +1,29 @@
+{
+  "id": "page001",
+  "version": 3,
+  "originalImage": null,
+  "cleanImage": null,
+  "bubbles": [
+    {
+      "id": "b1",
+      "x": 10,
+      "y": 10,
+      "text": "Page 1 Text"
+    }
+  ],
+  "pipeline": {
+    "ocrCompleted": false,
+    "translationCompleted": false,
+    "cleanCompleted": false
+  },
+  "camera": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "uiState": {
+    "selectedBubbleId": null,
+    "isSidebarExpanded": true,
+    "isLeftSidebarExpanded": true
+  }
+}
