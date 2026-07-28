@@ -1,5 +1,10 @@
 import axios from 'axios';
 import * as fs from 'fs';
+import { exactAspectRatio, nearestSupportedRatio, bucketDrift } from './aspectRatios.js';
+
+// Re-exported so callers and tests can reach the ratio helpers through either
+// module; aspectRatios.js is the single definition.
+export { exactAspectRatio, nearestSupportedRatio, bucketDrift };
 export function getOpenRouterKey() {
   return process.env.OPENROUTER_API_KEY || '';
 }
@@ -190,13 +195,30 @@ export async function callOpenRouterImage(imageDataUrl, textPrompt, model, opts 
  *
  * Parameters via image_config:
  *   resolution       = "1k"          — 1K output resolution
- *   aspect_ratio     = "auto"        — preserve input aspect ratio
+ *   aspect_ratio     = "<W>:<H>"     — the template's REAL ratio (see below)
  *   background_mode  = "transparent" — fully transparent PNG background
  *   output_format    = "png"         — PNG with alpha channel
  *
+ * Aspect ratio
+ * ────────────
+ * Riverflow only honours a fixed set of named ratios. Measured 2026-07-29: a
+ * 400x578 template sent as its exact ratio "200:289" came back 832x1248 —
+ * exactly 2:3, the nearest bucket. No error was raised; the value was accepted
+ * and quantized. "auto" is worse still, letting the model pick freely (a
+ * 457x2591 strip came back 1024x1024).
+ *
+ * So the canvas shape cannot be dictated, only chosen from the buckets. What
+ * keeps slot coordinates valid is building a template that is ALREADY close to
+ * a bucket — which is why planGrid packs slots toward 1:1 rather than into the
+ * tall single column the original spec described. The drift is logged on every
+ * call, and warns past 10%.
+ *
  * @param {string} imageDataUrl   - data:image/png;base64,… of the template
  * @param {string} textPrompt     - SFX translation instruction
- * @param {Object} opts           - { timeoutMs, quality }
+ * @param {Object} opts           - { timeoutMs, quality, templateW, templateH }
+ *                                  templateW/H are required to pin the aspect
+ *                                  ratio; without them the call falls back to
+ *                                  "auto" and warns.
  * @returns {{ resultImageDataUrl: string }}
  */
 /**
@@ -243,7 +265,21 @@ export async function callRiverflowImage(imageDataUrl, textPrompt, opts = {}) {
     );
   }
 
-  const payload = {
+  // ── Aspect ratio ──────────────────────────────────────────────────────────
+  const { templateW, templateH } = opts;
+  const haveDims =
+    Number.isFinite(templateW) && Number.isFinite(templateH) &&
+    templateW > 0 && templateH > 0;
+
+  if (!haveDims) {
+    console.warn(
+      '[Riverflow] ⚠️ No templateW/templateH supplied — falling back to ' +
+      'aspect_ratio "auto". The model is then free to reshape the canvas, and ' +
+      'slot coordinates may not survive. Pass the template dimensions.'
+    );
+  }
+
+  const buildPayload = (aspectRatio) => ({
     model: 'sourceful/riverflow-v2.5-pro',
     prompt: textPrompt,
     // NOTE: image-to-image input goes in `input_references`. A bare `image`
@@ -261,27 +297,68 @@ export async function callRiverflowImage(imageDataUrl, textPrompt, opts = {}) {
     background:    'transparent',
     image_config: {
       resolution:      '1k',
-      aspect_ratio:    'auto',
+      aspect_ratio:    aspectRatio,
       background_mode: 'transparent',
     },
     quality,
-  };
-
-  console.log(`[Riverflow] Sending image-edit request (template ~${(estimatedBytes / 1024).toFixed(0)} KB)`);
-
-  const response = await axios.post('https://openrouter.ai/api/v1/images', payload, {
-    headers: {
-      'Content-Type':  'application/json',
-      'Authorization': `Bearer ${apiKey}`,
-      'HTTP-Referer':  'http://localhost:3001',
-      'X-Title':       'LensOCR-SFX',
-    },
-    timeout: timeoutMs,
-    maxBodyLength:    Infinity,
-    maxContentLength: Infinity,
   });
 
-  const data = response.data;
+  const sendRequest = async (aspectRatio) => {
+    const response = await axios.post(
+      'https://openrouter.ai/api/v1/images',
+      buildPayload(aspectRatio),
+      {
+        headers: {
+          'Content-Type':  'application/json',
+          'Authorization': `Bearer ${apiKey}`,
+          'HTTP-Referer':  'http://localhost:3001',
+          'X-Title':       'LensOCR-SFX',
+        },
+        timeout: timeoutMs,
+        maxBodyLength:    Infinity,
+        maxContentLength: Infinity,
+      }
+    );
+    return response.data;
+  };
+
+  // Measured 2026-07-29: sending an exact ratio does NOT pin the canvas. A
+  // 400x578 template sent as "200:289" (0.6920) came back 832x1248 — exactly
+  // 2:3, the nearest named bucket. The provider accepts any string and then
+  // quantizes, silently. So send the bucket we are going to get anyway: the
+  // request then matches the response, and the drift is visible in the log
+  // instead of surfacing later as misaligned slices.
+  const requestedRatio = haveDims ? nearestSupportedRatio(templateW, templateH) : 'auto';
+
+  if (haveDims) {
+    const exact = exactAspectRatio(templateW, templateH);
+    const drift = bucketDrift(templateW, templateH);
+
+    console.log(
+      `[Riverflow] Sending image-edit request (template ~${(estimatedBytes / 1024).toFixed(0)} KB, ` +
+      `${templateW}x${templateH} = ${exact}, aspect_ratio "${requestedRatio}", ` +
+      `drift ${(drift * 100).toFixed(1)}%)`
+    );
+
+    // Anything past ~10% and the returned canvas is a different shape from the
+    // template, so slot coordinates only survive via sliceTemplate's rescale —
+    // and the artwork inside each slot gets stretched. Keep templates near a
+    // named bucket (planGrid targets 1:1) to stay out of this branch.
+    if (drift > 0.10) {
+      console.warn(
+        `[Riverflow] ⚠️ Template shape ${exact} is ${(drift * 100).toFixed(0)}% away from the ` +
+        `nearest supported ratio "${requestedRatio}". The canvas WILL be reshaped. ` +
+        `Reduce regions per batch or repack so the template sits closer to a bucket.`
+      );
+    }
+  } else {
+    console.log(
+      `[Riverflow] Sending image-edit request (template ~${(estimatedBytes / 1024).toFixed(0)} KB, ` +
+      `aspect_ratio "auto")`
+    );
+  }
+
+  const data = await sendRequest(requestedRatio);
 
   // ── Write debug response ──────────────────────────────────────────────────
   try {

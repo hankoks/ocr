@@ -189,6 +189,11 @@ export async function processSfxTranslation(payload, onProgress = () => {}) {
     const { resultImageDataUrl } = await callRiverflowImage(templateDataUrl, prompt, {
       timeoutMs: 300000,
       quality:   'high',
+      // Pin the output geometry to the template's real ratio. Without these the
+      // call falls back to aspect_ratio "auto" and the model reshapes the canvas,
+      // which is what invalidates the stored slot coordinates.
+      templateW: templateInfo.templateW,
+      templateH: templateInfo.templateH,
     });
 
     if (process.env.DEBUG_SFX === 'true') {

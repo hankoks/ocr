@@ -18,9 +18,12 @@
  *   └──────────────────┴──────────────────┘
  *      column 0            column 1
  *
- * Slots are packed into a near-square grid (see planGrid) because Riverflow
- * normalises extreme aspect ratios, which would invalidate the stored slot
- * coordinates.
+ * Slots are packed into a near-square grid (see planGrid) because Riverflow only
+ * returns canvases in a fixed set of named aspect ratios; a tall single column
+ * would be reshaped and the stored slot coordinates invalidated. The packed grid
+ * is then padded with transparent pixels onto the EXACT nearest bucket
+ * (fitToBucket), so the shape we ask for is the shape we get back and slicing
+ * needs no rescale. See aspectRatios.js for the measurements behind this.
  *
  * The template is a fully transparent PNG. Slot positions are recorded in
  * layoutMetadata and consumed by sliceTemplate(), which rescales them if the
@@ -37,6 +40,7 @@
  */
 
 import { Jimp } from 'jimp';
+import { fitToBucket, exactAspectRatio, bucketDrift } from './aspectRatios.js';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -364,8 +368,18 @@ export function planCrops(pageImg, sfxRegions) {
  * @returns {{ templateW, templateH, columns }}
  */
 export function measureTemplate(cropPlans) {
-  const { templateW, templateH, columns } = planGrid(cropPlans);
-  return { templateW, templateH, columns };
+  const grid   = planGrid(cropPlans);
+  const bucket = fitToBucket(grid.templateW, grid.templateH);
+  // Report the PADDED size — that is the canvas that actually gets encoded and
+  // sent, so chunk budgeting has to measure against it, not the bare grid.
+  return {
+    templateW:   bucket.width,
+    templateH:   bucket.height,
+    columns:     grid.columns,
+    gridW:       grid.templateW,
+    gridH:       grid.templateH,
+    aspectRatio: bucket.ratio,
+  };
 }
 
 // ─── Phase 1: buildTemplate ───────────────────────────────────────────────────
@@ -424,10 +438,23 @@ export async function buildTemplate(pageImg, sfxRegions) {
   }
 
   // ── Determine template dimensions (near-square grid) ─────────────────────────
-  const grid      = planGrid(crops);
-  const templateW = grid.templateW;
-  const templateH = grid.templateH;
-  const layout    = [];
+  const grid = planGrid(crops);
+
+  // ── Pad the canvas onto an exact bucket ratio ────────────────────────────────
+  // Riverflow returns only bucket-shaped canvases (see aspectRatios.js). A grid
+  // that merely lands NEAR a bucket still comes back reshaped, and every slot is
+  // then rescaled — stretching the artwork inside it. Growing the canvas to the
+  // exact bucket costs only transparent pixels and makes the returned geometry
+  // match the request, so sliceTemplate can cut on the stored coordinates.
+  const bucket    = fitToBucket(grid.templateW, grid.templateH);
+  const templateW = bucket.width;
+  const templateH = bucket.height;
+
+  // Centre the grid in the padded canvas so the added space is split evenly
+  // rather than hanging off one edge.
+  const padX   = Math.floor(bucket.padX / 2);
+  const padY   = Math.floor(bucket.padY / 2);
+  const layout = [];
 
   // Running vertical cursor per column.
   const colY = new Array(grid.columns).fill(0);
@@ -440,10 +467,10 @@ export async function buildTemplate(pageImg, sfxRegions) {
     if (colY[col] > 0) colY[col] += SEPARATOR_H;
 
     const slotStartY  = colY[col];
-    const cropOffsetY = slotStartY + TEMPLATE_MARGIN;
+    const cropOffsetY = padY + slotStartY + TEMPLATE_MARGIN;
     // Centre horizontally within this column
-    const cropOffsetX = (col * grid.colW) + Math.round((grid.colW - c.cropW) / 2);
-    const slotEndY    = cropOffsetY + c.cropH + TEMPLATE_MARGIN;
+    const cropOffsetX = padX + (col * grid.colW) + Math.round((grid.colW - c.cropW) / 2);
+    const slotEndY    = slotStartY + TEMPLATE_MARGIN + c.cropH + TEMPLATE_MARGIN;
 
     // Only fields that are actually read downstream. slotStartY/slotEndY/column
     // stay loop-local — they were being written into the metadata and never
@@ -479,12 +506,17 @@ export async function buildTemplate(pageImg, sfxRegions) {
     templateW,
     templateH,
     columns: grid.columns,
+    // The bucket the padded canvas sits on. openRouterService sends this as
+    // aspect_ratio; because the canvas IS this ratio, nothing gets quantized.
+    aspectRatio: bucket.ratio,
   };
 
   console.log(
     `[TemplateEngine] Built transparent template ${templateW}x${templateH}px — ` +
-    `${crops.length} slot(s) in ${grid.columns} column(s), ` +
-    `aspect ${(templateW / templateH).toFixed(2)}:1`
+    `${crops.length} slot(s) in ${grid.columns} column(s). ` +
+    `Grid ${grid.templateW}x${grid.templateH} (${exactAspectRatio(grid.templateW, grid.templateH)}, ` +
+    `${(bucketDrift(grid.templateW, grid.templateH) * 100).toFixed(1)}% off bucket) ` +
+    `padded +${bucket.padX}x+${bucket.padY} onto ${bucket.ratio}.`
   );
 
   return { templateImg: template, layoutMetadata: layout, templateInfo };
