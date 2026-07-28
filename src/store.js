@@ -71,7 +71,7 @@ const useStore = create((set, get) => ({
   isDrawingSfx: false,
   setIsDrawingSfx: (val) => set({ isDrawingSfx: val }),
   sfxRegions: [],      // [{ id, pageId, x, y, width, height, padding }]
-  sfxResult:  null,    // { success, width, height, sfx: [{ id, x, y, width, height, png }], sfxCount }
+  sfxResult:  null,    // { success, pageWidth, pageHeight, sfx: [{ id, x, y, width, height, png }], sfxCount }
   sfxAssets:  [],      // Placed moveable SFX overlays: [{ id, x, y, width, height, png, pageId }]
   sfxTemplates: null,  // Built templates waiting for user upload: { chunks, pageWidth, pageHeight, pageId }
   sfxError:   null,

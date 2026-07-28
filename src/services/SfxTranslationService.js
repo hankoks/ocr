@@ -28,7 +28,7 @@ export const SfxTranslationService = {
    *   targetLang       {string}   - e.g. 'English' (kept for future language support)
    *   model            {string?}  - ignored; always uses Riverflow V2.5 Pro
    *   onProgress       {Function} - (percent, message) => void
-   * @returns {{ success, width, height, sfx: [{ id, x, y, width, height, png }], sfxCount }}
+   * @returns {{ success, pageWidth, pageHeight, sfx: [{ id, x, y, width, height, png }], sfxCount }}
    */
   async run({ pageImageDataUrl, sfxRegions, targetLang = 'English', model, onProgress = () => {} }) {
     if (!pageImageDataUrl) throw new Error('No page image provided.');
@@ -50,7 +50,7 @@ export const SfxTranslationService = {
     };
     if (model) body.model = model;
 
-    const response = await authFetch('/api/sfx/translate-page', {
+    const response = await authFetch('/api/sfx/translate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),

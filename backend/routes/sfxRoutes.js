@@ -1,8 +1,61 @@
 import { Router } from 'express';
-import { buildTemplate, sliceTemplate, SEPARATOR_H } from '../services/templateEngine.js';
+import {
+  buildTemplate,
+  sliceTemplate,
+  planCrops,
+  measureTemplate,
+} from '../services/templateEngine.js';
 import { callRiverflowImage } from '../services/openRouterService.js';
 
 const router = Router();
+
+// ─── Chunk planning ───────────────────────────────────────────────────────────
+
+/** Spec cap: never put more than this many SFX in one template. */
+const MAX_REGIONS_PER_BATCH = 15;
+/** Templates taller than this get split, regardless of region count. */
+const MAX_TEMPLATE_HEIGHT = 2500;
+
+/**
+ * Split regions into batches that each produce one template.
+ *
+ * Measures the REAL template via planCrops + measureTemplate rather than
+ * estimating from region heights. The old estimate summed every region's height
+ * as if slots were stacked in one column, so it was blind to grid packing (which
+ * spreads slots across up to 4 columns) and to the bucket padding. It routinely
+ * split batches that would have fit comfortably.
+ *
+ * @param {Jimp}  pageImg
+ * @param {Array} sfxRegions
+ * @returns {Array<Array>} regions grouped per template
+ */
+function planChunks(pageImg, sfxRegions) {
+  const plans  = planCrops(pageImg, sfxRegions);
+  const chunks = [];
+
+  let current      = [];
+  let currentPlans = [];
+
+  for (let i = 0; i < sfxRegions.length; i++) {
+    const candidate = [...currentPlans, plans[i]];
+    const tooTall   = measureTemplate(candidate).templateH > MAX_TEMPLATE_HEIGHT;
+    const tooMany   = candidate.length > MAX_REGIONS_PER_BATCH;
+
+    // A single region that busts either limit still goes in a batch of its own —
+    // splitting further is impossible.
+    if (current.length > 0 && (tooTall || tooMany)) {
+      chunks.push(current);
+      current      = [];
+      currentPlans = [];
+    }
+
+    current.push(sfxRegions[i]);
+    currentPlans.push(plans[i]);
+  }
+
+  if (current.length > 0) chunks.push(current);
+  return chunks;
+}
 
 // ─── Riverflow SFX Translation Prompt ─────────────────────────────────────────
 
@@ -123,31 +176,8 @@ export async function processSfxTranslation(payload, onProgress = () => {}) {
   const pageWidth  = pageImg.bitmap.width;
   const pageHeight = pageImg.bitmap.height;
 
-  // ── Chunking logic (split large pages to stay under Riverflow's 4 MB limit) ──
-  const MAX_TEMPLATE_HEIGHT = 2500;
-  const TEMPLATE_MARGIN     = parseInt(process.env.SFX_TEMPLATE_MARGIN || '40', 10);
-  // SEPARATOR_H is imported from templateEngine so the chunk-height budget uses
-  // the same value (40 px) that buildTemplate actually inserts between slots.
-  // The old local constant was wrong (10 px), causing budget underestimates.
-
-  const chunks = [];
-  let currentChunk  = [];
-  let currentHeight = 0;
-
-  for (const region of sfxRegions) {
-    const pad = region.padding ?? 20;
-    const cropH = Math.max(1, Math.round(region.height + pad * 2));
-    const regionSlotHeight = cropH + (TEMPLATE_MARGIN * 2) + SEPARATOR_H;
-
-    if (currentChunk.length > 0 && currentHeight + regionSlotHeight > MAX_TEMPLATE_HEIGHT) {
-      chunks.push(currentChunk);
-      currentChunk  = [];
-      currentHeight = 0;
-    }
-    currentChunk.push(region);
-    currentHeight += regionSlotHeight;
-  }
-  if (currentChunk.length > 0) chunks.push(currentChunk);
+  // ── Split into batches (≤15 regions, ≤2500 px measured template) ────────────
+  const chunks = planChunks(pageImg, sfxRegions);
 
   console.log(`[SFXRoutes] Processing ${sfxRegions.length} regions in ${chunks.length} chunk(s).`);
 
@@ -266,6 +296,10 @@ export async function processSfxTranslation(payload, onProgress = () => {}) {
 
   return {
     success: true,
+    pageWidth,
+    pageHeight,
+    // Deprecated aliases. Nothing in the frontend reads these, but persisted job
+    // records in the DB carry the old shape, so keep emitting them.
     width:   pageWidth,
     height:  pageHeight,
     sfx:     allSfxAssets,
@@ -299,28 +333,7 @@ export async function buildSfxTemplates(payload) {
   const pageWidth  = pageImg.bitmap.width;
   const pageHeight = pageImg.bitmap.height;
 
-  // ── Same chunking logic as processSfxTranslation ─────────────────────────
-  const MAX_TEMPLATE_HEIGHT = 2500;
-  const TEMPLATE_MARGIN     = parseInt(process.env.SFX_TEMPLATE_MARGIN || '40', 10);
-
-  const chunks = [];
-  let currentChunk  = [];
-  let currentHeight = 0;
-
-  for (const region of sfxRegions) {
-    const pad  = region.padding ?? 20;
-    const cropH = Math.max(1, Math.round(region.height + pad * 2));
-    const regionSlotHeight = cropH + (TEMPLATE_MARGIN * 2) + SEPARATOR_H;
-
-    if (currentChunk.length > 0 && currentHeight + regionSlotHeight > MAX_TEMPLATE_HEIGHT) {
-      chunks.push(currentChunk);
-      currentChunk  = [];
-      currentHeight = 0;
-    }
-    currentChunk.push(region);
-    currentHeight += regionSlotHeight;
-  }
-  if (currentChunk.length > 0) chunks.push(currentChunk);
+  const chunks = planChunks(pageImg, sfxRegions);
 
   console.log(`[SFXRoutes/build] ${sfxRegions.length} region(s) → ${chunks.length} chunk(s).`);
 
@@ -446,19 +459,28 @@ export async function processSfxTemplates(payload) {
   console.log(`[SFXRoutes/process] Done — ${allSfxAssets.length} transparent SFX asset(s) produced.`);
 
   return {
-    success: true,
-    width:   pageWidth  || 0,
-    height:  pageHeight || 0,
-    sfx:     allSfxAssets,
+    success:    true,
+    pageWidth:  pageWidth  || 0,
+    pageHeight: pageHeight || 0,
+    // Deprecated aliases — see processSfxTranslation.
+    width:      pageWidth  || 0,
+    height:     pageHeight || 0,
+    sfx:        allSfxAssets,
   };
 }
 
 // ─── REST endpoints ────────────────────────────────────────────────────────────
 
 /**
- * POST /api/sfx/translate-page  (legacy — kept for backward compatibility)
+ * POST /api/sfx/translate
+ *
+ * Body:     { pageImage, sfxRegions, targetLang?, model? }
+ * Response: { success, pageWidth, pageHeight, sfx: [{ id, x, y, width, height, png }] }
+ *
+ * Also mounted at the older /api/sfx/translate-page. Queued jobs persisted in
+ * the DB reference that path, so it stays live rather than 404ing on replay.
  */
-router.post('/sfx/translate-page', async (req, res) => {
+router.post(['/sfx/translate', '/sfx/translate-page'], async (req, res) => {
   const { pageImage, sfxRegions, targetLang, model } = req.body;
 
   if (!pageImage)
@@ -466,7 +488,7 @@ router.post('/sfx/translate-page', async (req, res) => {
   if (!sfxRegions || sfxRegions.length === 0)
     return res.status(400).json({ error: 'sfxRegions array is required and must not be empty.' });
 
-  console.log(`\n[SFXRoutes] translate-page — ${sfxRegions.length} region(s), lang: ${targetLang || 'English'}`);
+  console.log(`\n[SFXRoutes] ${req.path} — ${sfxRegions.length} region(s), lang: ${targetLang || 'English'}`);
 
   try {
     const result = await processSfxTranslation(
