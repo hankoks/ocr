@@ -19,19 +19,33 @@ class FontManagerService {
       let cssRules = '';
       
       fonts.forEach(font => {
-        if (!this.injectedFonts.has(font.name)) {
-          // Construct full URL pointing to the backend
-          const url = `${API_BASE}${font.url}`;
-          
+        // Construct full URL pointing to the backend
+        const url = `${API_BASE}${font.url}`;
+        const weight = font.weight || 'normal';
+        const style = font.style || 'normal';
+
+        // A font is registered under its real family name *and* any legacy
+        // filename-derived alias, so bubbles saved under either name resolve to
+        // the same file instead of silently falling back to a system font.
+        const families = [font.family || font.name, ...(font.aliases || [])];
+
+        families.forEach(family => {
+          if (!family) return;
+          // Key by family+weight+style: a family legitimately has several faces.
+          const key = `${family}|${weight}|${style}`;
+          if (this.injectedFonts.has(key)) return;
+
           cssRules += `
             @font-face {
-              font-family: '${font.name}';
+              font-family: '${family.replace(/'/g, "\\'")}';
               src: url('${url}') format('${font.format}');
-              font-display: swap;
+              font-weight: ${weight};
+              font-style: ${style};
+              font-display: block;
             }
           `;
-          this.injectedFonts.add(font.name);
-        }
+          this.injectedFonts.add(key);
+        });
       });
       
       if (cssRules) {

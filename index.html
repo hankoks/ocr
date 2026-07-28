@@ -41,52 +41,6 @@
     <!-- App Main Content (React Root) -->
     <div id="react-root"></div>
 
-    <!-- Legacy Headless DOM Binders (Hidden) -->
-    <div id="legacy-headless-binders" style="display: none;">
-      <!-- Hidden legacy buttons that main.js attaches to -->
-      <button id="btn-process-ocr"></button>
-      <button id="btn-translate"></button>
-      <button id="btn-translate-all"></button>
-      <button id="btn-batch-process"></button>
-      <button id="btn-batch-export"></button>
-      <button id="btn-upload-clean"></button>
-      <button id="btn-page-prev"></button>
-      <button id="btn-page-next"></button>
-      
-      <!-- Inputs & Media -->
-      <input type="file" id="file-input" />
-      <input type="file" id="clean-file-input" />
-      <img id="image-preview" />
-      <div id="image-meta"></div>
-      
-      <!-- Selectors -->
-      <select id="translate-engine">
-        <option value="ollama">Ollama</option>
-        <option value="gemini">Gemini</option>
-        <option value="claude">Claude</option>
-        <option value="chatgpt">ChatGPT</option>
-      </select>
-      
-      <!-- Batch UI -->
-      <div id="page-thumbnails"></div>
-      <div id="page-nav-label"></div>
-      
-      <!-- Progress and Status Elements -->
-      <div id="progress-card"></div>
-      <div id="progress-bar"></div>
-      <div id="progress-percent"></div>
-      <div id="progress-status"></div>
-      
-      <!-- Results and Review -->
-      <div id="results-card"></div>
-      <div id="extracted-text-container"></div>
-      <div id="ocr-review-warning"></div>
-      
-      <!-- Old Containers to prevent null references -->
-      <div id="text-overlay-container"></div>
-      <div id="cut-lines-container"></div>
-      <div id="manual-bubble-container"></div>
-      <div id="long-image-hint"></div>
     </div>
 
     <script type="module" src="/src/main.js"></script>

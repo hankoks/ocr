@@ -1,3 +1,4 @@
+import axios from 'axios';
 import { callOpenRouter, getOpenRouterKey } from './openRouterService.js';
 
 const XAI_BASE = 'https://api.x.ai/v1';
@@ -26,54 +27,65 @@ export async function callGrok(messages, opts = {}) {
     throw new Error('XAI_API_KEY not configured. Add your Grok API key to the .env file. Get one at https://console.x.ai');
   }
 
-  const model = opts.model || 'grok-3-mini-fast';
-  const temperature = opts.temperature ?? 0.3;
+  const model = opts.model || 'grok-2-vision-1212';
+  const temperature = opts.temperature !== undefined ? opts.temperature : 0.7;
   const maxTokens = opts.maxTokens || 4096;
   const timeoutMs = opts.timeoutMs || 120000;
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  const payload = {
+    model,
+    messages,
+    temperature,
+    max_tokens: maxTokens,
+    stream: false
+  };
+
+  if (opts.responseFormat) payload.response_format = opts.responseFormat;
+  if (opts.repetition_penalty) payload.repetition_penalty = opts.repetition_penalty;
+  if (opts.frequency_penalty !== undefined) payload.frequency_penalty = opts.frequency_penalty;
+  if (opts.presence_penalty !== undefined) payload.presence_penalty = opts.presence_penalty;
 
   try {
-    const response = await fetch(`${XAI_BASE}/chat/completions`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
-      },
-      body: JSON.stringify({
-        model,
-        messages,
-        temperature,
-        max_tokens: maxTokens,
-        stream: false
-      }),
-      signal: controller.signal
+    const response = await axios.post(`${XAI_BASE}/chat/completions`, payload, {
+      headers: buildOpenAIHeaders(apiKey),
+      timeout: timeoutMs,
+      maxBodyLength: Infinity,
+      maxContentLength: Infinity
     });
 
-    clearTimeout(timeout);
-
-    if (!response.ok) {
-      const errBody = await response.text().catch(() => '');
-      if (response.status === 401) {
-        throw new Error('Invalid XAI_API_KEY. Check your key at https://console.x.ai');
-      }
-      if (response.status === 429) {
-        throw new Error('Grok API rate limit exceeded. Wait a moment and retry.');
-      }
-      throw new Error(`Grok API HTTP ${response.status}: ${errBody.substring(0, 200)}`);
-    }
-
-    const data = await response.json();
+    const data = response.data;
     const content = data.choices?.[0]?.message?.content || '';
+    const finishReason = data.choices?.[0]?.finish_reason || 'unknown';
+    const usage = data.usage || { prompt_tokens: 0, completion_tokens: 0 };
+
     if (!content.trim()) {
       throw new Error('Grok returned an empty response.');
     }
+
+    if (opts.returnFullResponse) {
+      return {
+        content: content.trim(),
+        finishReason,
+        usage,
+        rawPayload: { model, temperature, max_tokens: maxTokens, stream: false }
+      };
+    }
+
     return content.trim();
   } catch (err) {
-    clearTimeout(timeout);
-    if (err.name === 'AbortError') {
-      throw new Error(`Grok API timed out after ${timeoutMs / 1000}s`);
+    if (axios.isAxiosError(err)) {
+      if (err.code === 'ECONNABORTED') {
+        throw new Error(`Grok API timed out after ${timeoutMs / 1000}s`);
+      }
+      if (err.response) {
+        if (err.response.status === 401) {
+          throw new Error('Invalid XAI_API_KEY. Check your key at https://console.x.ai');
+        }
+        if (err.response.status === 429) {
+          throw new Error('Grok API rate limit exceeded. Wait a moment and retry.');
+        }
+        throw new Error(`Grok API HTTP ${err.response.status}: ${JSON.stringify(err.response.data).substring(0, 200)}`);
+      }
     }
     throw err;
   }

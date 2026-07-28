@@ -2,8 +2,14 @@ import React, { useState, useRef } from 'react';
 import useStore from '../../store.js';
 import BubbleOverlay from './BubbleOverlay.jsx';
 
-export default function CanvasWorkspace() {
-  const { bubbles, addBubble, selectedBubbleId, placementModeBubbleId, setPlacementModeBubbleId, moveModeBubbleId, setMoveModeBubbleId, updateBubble } = useStore();
+export default function CanvasWorkspace({ pageId }) {
+  const bubbles = useStore(state => {
+    if (pageId && state.pagesCache[pageId]) {
+      return state.pagesCache[pageId].state.bubbles || [];
+    }
+    return state.bubbles || [];
+  });
+  const { addBubble, selectedBubbleId, placementModeBubbleId, setPlacementModeBubbleId, moveModeBubbleId, setMoveModeBubbleId, updateBubble } = useStore();
   const [drawingState, setDrawingState] = useState(null);
   const containerRef = useRef(null);
   const ghostRef = useRef(null);
@@ -133,7 +139,7 @@ export default function CanvasWorkspace() {
     >
       {/* Existing Bubbles */}
       {bubbles.map((bubble, index) => (
-        <BubbleOverlay key={bubble.id} id={bubble.id} index={index + 1} />
+        <BubbleOverlay key={bubble.id} id={bubble.id} index={index + 1} pageId={pageId} />
       ))}
 
       {/* Drawing Preview Rectangle */}

@@ -13,7 +13,7 @@ export default function TranslatePanel() {
 
   const engineSelectRef = React.useRef(null);
 
-  const handleTranslate = () => {
+  const handleTranslate = (scope = 'project') => {
     if (useLegacyEngine) {
       if (legacyActions.runTranslation) {
         legacyActions.runTranslation();
@@ -21,7 +21,7 @@ export default function TranslatePanel() {
         console.warn("Legacy runTranslation action not bound to React store yet.");
       }
     } else {
-      runTranslationPipeline(engineSelectRef.current.value);
+      runTranslationPipeline(engineSelectRef.current.value, 'en', scope);
     }
   };
 
@@ -55,31 +55,46 @@ export default function TranslatePanel() {
           </select>
         </div>
 
-        <button 
-          onClick={handleTranslate} 
-          className="btn-translate" 
-          disabled={isPipelineRunning}
-          style={{ width: '100%', marginBottom: '16px' }}
-        >
-          {isTranslating ? (
-            <>
-              <span className="spinner"></span>
-              <span>Translating...</span>
-            </>
-          ) : (
-            <>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 8l6 6"/>
-                <path d="M4 14l6-6 2-3"/>
-                <path d="M2 5h12"/>
-                <path d="M7 2h1"/>
-                <path d="M22 22l-5-10-5 10"/>
-                <path d="M14 18h6"/>
-              </svg>
-              <span>Run Translation</span>
-            </>
-          )}
-        </button>
+        <div style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
+          <button 
+            onClick={() => handleTranslate('page')} 
+            className="btn-translate" 
+            disabled={(!useStore.getState().currentPageId) || isPipelineRunning}
+            style={{ flex: 1 }}
+          >
+            {isTranslating ? (
+              <>
+                <span className="spinner"></span>
+                <span>Translating...</span>
+              </>
+            ) : (
+              <>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M5 8l6 6"/>
+                  <path d="M4 14l6-6 2-3"/>
+                  <path d="M2 5h12"/>
+                  <path d="M7 2h1"/>
+                </svg>
+                <span>Current Page</span>
+              </>
+            )}
+          </button>
+
+          <button 
+            onClick={() => handleTranslate('project')} 
+            className="btn-translate" 
+            disabled={isPipelineRunning}
+            style={{ flex: 1, background: 'var(--accent-secondary)', borderColor: 'var(--accent-secondary)' }}
+            title="Translate all pages via LLM batching"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+              <line x1="9" y1="21" x2="9" y2="9"/>
+            </svg>
+            <span>All Pages</span>
+          </button>
+        </div>
 
       </div>
     </div>

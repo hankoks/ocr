@@ -60,7 +60,10 @@ export default function PipelineStatusBar() {
     if (lastTerminalJob?.status === PIPELINE_STATUS.COMPLETED && !activeJob) {
       setShowCompleted(lastTerminalJob.id);
       if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
-      hideTimerRef.current = setTimeout(() => setShowCompleted(null), 3000);
+      // Auto-hide unless it has a download URL
+      if (!lastTerminalJob.result?.url) {
+        hideTimerRef.current = setTimeout(() => setShowCompleted(null), 3000);
+      }
     }
     if (lastTerminalJob?.status === PIPELINE_STATUS.CANCELLED && !activeJob) {
       setShowCancelled(lastTerminalJob.id);
@@ -136,6 +139,27 @@ export default function PipelineStatusBar() {
         <div style={{ ...styles.progressTrack }}>
           <div style={{ ...styles.progressFill, width: '100%', background: '#00d4aa' }} />
         </div>
+        {lastTerminalJob.result?.url && (
+          <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'flex-end' }}>
+            <a 
+              href={lastTerminalJob.result.url} 
+              target="_blank"
+              download
+              style={{
+                display: 'inline-block',
+                background: '#00d4aa',
+                color: '#000',
+                padding: '6px 12px',
+                borderRadius: '6px',
+                textDecoration: 'none',
+                fontWeight: 'bold',
+                fontSize: '0.85rem'
+              }}
+            >
+              📥 Download ZIP
+            </a>
+          </div>
+        )}
       </div>
     );
   }

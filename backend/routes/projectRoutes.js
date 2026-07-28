@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import crypto from 'crypto';
+import jobQueue from '../services/jobQueue.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECTS_DIR = path.join(__dirname, '../projects');
@@ -145,6 +146,50 @@ router.get('/projects/:id', (req, res) => {
   }
 });
 
+// POST export batch job
+router.post('/projects/:id/export-batch', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const jsonPath = path.join(PROJECTS_DIR, id, 'project.json');
+    
+    if (!fs.existsSync(jsonPath)) {
+      return res.status(404).json({ error: 'Project not found' });
+    }
+    
+    const { pageId } = req.body || {};
+    const payload = { projectId: id };
+    if (pageId) payload.pageId = pageId;
+
+    const jobId = await jobQueue.enqueue({
+      userId: req.user ? req.user.id : 1, // Fallback if auth is permissive
+      projectId: id,
+      type: 'export',
+      payload
+    });
+
+    res.json({ jobId, status: 'queued' });
+  } catch (err) {
+    console.error('[ProjectRoutes] POST /projects/:id/export-batch error:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// GET export zip file
+router.get('/projects/:id/exports/:filename', (req, res) => {
+  try {
+    const { id, filename } = req.params;
+    const filePath = path.join(PROJECTS_DIR, id, 'exports', filename);
+    
+    if (!fs.existsSync(filePath)) {
+      return res.status(404).json({ error: 'Export file not found' });
+    }
+    
+    res.download(filePath, filename);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // PUT (Auto-save) project state
 router.put('/projects/:id', (req, res) => {
   try {
@@ -253,11 +298,38 @@ router.post('/projects/:id/pages', (req, res) => {
     
     const projectData = JSON.parse(fs.readFileSync(projJsonPath, 'utf8'));
     
-    // Generate pageId like page002
-    const pageIndex = projectData.pages.length + 1;
-    const pageId = `page${String(pageIndex).padStart(3, '0')}`;
-    
+    // Generate a collision-free pageId like page002.
+    //
+    // This used to be `pages.length + 1`, which reused an id whenever a page had
+    // been deleted — the new page was then written straight into the existing
+    // page's directory, overwriting its page.json and destroying that page's
+    // bubbles and image references. Derive the next index from every id that
+    // exists (in project.json AND on disk) instead.
+    const pagesDir = path.join(PROJECTS_DIR, id, 'pages');
+    const existingIds = new Set([
+      ...(projectData.pages || []),
+      ...(fs.existsSync(pagesDir) ? fs.readdirSync(pagesDir) : []),
+    ]);
+
+    let nextIndex = 1;
+    for (const name of existingIds) {
+      const match = /^page(\d+)$/.exec(name);
+      if (match) nextIndex = Math.max(nextIndex, parseInt(match[1], 10) + 1);
+    }
+
+    let pageId = `page${String(nextIndex).padStart(3, '0')}`;
+    while (existingIds.has(pageId)) {
+      nextIndex++;
+      pageId = `page${String(nextIndex).padStart(3, '0')}`;
+    }
+
     const pageDir = path.join(PROJECTS_DIR, id, 'pages', pageId);
+
+    // Never write into an existing page directory — fail loudly instead of
+    // silently clobbering a page.
+    if (fs.existsSync(pageDir)) {
+      return res.status(500).json({ error: `Refusing to overwrite existing page "${pageId}".` });
+    }
     fs.mkdirSync(pageDir, { recursive: true });
     
     const pageData = {
@@ -279,7 +351,8 @@ router.post('/projects/:id/pages', (req, res) => {
     fs.writeFileSync(tmpPagePath, JSON.stringify(pageData, null, 2));
     fs.renameSync(tmpPagePath, path.join(pageDir, 'page.json'));
 
-    projectData.pages.push(pageId);
+    // Dedupe defensively — older builds could push an id that was already listed.
+    projectData.pages = [...new Set([...(projectData.pages || []), pageId])];
     projectData.totalPages = projectData.pages.length;
     projectData.updatedAt = new Date().toISOString();
     
@@ -344,6 +417,46 @@ router.get('/projects/:id/pages/:pageId/file/:filename', (req, res) => {
     
     res.sendFile(filePath);
   } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+// DELETE page from project
+router.delete('/projects/:id/pages/:pageId', (req, res) => {
+  try {
+    const { id, pageId } = req.params;
+    const projJsonPath = path.join(PROJECTS_DIR, id, 'project.json');
+    const pageDir = path.join(PROJECTS_DIR, id, 'pages', pageId);
+    
+    if (!fs.existsSync(projJsonPath)) {
+      return res.status(404).json({ error: 'Project not found' });
+    }
+    
+    // 1. Delete page directory
+    if (fs.existsSync(pageDir)) {
+      fs.rmSync(pageDir, { recursive: true, force: true });
+    }
+    
+    // 2. Remove from project.json
+    const projectData = JSON.parse(fs.readFileSync(projJsonPath, 'utf8'));
+    projectData.pages = [...new Set((projectData.pages || []).filter(p => p !== pageId))];
+    projectData.totalPages = projectData.pages.length;
+
+    // Never leave currentPageId pointing at a page that no longer exists —
+    // the client then requests a missing page, gets a 404, and renders an empty
+    // project ("No pages to display").
+    if (projectData.currentPageId === pageId) {
+      projectData.currentPageId = projectData.pages[0] || null;
+    }
+
+    projectData.updatedAt = new Date().toISOString();
+    
+    const tmpProjPath = projJsonPath + '.tmp';
+    fs.writeFileSync(tmpProjPath, JSON.stringify(projectData, null, 2));
+    fs.renameSync(tmpProjPath, projJsonPath);
+    
+    res.json({ success: true, projectData });
+  } catch (err) {
+    console.error('[ProjectRoutes] DELETE /projects/:id/pages/:pageId error:', err);
     res.status(500).json({ error: err.message });
   }
 });

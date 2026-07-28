@@ -13,7 +13,7 @@ import { adminSettings } from './backend/services/adminSettings.js';
 import jobQueue from './backend/services/jobQueue.js';
 import { cleanupService } from './backend/services/cleanupService.js';
 import { initSocket } from './backend/services/socketServer.js';
-import { ocrHandler, translateHandler } from './backend/services/jobHandlers.js';
+import { ocrHandler, translateHandler, exportBatchHandler, sfxTranslateHandler } from './backend/services/jobHandlers.js';
 import { readFileSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -23,6 +23,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 // Env is loaded and validated by envValidator.js at the very top.
 
 const app = express();
+app.set('trust proxy', 1);
 
 // CORS: allow credentials (HttpOnly cookies) from Vite dev server
 app.use(cors({
@@ -39,12 +40,14 @@ adminSettings.init();
 
 jobQueue.registerHandler('ocr', ocrHandler);
 jobQueue.registerHandler('translation', translateHandler);
+jobQueue.registerHandler('export', exportBatchHandler);
+jobQueue.registerHandler('sfx_translate', sfxTranslateHandler);
 jobQueue.init();
 
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ extended: true, limit: '50mb' }));
+app.use(express.json({ limit: '200mb' }));
+app.use(express.urlencoded({ extended: true, limit: '200mb' }));
 
-const PORT = 3001;
+const PORT = process.env.PORT || 3002; // Updated to avoid conflict
 
 // ═══════════════════════════════════════════════════════════════════
 //  AUTH ROUTES (public — no middleware)
@@ -70,6 +73,7 @@ import translateRoutes from './backend/routes/translateRoutes.js';
 import ocrRoutes from './backend/routes/ocrRoutes.js';
 import fontRoutes from './backend/routes/fontRoutes.js';
 import projectRoutes from './backend/routes/projectRoutes.js';
+import sfxRoutes from './backend/routes/sfxRoutes.js';
 
 // Activity tracking middleware
 const trackActivity = (req, res, next) => {
@@ -95,10 +99,11 @@ const trackActivity = (req, res, next) => {
   next();
 };
 
+app.use('/api', fontRoutes);
 app.use('/api', requireApproved, trackActivity, translateRoutes);
 app.use('/api', requireApproved, trackActivity, ocrRoutes);
-app.use('/api', requireApproved, fontRoutes);
 app.use('/api', requireApproved, trackActivity, projectRoutes);
+app.use('/api', requireApproved, trackActivity, sfxRoutes);
 app.use('/api/v2/jobs', requireApproved, jobRoutes);
 
 // ═══════════════════════════════════════════════════════════════════
@@ -134,6 +139,16 @@ app.get('/api/test-images', (req, res) => {
     res.json({ files });
   } catch (err) {
     res.status(500).json({ error: err.message, files: [] });
+  }
+});
+
+app.get('/api/projects/:projectId/pages/:pageId', (req, res) => {
+  const { projectId, pageId } = req.params;
+  const pagePath = path.join(__dirname, 'backend', 'projects', projectId, 'pages', pageId, 'page.json');
+  if (fs.existsSync(pagePath)) {
+    res.json(JSON.parse(fs.readFileSync(pagePath, 'utf8')));
+  } else {
+    res.status(404).json({ error: 'Page not found' });
   }
 });
 
@@ -181,6 +196,7 @@ validateOpenRouterModels(visionModel, textModel).then((isValid) => {
     logger.info(`Grok API key: ${getXaiKey() ? '✓ configured' : '✗ not set'}`);
     logger.info(`OpenRouter API key: ${getOpenRouterKey() ? '✓ configured' : '✗ not set'}`);
     logger.info(`Torii API key: ${process.env.TORII_API_KEY ? '✓ configured' : '✗ not set'}`);
+    logger.info(`SFX Image Model: ${process.env.SFX_IMAGE_MODEL || 'google/gemini-2.0-flash-exp:image (default)'}`);
     logger.info(`Authentication: ✓ enabled (SQLite)`);
   });
 

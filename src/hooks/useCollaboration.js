@@ -1,11 +1,12 @@
 import { useEffect, useCallback } from 'react';
 import { getSocket } from '../auth/socketClient.js';
 import useStore, { clientId, processedEvents } from '../store.js';
+import { generateUUID } from '../utils/uuid.js';
 
 // Debounce helper for emitting updates
 function debounce(func, wait) {
   let timeout;
-  return function(...args) {
+  return function (...args) {
     clearTimeout(timeout);
     timeout = setTimeout(() => func.apply(this, args), wait);
   };
@@ -19,12 +20,12 @@ export function useCollaboration(projectId, pageId, isVisible = true) {
   const emitBubbleUpdate = useCallback(debounce((bubbleId, partialData) => {
     if (!socket.connected || !projectId) return;
     const pageId = useStore.getState().currentPageId;
-    socket.emit('bubble:update', { projectId, pageId, bubbleId, partialData, eventId: crypto.randomUUID(), clientId });
+    socket.emit('bubble:update', { projectId, pageId, bubbleId, partialData, eventId: generateUUID(), clientId });
   }, 100), [projectId, socket]);
 
   useEffect(() => {
     if (!projectId || !pageId || !isVisible) return;
-    
+
     console.log(`useCollaboration active for page: ${pageId}`);
 
     const handleBubbleLocked = ({ bubbleId, userId, userName }) => {
@@ -111,7 +112,7 @@ export function useCollaboration(projectId, pageId, isVisible = true) {
     socket.on('bubble:deleted', handleBubbleDeleted);
     socket.on('project:replay_log', handleReplayLog);
     socket.on('page:saved', handlePageSaved);
-    
+
     console.log(`[useCollaboration:${pageId}] Listeners added`);
 
     return () => {

@@ -1,10 +1,13 @@
 import React from 'react';
 import useStore from '../../store.js';
+import SFXTemplateManager from './SFXTemplateManager.jsx';
+import SFXEditorPanel from './sfx-editor/SFXEditorPanel.jsx';
 
 export default function TextPropertiesPanel() {
   const selectedBubbleId = useStore(state => state.selectedBubbleId);
   const bubble = useStore(state => state.bubbles.find(b => b.id === selectedBubbleId));
   const updateBubble = useStore(state => state.updateBubble);
+  const sfxFonts = useStore(state => state.sfxFonts) || [];
 
   if (!selectedBubbleId || !bubble) {
     return (
@@ -64,11 +67,11 @@ export default function TextPropertiesPanel() {
         <h4 style={{ margin: 0, color: '#ccc', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px' }}>Text</h4>
         
         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <label style={{ fontSize: '11px', color: '#777', fontWeight: 'bold' }}>Original OCR (Read-only)</label>
+          <label style={{ fontSize: '11px', color: '#777', fontWeight: 'bold' }}>Original OCR</label>
           <textarea
             value={bubble.originalText || ''}
-            readOnly
-            style={{ width: '100%', minHeight: '60px', resize: 'vertical', background: 'rgba(0,0,0,0.4)', color: '#888', border: '1px solid #333', padding: '6px', borderRadius: '4px', fontSize: '12px', cursor: 'not-allowed' }}
+            onChange={(e) => updateBubble(bubble.id, { originalText: e.target.value })}
+            style={{ width: '100%', minHeight: '60px', resize: 'vertical', background: 'rgba(0,0,0,0.4)', color: '#ccc', border: '1px solid #444', padding: '6px', borderRadius: '4px', fontSize: '12px' }}
           />
         </div>
         
@@ -89,24 +92,20 @@ export default function TextPropertiesPanel() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
           <label style={{ fontSize: '11px', color: '#aaa' }}>Font Family</label>
           <select 
-            value={bubble.fontFamily || 'CCMightyMouth'} 
+            value={bubble.fontFamily || 'Comic Sans MS'} 
             onChange={(e) => updateBubble(bubble.id, { fontFamily: e.target.value })}
             style={{ background: '#222', color: '#fff', border: '1px solid #444', borderRadius: '4px', fontSize: '12px', padding: '6px' }}
           >
-            <option value="CCMightyMouth">CCMightyMouth (Speech/Thought)</option>
-            <option value="ZapRaygun">ZapRaygun (SFX)</option>
-            <option value="DomCasualBT">DomCasualBT (Narration)</option>
-            <option value="CDXAmraam">CDXAmraam</option>
-            <option value="CDXStarstreak">CDXStarstreak</option>
-            <option value="DomDiagonalBT">DomDiagonalBT</option>
-            <option value="HeartWarming">HeartWarming</option>
-            <option value="ThrowMyHands">ThrowMyHands</option>
-            <option value="KomikaHand">KomikaHand</option>
-            <option value="KomikaBoo">KomikaBoo</option>
-            <option value="FriendOrFoe">FriendOrFoe</option>
-            <option value="CCTimSale">CCTimSale</option>
             <option value="Comic Sans MS">Comic Sans MS</option>
             <option value="Arial">Arial</option>
+            <option value="Arial Black">Arial Black</option>
+            <option value="Impact">Impact</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Verdana">Verdana</option>
+            {Array.from(new Set(sfxFonts?.map(font => font.name))).map(name => (
+              <option key={name} value={name}>{name}</option>
+            ))}
           </select>
         </div>
 
@@ -115,8 +114,8 @@ export default function TextPropertiesPanel() {
             <label style={{ fontSize: '11px', color: '#aaa' }}>Size (px)</label>
             <input 
               type="number" 
-              value={bubble.fontSize || 14} 
-              onChange={(e) => updateBubble(bubble.id, { fontSize: parseInt(e.target.value) || 14 })}
+              value={bubble.fontSize || 30} 
+              onChange={(e) => updateBubble(bubble.id, { fontSize: parseInt(e.target.value) || 30 })}
               style={{ background: '#222', color: '#fff', border: '1px solid #444', borderRadius: '4px', fontSize: '12px', padding: '6px', width: '100%', boxSizing: 'border-box' }}
             />
           </div>
@@ -140,6 +139,14 @@ export default function TextPropertiesPanel() {
             />
           </div>
         </div>
+
+        {bubble.type === 'sfx' && (
+          <SFXTemplateManager bubble={bubble} />
+        )}
+
+        {bubble.type === 'sfx' && (
+          <SFXEditorPanel bubble={bubble} />
+        )}
 
         <div style={{ display: 'flex', gap: '8px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', flex: 1 }}>

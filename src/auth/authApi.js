@@ -7,7 +7,7 @@
  * Used by all authenticated API calls.
  */
 
-export const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:3001';
+export const API_BASE = import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:3002');
 
 /**
  * Authenticated fetch. Sends HttpOnly cookies automatically.

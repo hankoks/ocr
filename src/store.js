@@ -7,31 +7,34 @@ import { ExportService } from './services/ExportService.js';
 import toast from 'react-hot-toast';
 import { setRecoveryData, getRecoveryData, deleteRecoveryData } from './utils/idb.js';
 import { PIPELINE_TYPES, PIPELINE_STATUS, PIPELINE_EVENTS, PIPELINE_HISTORY_LIMIT, PIPELINE_TYPE_LABELS } from './constants/pipelineConstants.js';
+import { sfxDefaults } from './utils/sfxDefaults.js';
 
 // --- Pipeline Manager Infrastructure (module-level, not serialized) ---
 export const pipelineEvents = new EventTarget();
 const _abortControllers = new Map();
 const _debounceTimers = new Map();
-export const clientId = crypto.randomUUID();
+import { generateUUID } from './utils/uuid.js';
+
+export const clientId = generateUUID();
 export const processedEvents = new Set();
 
 function debounceSocketEmit(socket, projectId, pageId, bubbleId, partialData) {
   if (!socket || !socket.connected) return;
   const key = `${projectId}:${bubbleId}`;
   const state = _debounceTimers.get(key) || { pendingData: {} };
-  
+
   state.pendingData = { ...state.pendingData, ...partialData };
   _debounceTimers.set(key, state);
-  
+
   clearTimeout(state.timer);
   state.timer = setTimeout(() => {
-    socket.emit('bubble:update', { 
-      projectId, 
-      pageId, 
-      bubbleId, 
+    socket.emit('bubble:update', {
+      projectId,
+      pageId,
+      bubbleId,
       partialData: state.pendingData,
-      eventId: crypto.randomUUID(),
-      clientId 
+      eventId: generateUUID(),
+      clientId
     });
     _debounceTimers.delete(key);
   }, 80); // 80ms throttle to prevent flooding
@@ -53,10 +56,387 @@ const useStore = create((set, get) => ({
   clientId,
   bubbles: [],
   currentFile: null,
-  
+
   // Real-time locking dictionary
   lockedBubbles: {},
-  
+
+  // Brush/Inpaint Mode
+  brushMode: false,
+  setBrushMode: (mode) => set({ brushMode: mode }),
+  brushSize: 25,
+  setBrushSize: (size) => set({ brushSize: Math.max(3, Math.min(100, size)) }),
+
+  // ─── SFX Translation Mode ─────────────────────────────────────────────────
+  sfxSelectMode: false,
+  isDrawingSfx: false,
+  setIsDrawingSfx: (val) => set({ isDrawingSfx: val }),
+  sfxRegions: [],      // [{ id, pageId, x, y, width, height, padding }]
+  sfxResult:  null,    // { success, width, height, sfx: [{ id, x, y, width, height, png }], sfxCount }
+  sfxAssets:  [],      // Placed moveable SFX overlays: [{ id, x, y, width, height, png, pageId }]
+  sfxTemplates: null,  // Built templates waiting for user upload: { chunks, pageWidth, pageHeight, pageId }
+  sfxError:   null,
+  sfxProgress: null,   // { percent, message }
+
+  toggleSfxSelectMode: () => set(state => ({
+    sfxSelectMode: !state.sfxSelectMode,
+    // Turn off brush mode when SFX mode activates
+    brushMode: state.sfxSelectMode ? state.brushMode : false,
+    // Clear result/error on toggle
+    sfxResult: null,
+    sfxError:  null,
+    sfxProgress: null,
+  })),
+
+  addSfxRegion: (region) => set(state => ({
+    sfxRegions: [
+      ...state.sfxRegions,
+      {
+        id:      region.id || `sfx_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        pageId:  region.pageId || get().getActivePageId(),
+        x:       Math.round(region.x),
+        y:       Math.round(region.y),
+        width:   Math.round(region.width),
+        height:  Math.round(region.height),
+        padding: region.padding ?? 20,
+      },
+    ],
+  })),
+
+  removeSfxRegion: (id) => set(state => ({
+    sfxRegions: state.sfxRegions.filter(r => r.id !== id),
+  })),
+
+  clearSfxRegions: () => set({ sfxRegions: [], sfxResult: null, sfxError: null, sfxProgress: null, sfxSelectMode: false }),
+
+  updateSfxRegionPadding: (id, padding) => set(state => ({
+    sfxRegions: state.sfxRegions.map(r => r.id === id ? { ...r, padding } : r),
+  })),
+
+  setSfxProgress: (progress) => set({ sfxProgress: progress }),
+  setSfxResult:   (result)   => set({ sfxResult: result, sfxError: null, sfxProgress: null }),
+  setSfxError:    (error)    => set({ sfxError: error,  sfxResult: null, sfxProgress: null }),
+
+  applySfxResult: () => {
+    const state = get();
+    const { sfxResult } = state;
+    // Use the page the pipeline actually translated (stamped on the result),
+    // not whichever page happens to be "current" when the user clicks Place.
+    const currentPageId = sfxResult?.pageId || state.getActivePageId();
+    if (!sfxResult || !sfxResult.sfx || sfxResult.sfx.length === 0 || !currentPageId) return;
+
+    // Place each translated SFX asset as a moveable overlay on the page.
+    // Assets are not composited — they live as independent draggable layers
+    // that the user can reposition before exporting.
+    const newAssets = sfxResult.sfx.map(asset => ({
+      ...asset,
+      pageId: currentPageId,
+    }));
+
+    set(state => ({
+      sfxAssets:  [...state.sfxAssets, ...newAssets],
+      sfxResult:  null,
+      sfxError:   null,
+      sfxProgress: null,
+    }));
+
+    get()._touchSfxPage(currentPageId);
+    get().clearSfxRegions();
+    toast.success(`✅ ${newAssets.length} SFX asset(s) placed — drag to reposition.`);
+  },
+
+  // SFX assets live outside the bubble state but still belong to the page, so
+  // every change must mark the page dirty and schedule the same debounced
+  // autosave that bubble edits use. Without this, savePage() skips the page as
+  // "clean", the assets never reach page.json, and the export — which renders
+  // from the persisted page data — silently omits them.
+  _touchSfxPage: (pageId) => set(state => {
+    const target = pageId || get().getActivePageId();
+    const cachedPage = state.pagesCache[target];
+    if (!cachedPage) return {};
+
+    if (cachedPage.state.sfxAutoSaveTimer) clearTimeout(cachedPage.state.sfxAutoSaveTimer);
+    const sfxAutoSaveTimer = setTimeout(() => get().savePage(target), 2000);
+
+    return {
+      pagesCache: {
+        ...state.pagesCache,
+        [target]: {
+          ...cachedPage,
+          dirty: true,
+          state: {
+            ...cachedPage.state,
+            sfxAutoSaveTimer,
+            // Mirror this page's assets into the cached state. This also marks
+            // the page as "sfx hydrated" so savePage includes the field.
+            sfxAssets: state.sfxAssets.filter(a => a.pageId === target),
+          },
+        },
+      },
+    };
+  }),
+
+  // Move a placed SFX asset to a new position
+  moveSfxAsset: (id, x, y) => {
+    const asset = get().sfxAssets.find(a => a.id === id);
+    set(state => ({
+      sfxAssets: state.sfxAssets.map(a => a.id === id ? { ...a, x, y } : a),
+    }));
+    get()._touchSfxPage(asset?.pageId);
+  },
+
+  // Remove a single placed SFX asset
+  removeSfxAsset: (id) => {
+    const asset = get().sfxAssets.find(a => a.id === id);
+    set(state => ({
+      sfxAssets: state.sfxAssets.filter(a => a.id !== id),
+    }));
+    get()._touchSfxPage(asset?.pageId);
+  },
+
+  // Clear all placed SFX assets for the page the user is looking at
+  clearSfxAssets: () => {
+    const pageId = get().getActivePageId();
+    if (!pageId) return;
+    set(state => ({
+      sfxAssets: state.sfxAssets.filter(a => a.pageId !== pageId),
+    }));
+    get()._touchSfxPage(pageId);
+  },
+
+  discardSfxResult: () => {
+    set({ sfxResult: null, sfxError: null, sfxProgress: null });
+  },
+
+  runSfxTranslatePipeline: async ({ targetLang = 'English', model } = {}) => {
+    const state = get();
+    const { sfxRegions } = state;
+
+    if (!sfxRegions || sfxRegions.length === 0) {
+      toast.error('No SFX regions selected. Draw rectangles over SFX areas first.');
+      return;
+    }
+    if (state.pipelineActiveJobId) {
+      toast.error('Another pipeline is already running.');
+      return;
+    }
+
+    // Regions record the page they were drawn on (SFXSelectionOverlay passes its
+    // own pageId). Prefer the page the user is looking at, but fall back to the
+    // page that actually holds regions — in webtoon mode currentPageId can point
+    // somewhere else entirely, which previously made the pipeline translate the
+    // wrong page's image and attach the results to the wrong page.
+    const activePageId = get().getActivePageId();
+    const pagesWithRegions = [...new Set(sfxRegions.map(r => r.pageId).filter(Boolean))];
+    const targetPageId = pagesWithRegions.includes(activePageId)
+      ? activePageId
+      : (pagesWithRegions.length === 1 ? pagesWithRegions[0] : activePageId);
+
+    if (!targetPageId) {
+      toast.error('No page is currently open.');
+      return;
+    }
+
+    // Filter to regions belonging to the target page
+    const pageRegions = sfxRegions.filter(r => !r.pageId || r.pageId === targetPageId);
+    if (pageRegions.length === 0) {
+      toast.error('No SFX regions for the current page.');
+      return;
+    }
+
+    const jobId = get().queuePipelineJob(PIPELINE_TYPES.SFX_TRANSLATE, { targetLang, sfxCount: pageRegions.length });
+    get().startPipelineJob(jobId);
+
+    set({ sfxResult: null, sfxError: null, sfxProgress: { percent: 0, message: 'Starting...' } });
+
+    try {
+      get().updatePipelineJob(jobId, { progress: 5, message: 'Extracting page image...' });
+
+      // Get page image
+      const { SfxTranslationService } = await import('./services/SfxTranslationService.js');
+      const pageImageDataUrl = await SfxTranslationService.extractPageImage(targetPageId);
+      if (!pageImageDataUrl) throw new Error('Could not extract page image.');
+
+      const onProgress = (percent, message) => {
+        get().updatePipelineJob(jobId, { progress: percent, message });
+        set({ sfxProgress: { percent, message } });
+      };
+
+      const result = await SfxTranslationService.run({
+        pageImageDataUrl,
+        sfxRegions: pageRegions,
+        targetLang,
+        model,
+        onProgress,
+      });
+
+      get().completePipelineJob(jobId, { sfxCount: result.sfxCount });
+      // Stamp the page this result belongs to so applySfxResult attaches the
+      // assets to the page that was translated, even if the user has since
+      // scrolled or switched pages.
+      set({ sfxResult: { ...result, pageId: targetPageId }, sfxProgress: null });
+      toast.success(`✅ SFX translated — ${result.sfxCount} asset(s) ready. Click "Place on Page" to position them.`);
+
+    } catch (err) {
+      if (err.name === 'AbortError') return;
+      console.error('[SFX Pipeline Error]', err);
+      get().failPipelineJob(jobId, err.message || 'SFX translation failed');
+      set({ sfxError: err.message || 'SFX translation failed', sfxProgress: null });
+      toast.error(err.message || 'SFX translation failed');
+    }
+  },
+
+  // ─── Manual two-step SFX workflow ──────────────────────────────────────────
+
+  /**
+   * Phase 1 — Build transparent template image(s) from the drawn regions.
+   * No external API call. On success, sfxTemplates is populated and the user
+   * can download the PNG(s), translate them manually, then call
+   * processSfxUploadedTemplates with the results.
+   */
+  buildSfxTemplates: async () => {
+    const state = get();
+    const { sfxRegions } = state;
+
+    if (!sfxRegions || sfxRegions.length === 0) {
+      toast.error('No SFX regions selected. Draw rectangles over SFX areas first.');
+      return;
+    }
+    if (state.pipelineActiveJobId) {
+      toast.error('Another pipeline is already running.');
+      return;
+    }
+
+    // Resolve which page the regions belong to (mirrors runSfxTranslatePipeline logic)
+    const activePageId = get().getActivePageId();
+    const pagesWithRegions = [...new Set(sfxRegions.map(r => r.pageId).filter(Boolean))];
+    const targetPageId = pagesWithRegions.includes(activePageId)
+      ? activePageId
+      : (pagesWithRegions.length === 1 ? pagesWithRegions[0] : activePageId);
+
+    if (!targetPageId) { toast.error('No page is currently open.'); return; }
+
+    const pageRegions = sfxRegions.filter(r => !r.pageId || r.pageId === targetPageId);
+    if (pageRegions.length === 0) {
+      toast.error('No SFX regions for the current page.');
+      return;
+    }
+
+    const jobId = get().queuePipelineJob(PIPELINE_TYPES.SFX_TRANSLATE, { sfxCount: pageRegions.length });
+    get().startPipelineJob(jobId);
+
+    set({ sfxResult: null, sfxError: null, sfxTemplates: null,
+          sfxProgress: { percent: 0, message: 'Starting…' } });
+
+    try {
+      get().updatePipelineJob(jobId, { progress: 5, message: 'Extracting page image…' });
+
+      const { SfxTranslationService } = await import('./services/SfxTranslationService.js');
+      const pageImageDataUrl = await SfxTranslationService.extractPageImage(targetPageId);
+      if (!pageImageDataUrl) throw new Error('Could not extract page image.');
+
+      get().updatePipelineJob(jobId, { progress: 20, message: 'Building template…' });
+      set({ sfxProgress: { percent: 20, message: 'Building template…' } });
+
+      const result = await SfxTranslationService.buildTemplate({
+        pageImageDataUrl,
+        sfxRegions: pageRegions,
+      });
+
+      // Stamp the originating page so Phase 2 attaches assets to the right page.
+      const stamped = { ...result, pageId: targetPageId };
+
+      get().completePipelineJob(jobId, { sfxCount: pageRegions.length });
+      set({ sfxTemplates: stamped, sfxProgress: null });
+      toast.success(`✅ Template ready — download and translate it, then upload.`);
+
+    } catch (err) {
+      if (err.name === 'AbortError') return;
+      console.error('[SFX Build Error]', err);
+      get().failPipelineJob(jobId, err.message || 'Template build failed');
+      set({ sfxError: err.message || 'Template build failed', sfxProgress: null });
+      toast.error(err.message || 'Template build failed');
+    }
+  },
+
+  /**
+   * Phase 2 — Process uploaded translated template PNG(s).
+   * uploadedChunks: [{ index: number, translatedPng: string (data URL) }]
+   * Uses the layoutMetadata / templateInfo stored in sfxTemplates from Phase 1.
+   * On success, sets sfxResult exactly as runSfxTranslatePipeline does.
+   */
+  processSfxUploadedTemplates: async (uploadedChunks) => {
+    const state = get();
+    const { sfxTemplates } = state;
+
+    if (!sfxTemplates) {
+      toast.error('No template data found. Generate the template first.');
+      return;
+    }
+    if (!uploadedChunks || uploadedChunks.length === 0) {
+      toast.error('No translated images uploaded.');
+      return;
+    }
+    if (state.pipelineActiveJobId) {
+      toast.error('Another pipeline is already running.');
+      return;
+    }
+
+    const targetPageId = sfxTemplates.pageId || get().getActivePageId();
+    if (!targetPageId) { toast.error('No page is currently open.'); return; }
+
+    const jobId = get().queuePipelineJob(PIPELINE_TYPES.SFX_TRANSLATE, { sfxCount: uploadedChunks.length });
+    get().startPipelineJob(jobId);
+
+    set({ sfxResult: null, sfxError: null,
+          sfxProgress: { percent: 0, message: 'Processing uploaded template…' } });
+
+    try {
+      // Merge stored layout data with the user-supplied translated PNGs.
+      const chunks = sfxTemplates.chunks.map((storedChunk) => {
+        const uploaded = uploadedChunks.find(u => u.index === storedChunk.index)
+                      ?? uploadedChunks[storedChunk.index];
+        return {
+          index:          storedChunk.index,
+          translatedPng:  uploaded?.translatedPng,
+          layoutMetadata: storedChunk.layoutMetadata,
+          templateInfo:   storedChunk.templateInfo,
+        };
+      });
+
+      const missing = chunks.find(c => !c.translatedPng);
+      if (missing) throw new Error(`Missing translated image for chunk ${missing.index + 1}.`);
+
+      get().updatePipelineJob(jobId, { progress: 30, message: 'Slicing translated assets…' });
+      set({ sfxProgress: { percent: 30, message: 'Slicing translated assets…' } });
+
+      const { SfxTranslationService } = await import('./services/SfxTranslationService.js');
+      const result = await SfxTranslationService.processTemplate({
+        chunks,
+        pageWidth:  sfxTemplates.pageWidth,
+        pageHeight: sfxTemplates.pageHeight,
+      });
+
+      get().completePipelineJob(jobId, { sfxCount: result.sfxCount });
+      // Stamp pageId so applySfxResult attaches assets to the translated page.
+      set({ sfxResult: { ...result, pageId: targetPageId },
+            sfxTemplates: null, sfxProgress: null });
+      toast.success(
+        `✅ SFX processed — ${result.sfxCount} asset(s) ready. Click "Place on Page".`
+      );
+
+    } catch (err) {
+      if (err.name === 'AbortError') return;
+      console.error('[SFX Process Error]', err);
+      get().failPipelineJob(jobId, err.message || 'Template processing failed');
+      set({ sfxError: err.message || 'Template processing failed', sfxProgress: null });
+      toast.error(err.message || 'Template processing failed');
+    }
+  },
+
+  /** Discard built templates without processing them. */
+  discardSfxTemplates: () => set({ sfxTemplates: null }),
+  // ─────────────────────────────────────────────────────────────────────────
+
   // Project Management
   currentProjectId: null,
   currentPageId: null,
@@ -75,16 +455,16 @@ const useStore = create((set, get) => ({
     }
     return { viewMode: mode };
   }),
-  
+
   projectMeta: null,
   pagesCache: {}, // { [pageId]: { state: { bubbles, pipeline, camera, uiState, originalImage, cleanImage, currentFile, version }, dirty: false, loadedAt: number, lastSavedAt: number, status: 'loading' | 'ready' | 'saving' | 'error', saveQueued: false } }
   cameraState: { zoom: 1, panX: 0, panY: 0 },
   isSaving: false,
-  
+
   // Undo/Redo History
   pastBubbles: [],
   futureBubbles: [],
-  
+
   ocrConfig: {
     source: 'grok', // local, grok, torii, hybrid
     mode: 'auto', // auto, manual
@@ -93,19 +473,19 @@ const useStore = create((set, get) => ({
   },
   typographyPresets: {
     speech: {
-      fontFamily: "CCMightyMouth", fontStyle: 'normal', fontWeight: 'normal', textDecoration: 'none', fontSize: null, autoFitText: true, textAlign: 'center', verticalAlign: 'center', lineHeight: 1.1, letterSpacing: 0, color: '#000000', strokeColor: '#ffffff', strokeWidth: 0.5, opacity: 1, rotation: 0, paddingTop: 4, paddingRight: 4, paddingBottom: 4, paddingLeft: 4
+      fontFamily: "Comic Sans MS", fontStyle: 'normal', fontWeight: 'normal', textDecoration: 'none', fontSize: 30, autoFitText: true, textAlign: 'center', verticalAlign: 'center', lineHeight: 1.1, letterSpacing: 0, color: '#000000', strokeColor: '#141414', strokeWidth: 0.5, opacity: 1, rotation: 0, paddingTop: 4, paddingRight: 4, paddingBottom: 4, paddingLeft: 4
     },
     thought: {
-      fontFamily: "CCMightyMouth", fontStyle: 'italic', fontWeight: 'normal', textDecoration: 'none', fontSize: null, autoFitText: true, textAlign: 'center', verticalAlign: 'center', lineHeight: 1.1, letterSpacing: 0, color: '#000000', strokeColor: '#ffffff', strokeWidth: 0.5, opacity: 1, rotation: 0, paddingTop: 4, paddingRight: 4, paddingBottom: 4, paddingLeft: 4
+      fontFamily: "Comic Sans MS", fontStyle: 'italic', fontWeight: 'normal', textDecoration: 'none', fontSize: 30, autoFitText: true, textAlign: 'center', verticalAlign: 'center', lineHeight: 1.1, letterSpacing: 0, color: '#000000', strokeColor: '#141414', strokeWidth: 0.5, opacity: 1, rotation: 0, paddingTop: 4, paddingRight: 4, paddingBottom: 4, paddingLeft: 4
     },
     sfx: {
-      fontFamily: "ZapRaygun", fontStyle: 'italic', fontWeight: 'bold', textDecoration: 'none', fontSize: null, autoFitText: true, textAlign: 'center', verticalAlign: 'center', lineHeight: 1.1, letterSpacing: 0, color: '#ff0000', strokeColor: '#ffffff', strokeWidth: 1.5, opacity: 1, rotation: 0, paddingTop: 4, paddingRight: 4, paddingBottom: 4, paddingLeft: 4
+      fontFamily: "Impact", fontStyle: 'italic', fontWeight: 'bold', textDecoration: 'none', fontSize: null, autoFitText: true, textAlign: 'center', verticalAlign: 'center', lineHeight: 1.1, letterSpacing: 0, color: '#ff0000', strokeColor: '#141414', strokeWidth: 1.5, opacity: 1, rotation: 0, paddingTop: 4, paddingRight: 4, paddingBottom: 4, paddingLeft: 4
     },
     narration: {
-      fontFamily: "DomCasualBT", fontStyle: 'normal', fontWeight: 'normal', textDecoration: 'none', fontSize: null, autoFitText: true, textAlign: 'left', verticalAlign: 'center', lineHeight: 1.1, letterSpacing: 0, color: '#000000', strokeColor: '#ffffff', strokeWidth: 0.2, opacity: 1, rotation: 0, paddingTop: 4, paddingRight: 4, paddingBottom: 4, paddingLeft: 4
+      fontFamily: "Comic Sans MS", fontStyle: 'normal', fontWeight: 'normal', textDecoration: 'none', fontSize: 30, autoFitText: true, textAlign: 'left', verticalAlign: 'center', lineHeight: 1.1, letterSpacing: 0, color: '#000000', strokeColor: '#141414', strokeWidth: 0.5, opacity: 1, rotation: 0, paddingTop: 4, paddingRight: 4, paddingBottom: 4, paddingLeft: 4
     }
   },
-  
+
   setTypographyPreset: (type, preset) => set(state => ({
     typographyPresets: {
       ...state.typographyPresets,
@@ -113,7 +493,7 @@ const useStore = create((set, get) => ({
     }
   })),
 
-  
+
   // Functions bound from vanilla JS that React can call
   legacyActions: {
     runOcr: null,
@@ -128,17 +508,17 @@ const useStore = create((set, get) => ({
   setCurrentPageId: (id) => set({ currentPageId: id }),
   setProjectMeta: (meta) => set({ projectMeta: meta }),
   setCameraState: (camera) => set({ cameraState: camera }),
-  
+
   retrySavePage: async (pageIdParam) => {
     const pageId = pageIdParam || get().currentPageId;
     const state = get();
     if (!state.currentProjectId || !pageId) return;
 
     console.error(`[Store] savePage called for page ${pageId}`, new Error().stack);
-    
+
     const cachedPage = get().pagesCache[pageId];
     if (!cachedPage || !cachedPage.dirty) return;
-    
+
     // Fallback to calling savePage if it's the current page
     if (pageId === state.currentPageId) {
       await state.savePage();
@@ -148,11 +528,14 @@ const useStore = create((set, get) => ({
         if (draft.pagesCache[pageId]) draft.pagesCache[pageId].status = 'saving';
         return { pagesCache: draft.pagesCache };
       });
-      
+
       try {
         const payload = {
           version: cachedPage.state.version,
           bubbles: cachedPage.state.bubbles,
+          ...(Array.isArray(cachedPage.state.sfxAssets)
+            ? { sfxAssets: get().sfxAssets.filter(a => a.pageId === pageId) }
+            : {}),
           pipeline: cachedPage.state.pipeline,
           camera: cachedPage.state.camera,
           uiState: cachedPage.state.uiState
@@ -169,7 +552,7 @@ const useStore = create((set, get) => ({
         }
 
         const data = await res.json();
-        
+
         await deleteRecoveryData(`ocr_recovery_${state.currentProjectId}_${pageId}`);
 
         set((draft) => {
@@ -209,11 +592,11 @@ const useStore = create((set, get) => ({
 
     // First sync the current active state to cache to ensure we have latest data
     state.syncCurrentStateToCache(true);
-    
+
     // Grab the freshly synced cache
     const cachedPage = get().pagesCache[pageId];
     if (!cachedPage || !cachedPage.dirty) return; // Skip if clean
-    
+
     if (cachedPage.status === 'saving') {
       // Save already in progress, queue the next save
       set((draft) => {
@@ -224,9 +607,9 @@ const useStore = create((set, get) => ({
       });
       return;
     }
-    
+
     set({ isSaving: true });
-    
+
     // Set status to saving
     set((draft) => {
       if (draft.pagesCache[pageId]) {
@@ -239,6 +622,14 @@ const useStore = create((set, get) => ({
       const payload = {
         version: cachedPage.state.version,
         bubbles: cachedPage.state.bubbles,
+        // Placed SFX overlays for THIS page — required for export parity, since
+        // the export renders from persisted page data, not from browser state.
+        // Only sent once the page's assets have been hydrated; otherwise the
+        // field is omitted so the backend merge keeps what is already stored
+        // rather than us overwriting it with an empty list.
+        ...(Array.isArray(cachedPage.state.sfxAssets)
+          ? { sfxAssets: get().sfxAssets.filter(a => a.pageId === pageId) }
+          : {}),
         pipeline: cachedPage.state.pipeline || {
           ocrCompleted: !!(cachedPage.state.bubbles && cachedPage.state.bubbles.length),
           translationCompleted: cachedPage.state.bubbles?.some(b => b.translatedText),
@@ -253,16 +644,16 @@ const useStore = create((set, get) => ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      
+
       if (!res.ok) {
         throw new Error('Save failed with status ' + res.status);
       }
-      
+
       const data = await res.json();
-      
+
       // Delete IDB recovery data upon successful backend save
       await deleteRecoveryData(`ocr_recovery_${state.currentProjectId}_${pageId}`);
-      
+
       // Mark as clean on success
       set((draft) => {
         if (draft.pagesCache[pageId]) {
@@ -301,14 +692,17 @@ const useStore = create((set, get) => ({
   syncCurrentStateToCache: (markDirty = false) => {
     const state = get();
     if (!state.currentPageId || state.viewMode === 'webtoon') return;
-    
+
     set((draft) => {
       const existing = draft.pagesCache[draft.currentPageId];
       if (!existing) return {};
-      
+
       const updatedState = {
         ...existing.state,
         bubbles: draft.bubbles,
+        // Keep placed SFX overlays in the cached page state so IndexedDB crash
+        // recovery restores them alongside the bubbles.
+        sfxAssets: draft.sfxAssets.filter(a => a.pageId === draft.currentPageId),
         camera: draft.cameraState,
         uiState: {
           selectedBubbleId: draft.selectedBubbleId,
@@ -317,13 +711,13 @@ const useStore = create((set, get) => ({
         },
         currentFile: draft.currentFile
       };
-      
+
       if (markDirty) {
         // Write to IndexedDB for recovery. We strip currentFile out since it's a File/Blob.
         const recoveryState = { ...updatedState, currentFile: null };
         setRecoveryData(`ocr_recovery_${draft.currentProjectId}_${draft.currentPageId}`, recoveryState).catch(e => console.error('IDB set fail', e));
       }
-      
+
       return {
         pagesCache: {
           ...draft.pagesCache,
@@ -340,37 +734,42 @@ const useStore = create((set, get) => ({
   switchPage: async (pageId) => {
     const state = get();
     if (state.currentPageId === pageId) return;
-    
+
     // Save current state to backend immediately
     if (state.currentPageId) {
       state.syncCurrentStateToCache();
       await state.savePage(state.currentPageId);
     }
-    
+
     await state.loadPage(pageId);
   },
 
   loadPage: async (pageId) => {
     const state = get();
     const projectId = state.currentProjectId;
-    
-    // If already cached, just swap state if in single mode
+
+    // If already cached and ready, just swap state if in single mode
     if (state.pagesCache[pageId]) {
-      if (state.viewMode === 'single') {
-        const cached = state.pagesCache[pageId].state;
-        set({
-          currentPageId: pageId,
-          bubbles: cached.bubbles || [],
-          cameraState: cached.camera || { zoom: 1, panX: 0, panY: 0 },
-          selectedBubbleId: cached.uiState?.selectedBubbleId || null,
-          isSidebarExpanded: cached.uiState?.isSidebarExpanded ?? true,
-          isLeftSidebarExpanded: cached.uiState?.isLeftSidebarExpanded ?? true,
-          currentFile: cached.currentFile || null,
-          pastBubbles: [],
-          futureBubbles: []
-        });
+      if (state.pagesCache[pageId].status === 'ready') {
+        if (state.viewMode === 'single') {
+          const cached = state.pagesCache[pageId].state;
+          set({
+            currentPageId: pageId,
+            bubbles: cached.bubbles || [],
+            cameraState: cached.camera || { zoom: 1, panX: 0, panY: 0 },
+            selectedBubbleId: cached.uiState?.selectedBubbleId || null,
+            isSidebarExpanded: cached.uiState?.isSidebarExpanded ?? true,
+            isLeftSidebarExpanded: cached.uiState?.isLeftSidebarExpanded ?? true,
+            currentFile: cached.currentFile || null,
+            pastBubbles: [],
+            futureBubbles: []
+          });
+        }
+        return;
       }
-      return;
+      if (state.pagesCache[pageId].status === 'loading') {
+        return; // already fetching
+      }
     }
 
     // Set status to loading before fetch
@@ -391,13 +790,34 @@ const useStore = create((set, get) => ({
       const res = await authFetch(`/api/projects/${projectId}/pages/${pageId}`);
       if (!res.ok) throw new Error('Failed to load page');
       const data = await res.json();
-      
+
+      // The editor renders `currentFile`, so the CLEANED image must win when one
+      // exists. Loading originalImage unconditionally made every cleaned/brushed
+      // page revert to the untouched artwork on reload — the translated text then
+      // rendered on top of the original lettering it was supposed to replace.
+      let imageToLoad = data.cleanImage || data.originalImage;
+
       let currentFileBlob = null;
-      if (data.originalImage) {
-        const imgRes = await authFetch(`/api/projects/${projectId}/pages/${pageId}/file/${data.originalImage}`);
-        if (imgRes.ok) {
-          currentFileBlob = await imgRes.blob();
-          currentFileBlob.name = data.originalImage;
+      if (imageToLoad) {
+        if (imageToLoad.startsWith('data:')) {
+          const resBlob = await fetch(imageToLoad);
+          currentFileBlob = await resBlob.blob();
+          currentFileBlob.name = 'image'; // Fallback name
+        } else {
+          let imgRes = await authFetch(`/api/projects/${projectId}/pages/${pageId}/file/${imageToLoad}`);
+
+          // Fall back to the original if the cleaned file is missing on disk
+          // (e.g. deleted manually) rather than leaving the page blank.
+          if (!imgRes.ok && data.cleanImage && data.originalImage && imageToLoad !== data.originalImage) {
+            console.warn(`[Store] Cleaned image "${data.cleanImage}" missing for ${pageId}; falling back to original.`);
+            imageToLoad = data.originalImage;
+            imgRes = await authFetch(`/api/projects/${projectId}/pages/${pageId}/file/${imageToLoad}`);
+          }
+
+          if (imgRes.ok) {
+            currentFileBlob = await imgRes.blob();
+            currentFileBlob.name = imageToLoad;
+          }
         }
       }
 
@@ -423,7 +843,17 @@ const useStore = create((set, get) => ({
       }
 
       set((draft) => {
+        // Rehydrate this page's placed SFX overlays, replacing any stale copies
+        // already held for the same page. Assets are keyed by pageId so pages
+        // loaded in webtoon mode can coexist in the one global list.
+        const loadedSfxAssets = (finalPageData.sfxAssets || []).map(a => ({ ...a, pageId }));
+        const sfxAssets = [
+          ...draft.sfxAssets.filter(a => a.pageId !== pageId),
+          ...loadedSfxAssets
+        ];
+
         const updates = {
+          sfxAssets,
           pagesCache: {
             ...draft.pagesCache,
             [pageId]: {
@@ -436,7 +866,7 @@ const useStore = create((set, get) => ({
             }
           }
         };
-        
+
         if (draft.viewMode === 'single') {
           updates.currentPageId = pageId;
           updates.bubbles = finalPageData.bubbles || [];
@@ -448,10 +878,10 @@ const useStore = create((set, get) => ({
           updates.pastBubbles = [];
           updates.futureBubbles = [];
         }
-        
+
         return updates;
       });
-      
+
       if (isRecovered) {
         toast.success('Recovered unsaved changes from previous session');
         // Trigger save to immediately persist the recovered data
@@ -475,12 +905,64 @@ const useStore = create((set, get) => ({
     }
   },
 
+  deletePage: async (pageId) => {
+    const state = get();
+    const projectId = state.currentProjectId;
+    if (!projectId) return;
+
+    try {
+      const res = await authFetch(`/api/projects/${projectId}/pages/${pageId}`, {
+        method: 'DELETE'
+      });
+      if (!res.ok) throw new Error('Failed to delete page');
+      const data = await res.json();
+      
+      set((draft) => {
+        // Remove from cache
+        const newCache = { ...draft.pagesCache };
+        delete newCache[pageId];
+        
+        // Update project meta
+        const newMeta = data.projectData || {
+          ...draft.projectMeta,
+          pages: (draft.projectMeta?.pages || []).filter(p => p !== pageId)
+        };
+
+        const updates = {
+          pagesCache: newCache,
+          projectMeta: newMeta
+        };
+
+        // If the active page is being deleted, pick another one
+        if (draft.currentPageId === pageId) {
+          const remainingPages = newMeta.pages;
+          if (remainingPages.length > 0) {
+            // Find a valid page to switch to
+            setTimeout(() => get().switchPage(remainingPages[0]), 0);
+          } else {
+            // No pages left
+            updates.currentPageId = null;
+            updates.currentFile = null;
+            updates.bubbles = [];
+          }
+        }
+        
+        return updates;
+      });
+      
+      toast.success(`Deleted ${pageId}`);
+    } catch (err) {
+      console.error('Failed to delete page:', err);
+      toast.error('Failed to delete page');
+    }
+  },
+
   loadProject: async (projectId) => {
     try {
       const res = await authFetch(`/api/projects/${projectId}`);
       if (!res.ok) throw new Error('Failed to load project');
       const data = await res.json();
-      
+
       set({
         currentProjectId: data.id,
         projectMeta: {
@@ -498,14 +980,14 @@ const useStore = create((set, get) => ({
         currentFile: null,
         pendingRetryParent: null
       });
-      
+
       // Automatically load the current page or first page
       const pageToLoad = data.currentPageId || data.pages?.[0];
       if (pageToLoad) {
         get().loadPage(pageToLoad);
       }
 
-      
+
     } catch (err) {
       console.error('[Store] Load project failed:', err);
       toast.error('Failed to load project');
@@ -514,17 +996,17 @@ const useStore = create((set, get) => ({
 
   // Undo/Redo Actions
   undo: () => {
-    const targetPageId = get().activeHoverPageId || get().currentPageId;
+    const targetPageId = (get().viewMode === 'webtoon' ? get().activeHoverPageId : null) || get().currentPageId;
     if (targetPageId) get().undoPage(targetPageId);
   },
   redo: () => {
-    const targetPageId = get().activeHoverPageId || get().currentPageId;
+    const targetPageId = (get().viewMode === 'webtoon' ? get().activeHoverPageId : null) || get().currentPageId;
     if (targetPageId) get().redoPage(targetPageId);
   },
 
   // State Updates
   setBubbles: (bubbles) => {
-    const targetPageId = get().activeHoverPageId || get().currentPageId;
+    const targetPageId = (get().viewMode === 'webtoon' ? get().activeHoverPageId : null) || get().currentPageId;
     if (targetPageId) {
       set((state) => state._syncPageBubbles(
         state, targetPageId,
@@ -572,8 +1054,8 @@ const useStore = create((set, get) => ({
     }
 
     // If this page is currently active, also sync to the global legacy 'bubbles' state
-    const isActive = (state.activeHoverPageId || state.currentPageId) === pageId;
-    
+    const isActive = ((state.viewMode === 'webtoon' ? state.activeHoverPageId : null) || state.currentPageId) === pageId;
+
     return {
       pagesCache: newPagesCache,
       ...(isActive ? { bubbles: newBubbles, pastBubbles: newPast, futureBubbles: newFuture } : {})
@@ -584,13 +1066,13 @@ const useStore = create((set, get) => ({
     if (!skipSocketSync && state.currentProjectId) {
       const socket = getSocket();
       if (socket.connected) {
-        socket.emit('bubble:created', { projectId: state.currentProjectId, pageId, bubble, eventId: crypto.randomUUID(), clientId });
+        socket.emit('bubble:created', { projectId: state.currentProjectId, pageId, bubble, eventId: generateUUID(), clientId });
       }
     }
     return state._syncPageBubbles(
-      state, pageId, 
-      (bubbles) => [...bubbles, bubble], 
-      (past, currentBubbles) => [...past, structuredClone(currentBubbles)], 
+      state, pageId,
+      (bubbles) => [...bubbles, bubble],
+      (past, currentBubbles) => [...past, structuredClone(currentBubbles)],
       () => [],
       skipSocketSync
     );
@@ -602,7 +1084,7 @@ const useStore = create((set, get) => ({
       debounceSocketEmit(socket, state.currentProjectId, pageId, id, updates);
     }
     return state._syncPageBubbles(
-      state, pageId, 
+      state, pageId,
       (bubbles) => bubbles.map(b => (String(b.id) === String(id) ? { ...b, ...updates } : b)),
       (past, currentBubbles) => [...past, structuredClone(currentBubbles)],
       () => [],
@@ -614,7 +1096,7 @@ const useStore = create((set, get) => ({
     if (!skipSocketSync && state.currentProjectId) {
       const socket = getSocket();
       if (socket.connected) {
-        socket.emit('bubble:deleted', { projectId: state.currentProjectId, pageId, bubbleId: id, eventId: crypto.randomUUID(), clientId });
+        socket.emit('bubble:deleted', { projectId: state.currentProjectId, pageId, bubbleId: id, eventId: generateUUID(), clientId });
       }
     }
     return state._syncPageBubbles(
@@ -658,11 +1140,11 @@ const useStore = create((set, get) => ({
     );
   }),
   updateBubble: (id, updates, skipSocketSync = false) => {
-    const targetPageId = get().activeHoverPageId || get().currentPageId;
+    const targetPageId = (get().viewMode === 'webtoon' ? get().activeHoverPageId : null) || get().currentPageId;
     if (targetPageId) get().updatePageBubble(targetPageId, id, updates, skipSocketSync);
   },
   removeBubble: (id, skipSocketSync = false) => {
-    const targetPageId = get().activeHoverPageId || get().currentPageId;
+    const targetPageId = (get().viewMode === 'webtoon' ? get().activeHoverPageId : null) || get().currentPageId;
     if (targetPageId) get().removePageBubble(targetPageId, id, skipSocketSync);
     // Unselect bubble if removed
     if (String(get().selectedBubbleId) === String(id)) {
@@ -670,10 +1152,41 @@ const useStore = create((set, get) => ({
     }
   },
   addBubble: (bubble, skipSocketSync = false) => {
-    const targetPageId = get().activeHoverPageId || get().currentPageId;
+    const targetPageId = (get().viewMode === 'webtoon' ? get().activeHoverPageId : null) || get().currentPageId;
     if (targetPageId) get().addPageBubble(targetPageId, bubble, skipSocketSync);
   },
-  
+  addManualBubble: () => {
+    const newId = 'manual_' + Date.now();
+    const newBubble = {
+      id: newId,
+      bbox: { x0: 100, y0: 100, x1: 250, y1: 180 },
+      originalText: '',
+      translatedText: '',
+      type: 'speech',
+      manuallyAdded: true,
+      fontFamily: 'Comic Sans MS',
+      fontSize: 30,
+      lineHeight: 1.1,
+      fontWeight: 'normal',
+      fontStyle: 'normal',
+      color: '#000000',
+      opacity: 1,
+      strokeColor: '#141414',
+      strokeWidth: 0.5,
+      outlineColor: '#ffffff',
+      outlineWidth: 3,
+      textAlign: 'center',
+      direction: 'ltr',
+      dropShadow: false,
+      shadowColor: 'rgba(0,0,0,0.5)',
+      shadowBlur: 4,
+      shadowOffsetX: 2,
+      shadowOffsetY: 2
+    };
+    get().addBubble(newBubble);
+    set({ selectedBubbleId: newId, moveModeBubbleId: newId });
+  },
+
   // Selection state for Canvas interaction
   selectedBubbleId: null,
   setSelectedBubbleId: (id) => set((state) => {
@@ -694,13 +1207,52 @@ const useStore = create((set, get) => ({
   setMoveModeBubbleId: (id) => {
     set({ moveModeBubbleId: id });
   },
-  
+
   // SFX Styling System
   sfxFonts: [],
   setSfxFonts: (fonts) => set({ sfxFonts: fonts }),
-  sfxPresets: [], // array of { name, style }
-  addSfxPreset: (preset) => set((state) => ({ sfxPresets: [...state.sfxPresets, preset] })),
-  removeSfxPreset: (name) => set((state) => ({ sfxPresets: state.sfxPresets.filter(p => p.name !== name) })),
+  
+  sfxPresets: (() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem('sfxTemplates') || '[]');
+      // Merge stored custom templates with defaults, avoiding duplicate IDs
+      const customIds = new Set(stored.map(t => t.id));
+      const defaultsToAdd = sfxDefaults.filter(t => !customIds.has(t.id));
+      return [...defaultsToAdd, ...stored];
+    } catch {
+      return [...sfxDefaults];
+    }
+  })(), // array of { id, name, style, isCustom }
+  
+  addSfxPreset: (preset) => set((state) => {
+    const newPreset = { ...preset, id: preset.id || `sfx-custom-${Date.now()}`, isCustom: true };
+    const newPresets = [...state.sfxPresets, newPreset];
+    localStorage.setItem('sfxTemplates', JSON.stringify(newPresets.filter(p => p.isCustom)));
+    return { sfxPresets: newPresets };
+  }),
+  
+  updateSfxPreset: (id, newPresetData) => set((state) => {
+    const newPresets = state.sfxPresets.map(p => p.id === id ? { ...p, ...newPresetData } : p);
+    localStorage.setItem('sfxTemplates', JSON.stringify(newPresets.filter(p => p.isCustom)));
+    return { sfxPresets: newPresets };
+  }),
+  
+  removeSfxPreset: (id) => set((state) => {
+    const newPresets = state.sfxPresets.filter(p => p.id !== id);
+    localStorage.setItem('sfxTemplates', JSON.stringify(newPresets.filter(p => p.isCustom)));
+    return { sfxPresets: newPresets };
+  }),
+  
+  importSfxPresets: (presetsToImport) => set((state) => {
+    const current = [...state.sfxPresets];
+    presetsToImport.forEach(pt => {
+       if(!current.find(c => c.id === pt.id)) {
+          current.push({ ...pt, isCustom: true });
+       }
+    });
+    localStorage.setItem('sfxTemplates', JSON.stringify(current.filter(p => p.isCustom)));
+    return { sfxPresets: current };
+  }),
 
   // --- Pipeline Manager ---
   // Jobs are immutable: updates produce new array entries, never mutate existing objects.
@@ -709,10 +1261,10 @@ const useStore = create((set, get) => ({
   pipelineActiveJobId: null,
 
   queuePipelineJob: (type, meta = {}) => {
-    const jobId = crypto.randomUUID();
+    const jobId = generateUUID();
     let parentJobId = meta._parentJobId || null;
     let retryCount = meta._retryCount || 0;
-    
+
     const pendingRetryParent = get().pendingRetryParent;
     if (pendingRetryParent) {
       parentJobId = pendingRetryParent.id;
@@ -862,6 +1414,19 @@ const useStore = create((set, get) => ({
     return _abortControllers.get(jobId)?.signal || null;
   },
 
+  /**
+   * The page a user-initiated action should apply to.
+   *
+   * In webtoon mode every page is on screen at once, so `currentPageId` can
+   * point at a page the user is not looking at. Toolbar actions (clean, replace
+   * image, Torii) must follow the hovered page instead, or their result lands on
+   * the wrong page — which silently leaves the intended page uncleaned.
+   */
+  getActivePageId: () => {
+    const state = get();
+    return (state.viewMode === 'webtoon' ? state.activeHoverPageId : null) || state.currentPageId;
+  },
+
   setCurrentFile: (file) => set({ currentFile: file }),
   setOcrConfig: (config) => set((state) => ({ ocrConfig: { ...state.ocrConfig, ...config } })),
   setLegacyActions: (actions) => set((state) => ({ legacyActions: { ...state.legacyActions, ...actions } })),
@@ -873,19 +1438,19 @@ const useStore = create((set, get) => ({
     localStorage.setItem('isSidebarExpanded', newState);
     return { isSidebarExpanded: newState };
   }),
-  
+
   isLeftSidebarExpanded: localStorage.getItem('isLeftSidebarExpanded') !== 'false',
   toggleLeftSidebar: () => set((state) => {
     const newState = !state.isLeftSidebarExpanded;
     localStorage.setItem('isLeftSidebarExpanded', newState);
     return { isLeftSidebarExpanded: newState };
   }),
-  
+
   showDevModal: false,
   setShowDevModal: (show) => set({ showDevModal: show }),
 
   // --- Phase 4 React Native Engine ---
-  useLegacyEngine: true, // Default to true until parity verified
+  useLegacyEngine: false, // Toggled off to use new React Native engine
   setUseLegacyEngine: (useLegacy) => set({ useLegacyEngine: useLegacy }),
 
   // --- Detector Engine Selector ---
@@ -896,11 +1461,11 @@ const useStore = create((set, get) => ({
   detectorEngine: 'legacy_stable',
   setDetectorEngine: (engine) => set({ detectorEngine: engine }),
 
-  runOcrPipeline: async () => {
-    const { currentFile, ocrConfig } = get();
+  runOcrPipeline: async (options = { scope: 'page' }) => {
+    const { currentFile, ocrConfig, currentProjectId, projectMeta } = get();
 
-    if (!currentFile) {
-      toast.error('No image uploaded.');
+    if (options.scope === 'page' && !currentFile && !get().currentPageId) {
+      toast.error('No page active for OCR.');
       return;
     }
 
@@ -909,45 +1474,109 @@ const useStore = create((set, get) => ({
       return;
     }
 
-    const jobId = get().queuePipelineJob(PIPELINE_TYPES.OCR, { source: ocrConfig.source });
+    const scope = options.scope;
+    const pagesToProcess = scope === 'project'
+      ? (projectMeta?.pages || [])
+      : (get().currentPageId ? [get().currentPageId] : []);
+
+    if (pagesToProcess.length === 0) {
+      toast.error('No pages to process.');
+      return;
+    }
+
+    const jobId = get().queuePipelineJob(PIPELINE_TYPES.OCR, { source: ocrConfig.source, scope });
     get().startPipelineJob(jobId);
     const signal = get().getPipelineAbortSignal(jobId);
     const startedAt = Date.now();
 
-    get().updatePipelineJob(jobId, { progress: 10, message: 'Uploading image...', indeterminate: false });
-
-    const onProgress = (percent, statusText) => {
-      get().updatePipelineJob(jobId, { progress: percent, message: statusText || 'Detecting regions...' });
-    };
-
     try {
-      let result;
-      if (ocrConfig.source === 'grok') {
-        result = await OcrService.runGrokOCR(currentFile, onProgress, signal);
-      } else if (ocrConfig.source === 'torii') {
-        result = await OcrService.runToriiOCR(currentFile, onProgress, signal);
-      } else {
-        throw new Error('Local OCR not yet migrated. Please use Grok or Torii.');
+      let totalBubbles = 0;
+      const totalPages = pagesToProcess.length;
+
+      console.log(`[OCR Pipeline] Batch OCR started. Scope: ${scope}`);
+      console.log(`[OCR Pipeline] Project pages:`, pagesToProcess);
+
+      for (let i = 0; i < totalPages; i++) {
+        const pageId = pagesToProcess[i];
+        console.log(`[OCR Pipeline] Processing page ${i + 1}/${totalPages} (${pageId})`);
+
+        get().updatePipelineJob(jobId, {
+          progress: Math.round((i / totalPages) * 100),
+          message: `Loading page ${i + 1} of ${totalPages}...`,
+          indeterminate: false,
+          currentPage: pageId
+        });
+
+        const onProgress = (percent, statusText) => {
+          const baseProgress = (i / totalPages) * 100;
+          const pageProgress = (percent / 100) * (100 / totalPages);
+          get().updatePipelineJob(jobId, {
+            progress: Math.round(baseProgress + pageProgress),
+            message: `[Page ${i + 1}/${totalPages}] ` + (statusText || 'Detecting regions...')
+          });
+        };
+
+        // Ensure page is loaded in cache FIRST so we can access its currentFile
+        if (!get().pagesCache[pageId]) {
+          await get().loadPage(pageId);
+        }
+
+        // 1. Try to get image from current active file (single page mode)
+        let imageBlob = (scope === 'page' && currentFile) ? currentFile : null;
+
+        // 2. Try to get image from the page's cache (loaded from backend)
+        if (!imageBlob) {
+          imageBlob = get().pagesCache[pageId]?.state?.currentFile;
+        }
+
+        // 3. Fallback to old db.js for backwards compatibility
+        if (!imageBlob) {
+          const { getImage } = await import('./db.js');
+          imageBlob = await getImage(pageId, 'original');
+        }
+
+        if (!imageBlob) {
+          throw new Error(`Failed to load image for page ${pageId}`);
+        }
+
+        console.log(`[OCR Pipeline] Sending OCR request for ${pageId}`);
+
+        let result;
+        if (ocrConfig.source === 'grok') {
+          result = await OcrService.runGrokOCR(imageBlob, onProgress, signal, currentProjectId);
+        } else if (ocrConfig.source === 'torii') {
+          result = await OcrService.runToriiOCR(imageBlob, onProgress); // torii doesn't support signal yet
+        } else {
+          throw new Error('Local OCR not yet migrated. Please use Grok or Torii.');
+        }
+
+        console.log(`[OCR Pipeline] OCR completed for ${pageId} - ${result.bubbles.length} bubbles detected`);
+
+        totalBubbles += result.bubbles.length;
+
+        // Update the page cache and conditionally update global bubbles if active
+        set((draft) => draft._syncPageBubbles(draft, pageId, () => result.bubbles, null, null, false));
+        console.log(`[OCR Pipeline] Saved OCR results into pagesCache[${pageId}]`);
       }
 
-      get().setBubbles(result.bubbles);
       get().completePipelineJob(jobId, {
-        pagesProcessed: 1,
-        bubblesProcessed: result.bubbles.length,
+        pagesProcessed: totalPages,
+        bubblesProcessed: totalBubbles,
         duration: Date.now() - startedAt,
         output: null,
       });
-      toast.success(`OCR completed — ${result.bubbles.length} regions detected`);
+      console.log(`[OCR Pipeline] Batch OCR completed successfully.`);
+      toast.success(`OCR completed — ${totalBubbles} regions detected across ${totalPages} pages.`);
 
     } catch (err) {
-      if (err.name === 'AbortError') return; // Already handled by cancelPipelineJob
+      if (err.name === 'AbortError') return;
       console.error('[OCR Pipeline Error]', err);
       get().failPipelineJob(jobId, err.message || 'OCR failed');
       toast.error(err.message || 'OCR failed');
     }
   },
 
-  runTranslationPipeline: async (engine, targetLang = 'en') => {
+  runTranslationPipeline: async (engine, targetLang = 'en', scope = 'project') => {
     const state = get();
 
     if (state.pipelineActiveJobId) {
@@ -963,16 +1592,25 @@ const useStore = create((set, get) => ({
     const { currentProjectId, projectMeta } = get();
     if (!currentProjectId || !projectMeta || !projectMeta.pages?.length) return;
 
-    const jobId = get().queuePipelineJob(PIPELINE_TYPES.TRANSLATION, { engine, targetLang });
+    const pagesToProcess = scope === 'project'
+      ? projectMeta.pages
+      : (state.currentPageId ? [state.currentPageId] : []);
+
+    if (pagesToProcess.length === 0) {
+      toast.error('No pages to process.');
+      return;
+    }
+
+    const jobId = get().queuePipelineJob(PIPELINE_TYPES.TRANSLATION, { engine, targetLang, scope });
     get().startPipelineJob(jobId);
     const signal = get().getPipelineAbortSignal(jobId);
     const startedAt = Date.now();
-    const totalPages = projectMeta.pages.length;
+    const totalPages = pagesToProcess.length;
 
     try {
       // 1. Ensure all pages are in pagesCache
       for (let i = 0; i < totalPages; i++) {
-        const pageId = projectMeta.pages[i];
+        const pageId = pagesToProcess[i];
         get().updatePipelineJob(jobId, {
           message: `Loading page ${i + 1} / ${totalPages}...`,
           currentPage: pageId,
@@ -988,7 +1626,7 @@ const useStore = create((set, get) => ({
       const fullState = get();
       const chapterData = {
         projectId: currentProjectId,
-        pages: projectMeta.pages.map(pageId => {
+        pages: pagesToProcess.map(pageId => {
           const cachedPage = fullState.pagesCache[pageId];
           return {
             pageId,
@@ -1052,38 +1690,43 @@ const useStore = create((set, get) => ({
 
         set((draft) => {
           const newCache = { ...draft.pagesCache };
+          let newGlobalBubbles = draft.bubbles;
+          let updateGlobal = false;
 
           parsedResult.pages.forEach(translatedPage => {
             const pageId = translatedPage.pageId;
             if (newCache[pageId] && newCache[pageId].state) {
-              let pageModified = false;
-              const updatedBubbles = newCache[pageId].state.bubbles.map(b => {
+              const currentBubbles = newCache[pageId].state.bubbles || [];
+              const updatedBubbles = currentBubbles.map(b => {
                 const translatedBubble = translatedPage.bubbles?.find(tb => tb.id === b.id);
                 if (translatedBubble && translatedBubble.translatedText && translatedBubble.translatedText !== b.translatedText) {
-                  pageModified = true;
                   totalBubblesTranslated++;
                   return { ...b, translatedText: translatedBubble.translatedText };
                 }
                 return b;
               });
 
-              if (pageModified) {
-                modifiedPageIds.add(pageId);
-                newCache[pageId] = {
-                  ...newCache[pageId],
-                  dirty: true,
-                  state: {
-                    ...newCache[pageId].state,
-                    bubbles: updatedBubbles
-                  }
-                };
+              modifiedPageIds.add(pageId);
+              newCache[pageId] = {
+                ...newCache[pageId],
+                dirty: true,
+                state: {
+                  ...newCache[pageId].state,
+                  bubbles: updatedBubbles
+                }
+              };
+
+              if (((draft.viewMode === 'webtoon' ? draft.activeHoverPageId : null) || draft.currentPageId) === pageId) {
+                newGlobalBubbles = updatedBubbles;
+                updateGlobal = true;
               }
             }
           });
 
-          // Also update active bubbles if the translated page is the current one
-          const newActiveBubbles = newCache[draft.currentPageId]?.state?.bubbles || draft.bubbles;
-          return { pagesCache: newCache, bubbles: newActiveBubbles };
+          return {
+            pagesCache: newCache,
+            ...(updateGlobal ? { bubbles: newGlobalBubbles } : {})
+          };
         });
 
         // 5. Save modified pages
@@ -1196,24 +1839,77 @@ const useStore = create((set, get) => ({
       if (options.mode === 'current') {
         if (!currentPageId) throw new Error('No active page to export.');
 
-        // Get fresh active page data
-        const pageData = pagesCache[currentPageId]?.state;
-        if (!pageData) throw new Error('Active page data not found.');
-        
-        const fileToExport = pageData.currentFile;
-        if (!fileToExport) throw new Error('No image file found for the active page.');
-
         const onProgress = (percent, msg) => {
           get().updatePipelineJob(jobId, { progress: percent, message: msg });
         };
 
-        await ExportService.exportSinglePage(fileToExport, state.bubbles, onProgress, signal);
+        onProgress(5, 'Starting single page export...');
 
-        get().completePipelineJob(jobId, {
-          pagesProcessed: 1,
-          duration: Date.now() - startedAt,
+        // Flush any pending (debounced) edits to disk first — the export engine reads
+        // page.json directly from the filesystem, so an in-flight edit that hasn't been
+        // auto-saved yet would otherwise be exported with stale bubble data (e.g. font).
+        await get().savePage(currentPageId);
+
+        const res = await authFetch(`/api/projects/${currentProjectId}/export-batch`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pageId: currentPageId }),
+          signal,
         });
-        toast.success('Export completed successfully!');
+
+        if (!res.ok) {
+          throw new Error('Export API error');
+        }
+
+        const data = await res.json();
+
+        set((state) => {
+          const newJobs = [...state.pipelineJobs];
+          const jobIndex = newJobs.findIndex(j => j.id === jobId);
+          if (jobIndex !== -1) {
+            newJobs[jobIndex] = { ...newJobs[jobIndex], id: data.jobId };
+          }
+          return { pipelineJobs: newJobs, pipelineActiveJobId: data.jobId };
+        });
+      } else if (options.mode === 'project') {
+        const onProgress = (percent, msg) => {
+          get().updatePipelineJob(jobId, { progress: percent, message: msg });
+        };
+
+        onProgress(5, 'Starting batch export...');
+
+        // Flush every dirty cached page to disk first, for the same reason as the
+        // single-page path above — the export engine only ever reads page.json from disk.
+        await Promise.all(Object.keys(get().pagesCache).map(id => get().savePage(id)));
+
+        const res = await authFetch(`/api/projects/${currentProjectId}/export-batch`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal,
+        });
+
+        if (!res.ok) {
+          throw new Error('Export API error');
+        }
+
+        const data = await res.json();
+
+        // Wait, the backend returns jobId. We need to sync our local tracking with the backend job.
+        // The store handles socket events in `socketClient.js` which dispatch `updatePipelineJob`
+        // However, our local `jobId` might be different from the backend `data.jobId`.
+        // We must link them or replace the local job ID with the backend one.
+
+        // We can just update the local job ID to match the backend ID so socket events map correctly!
+        set((state) => {
+          const newJobs = [...state.pipelineJobs];
+          const jobIndex = newJobs.findIndex(j => j.id === jobId);
+          if (jobIndex >= 0) {
+            newJobs[jobIndex] = { ...newJobs[jobIndex], id: data.jobId };
+          }
+          return { pipelineJobs: newJobs, pipelineActiveJobId: data.jobId };
+        });
+
+        // The backend job queue and socket client will handle the rest of the updates and completion.
       } else {
         throw new Error('Export mode not supported yet.');
       }
@@ -1236,7 +1932,7 @@ if (typeof window !== 'undefined') window.useStore = useStore;
 let saveTimeout = null;
 useStore.subscribe((state, prevState) => {
   if (!state.currentProjectId) return;
-  
+
   if (
     state.bubbles !== prevState.bubbles ||
     state.cameraState !== prevState.cameraState ||

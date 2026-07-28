@@ -1,3 +1,5 @@
+import axios from 'axios';
+
 export async function callToriiAutoClean(image) {
   const apiKey = process.env.TORII_API_KEY;
   if (!apiKey || apiKey === 'YOUR_NEW_KEY_HERE') {
@@ -18,27 +20,24 @@ export async function callToriiAutoClean(image) {
   formData.append('min_font_size', '12');
   formData.append('bubbles_only', 'true');
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 120000);
-
   try {
-    const response = await fetch('https://api.toriitranslate.com/api/v2/upload', {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${apiKey}` },
-      body: formData,
-      signal: controller.signal
+    const response = await axios.post('https://api.toriitranslate.com/api/v2/upload', formData, {
+      headers: {
+        'Authorization': `Bearer ${apiKey}`
+      },
+      timeout: 120000,
+      maxBodyLength: Infinity,
+      maxContentLength: Infinity
     });
-    clearTimeout(timeout);
 
-    const success = response.headers.get('success');
-    const credits = response.headers.get('credits');
+    const success = response.headers['success'];
+    const credits = response.headers['credits'];
 
     if (success !== 'true') {
-      const errorBody = await response.text();
-      throw new Error(`Torii auto-clean failed (HTTP ${response.status}): ${errorBody}`);
+      throw new Error(`Torii auto-clean failed (HTTP 200 but success header false).`);
     }
 
-    const data = await response.json();
+    const data = response.data;
 
     if (!data.inpainted) {
       throw new Error('Torii response missing inpainted image.');
@@ -52,9 +51,13 @@ export async function callToriiAutoClean(image) {
     };
 
   } catch (err) {
-    clearTimeout(timeout);
-    if (err.name === 'AbortError') {
-      throw new Error('Torii auto-clean request timed out (120s).');
+    if (axios.isAxiosError(err)) {
+      if (err.code === 'ECONNABORTED') {
+        throw new Error('Torii auto-clean request timed out (120s).');
+      }
+      if (err.response) {
+        throw new Error(`Torii auto-clean failed (HTTP ${err.response.status}): ${JSON.stringify(err.response.data)}`);
+      }
     }
     throw err;
   }

@@ -15,6 +15,34 @@ dist-ssr
 # Secrets
 .env
 gemini_profile/
+*_env.txt
+vps_new_password.txt
+transfer_link.txt
+add-key.cjs
+add_key.cjs
+scratch/
+
+# Runtime data (SQLite db, job temp files, user project images)
+backend/data/
+backend/projects/
+
+# Vendored python/conda environment
+Library/
+
+# Build & transfer archives, installers
+*.tar.gz
+*.zip
+*.exe
+
+# Debug artifacts
+debug-*.png
+debug_*.json
+debug_*.txt
+*_pm2_logs.txt
+*_all_slices.json
+export_debug_html.txt
+dump.txt
+yes_html.txt
 
 # Editor directories and files
 .vscode/*

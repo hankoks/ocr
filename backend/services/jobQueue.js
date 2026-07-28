@@ -15,12 +15,14 @@ class JobQueue extends EventEmitter {
     this.memoryQueue = {
       ocr: [],
       translation: [],
-      export: []
+      export: [],
+      sfx_translate: []
     };
     this.activeWorkers = {
       ocr: 0,
       translation: 0,
-      export: 0
+      export: 0,
+      sfx_translate: 0
     };
     this.jobHandlers = {};
     this.initialized = false;
@@ -92,6 +94,7 @@ class JobQueue extends EventEmitter {
     this.processNext('ocr');
     this.processNext('translation');
     this.processNext('export');
+    this.processNext('sfx_translate');
   }
 
   /**
@@ -136,7 +139,7 @@ class JobQueue extends EventEmitter {
     if (this.memoryQueue[type].length === 0) return;
 
     // Check concurrency limits
-    const limitKey = type === 'ocr' ? 'max_concurrent_ocr' : type === 'translation' ? 'max_concurrent_translation' : 'max_concurrent_ocr';
+    const limitKey = type === 'ocr' ? 'max_concurrent_ocr' : type === 'translation' ? 'max_concurrent_translation' : type === 'sfx_translate' ? 'max_concurrent_ocr' : 'max_concurrent_ocr';
     const limit = parseInt(adminSettings.getSettings()[limitKey]) || 2;
     
     if (this.activeWorkers[type] >= limit) return;

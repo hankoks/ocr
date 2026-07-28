@@ -75,7 +75,7 @@ export default function Dashboard() {
     await loadProject(id);
   };
 
-  const filteredProjects = projects.filter(p => p.name.toLowerCase().includes(search.toLowerCase()));
+  const filteredProjects = projects.filter(p => (p.name || 'Untitled').toLowerCase().includes(search.toLowerCase()));
 
   return (
     <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: '#111', color: '#fff', padding: '40px' }}>
@@ -133,7 +133,7 @@ export default function Dashboard() {
                 <div style={{ height: '140px', background: '#222', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   {p.originalImage ? (
                     <img 
-                      src={`${API_BASE}/api/projects/${p.id}/file/${p.originalImage}`} 
+                      src={p.originalImage.startsWith('data:') ? p.originalImage : `${API_BASE}/api/projects/${p.id}/file/${p.originalImage}`} 
                       alt={p.name} 
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
                     />

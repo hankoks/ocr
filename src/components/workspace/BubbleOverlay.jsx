@@ -1,11 +1,18 @@
 import React from 'react';
 import useStore from '../../store.js';
 import { useBubbleDrag } from './useBubbleDrag.js';
-import { getBubbleContainerStyle, getBubbleTextStyle, getBubbleSfxStyle } from '../../utils/bubbleStyleUtils.js';
+import { getBubbleContainerStyle, getBubbleExportContainerStyle, getBubbleTextStyle, getBubbleSfxStyle } from '../../utils/bubbleStyleUtils.js';
 import { useAuth } from '../../auth/AuthContext.jsx';
+import SFXRenderer from '../sfx/SFXRenderer.jsx';
 
-export default React.memo(function BubbleOverlay({ id, index }) {
-  const bubble = useStore(state => state.bubbles.find(b => b.id === id));
+export default React.memo(function BubbleOverlay({ id, index, pageId, injectedBubble, isExportMode = false }) {
+  const bubble = useStore(state => {
+    if (injectedBubble) return injectedBubble;
+    if (pageId && state.pagesCache[pageId]) {
+      return state.pagesCache[pageId].state.bubbles?.find(b => b.id === id);
+    }
+    return state.bubbles.find(b => b.id === id);
+  });
   const selectedBubbleId = useStore(state => state.selectedBubbleId);
   const setSelectedBubbleId = useStore(state => state.setSelectedBubbleId);
   const moveModeBubbleId = useStore(state => state.moveModeBubbleId);
@@ -16,13 +23,18 @@ export default React.memo(function BubbleOverlay({ id, index }) {
   if (!bubble || !bubble.bbox) return null;
 
   const lockInfo = lockedBubbles[id];
-  const isLockedByOther = lockInfo && lockInfo.userId !== user?.id;
+  const isLockedByOther = lockInfo && user && lockInfo.userId !== user?.id;
 
   const isSelected = selectedBubbleId === id;
   const isMovingThis = moveModeBubbleId === id;
   const isMovingOther = moveModeBubbleId && moveModeBubbleId !== id;
 
-  const style = getBubbleContainerStyle(bubble, 1, isSelected, isMovingThis, isMovingOther);
+  // ── Export mode: identical frame, zero editor chrome ──
+  // Both branches derive their geometry from getBubbleFrameStyle so the
+  // exported PNG matches the editor exactly.
+  const style = isExportMode
+    ? getBubbleExportContainerStyle(bubble, 1)
+    : getBubbleContainerStyle(bubble, 1, isSelected, isMovingThis, isMovingOther);
 
   const badgeStyle = {
     position: 'absolute',
@@ -46,54 +58,17 @@ export default React.memo(function BubbleOverlay({ id, index }) {
   const renderContent = () => {
     if (bubble.type === 'sfx') {
       const sfx = getBubbleSfxStyle(bubble);
-      
-      const textToRender = bubble.translatedText || bubble.originalText;
-      const lines = textToRender ? textToRender.split('\n') : [];
-      
+      const textToRender = bubble.translatedText || bubble.originalText || '';
+      const lines = textToRender.split('\n');
+
       return (
-        <svg 
-          width="100%" 
-          height="100%" 
-          style={{ 
-            overflow: 'visible',
-            transform: `rotate(${sfx.rotation}deg)`,
-            opacity: sfx.opacity,
-            pointerEvents: 'none'
-          }}
-        >
-          <defs>
-            <filter id={`shadow-${id}`}>
-              <feDropShadow dx={sfx.shadowOffsetX} dy={sfx.shadowOffsetY} stdDeviation={sfx.shadowBlur} floodColor={sfx.shadowColor} />
-            </filter>
-          </defs>
-          <text 
-            x="50%" 
-            y="50%" 
-            dominantBaseline="middle" 
-            textAnchor="middle"
-            fontFamily={sfx.fontFamily}
-            fontSize={`${sfx.fontSize}px`}
-            fontWeight={sfx.fontWeight}
-            fontStyle={sfx.fontStyle}
-            letterSpacing={`${sfx.letterSpacing}px`}
-            fill={sfx.textColor}
-            stroke={sfx.strokeColor}
-            strokeWidth={sfx.strokeWidth}
-            strokeLinejoin="round"
-            filter={`url(#shadow-${id})`}
-            style={{ pointerEvents: 'none' }}
-          >
-            {lines.map((line, i) => (
-              <tspan 
-                key={i} 
-                x="50%" 
-                dy={i === 0 ? `-${(lines.length - 1) * sfx.lineHeight * sfx.fontSize / 2}px` : `${sfx.lineHeight}em`}
-              >
-                {line}
-              </tspan>
-            ))}
-          </text>
-        </svg>
+        <div style={{ 
+          position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
+          transform: `rotate(${sfx.transform?.rotation || 0}deg) scale(${sfx.transform?.scaleX || 1}, ${sfx.transform?.scaleY || 1}) skew(${sfx.transform?.skewX || 0}deg, ${sfx.transform?.skewY || 0}deg) ${sfx.transform?.perspective ? `perspective(${sfx.transform.perspective}px)` : ''}`.trim(),
+          transformStyle: 'preserve-3d'
+        }}>
+          <SFXRenderer id={bubble.id} style={sfx} textLines={lines} />
+        </div>
       );
     }
 
@@ -104,6 +79,16 @@ export default React.memo(function BubbleOverlay({ id, index }) {
     );
   };
 
+  // ── Export mode: minimal wrapper, no editor UI at all ──
+  if (isExportMode) {
+    return (
+      <div className="react-bubble-overlay" style={style}>
+        {renderContent()}
+      </div>
+    );
+  }
+
+  // ── Editor mode: full interactive UI ──
   return (
     <div 
       className="react-bubble-overlay"
@@ -178,3 +163,4 @@ export default React.memo(function BubbleOverlay({ id, index }) {
     </div>
   );
 });
+

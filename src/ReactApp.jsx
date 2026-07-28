@@ -10,6 +10,7 @@ import UploadZone from './components/workflow/UploadZone.jsx';
 import OCRControls from './components/workflow/OCRControls.jsx';
 import TranslatePanel from './components/workflow/TranslatePanel.jsx';
 import ReviewTextPanel from './components/workflow/ReviewTextPanel.jsx';
+import SFXTranslatePanel from './components/workflow/SFXTranslatePanel.jsx';
 import CanvasWorkspace from './components/workspace/CanvasWorkspace.jsx';
 
 import { FontManager } from './services/FontManager.js';
@@ -23,10 +24,11 @@ import TextPropertiesPanel from './components/workflow/TextPropertiesPanel.jsx';
 import ProjectSidebar from './components/workspace/ProjectSidebar.jsx';
 import Dashboard from './components/workspace/Dashboard.jsx';
 import JobTracker from './components/ui/JobTracker.jsx';
+import ExportOverlay from './components/export/ExportOverlay.jsx';
 import { Toaster } from 'react-hot-toast';
 import PresenceIndicator from './components/workspace/PresenceIndicator.jsx';
 import { useCollaboration } from './hooks/useCollaboration.js';
-import { connectSocket, disconnectSocket, getSocket } from './auth/socketClient.js';
+import { connectSocket, disconnectSocket, getSocket, setupGlobalJobListeners } from './auth/socketClient.js';
 
 // ─── Auth ────────────────────────────────────────────────────────
 import { AuthProvider, useAuth } from './auth/AuthContext.jsx';
@@ -49,6 +51,7 @@ function App() {
   const currentProjectId = useStore(state => state.currentProjectId);
   const currentPageId = useStore(state => state.currentPageId);
   const viewMode = useStore(state => state.viewMode);
+  const sfxSelectMode = useStore(state => state.sfxSelectMode);
   const undo = useStore(state => state.undo);
   const redo = useStore(state => state.redo);
   const saveProject = useStore(state => state.saveProject);
@@ -58,6 +61,7 @@ function App() {
   useEffect(() => {
     if (user) {
       connectSocket();
+      setupGlobalJobListeners(useStore);
       return () => disconnectSocket();
     }
   }, [user]);
@@ -163,11 +167,7 @@ function App() {
         position: 'relative', 
         transition: 'all 0.3s ease-in-out' 
       }}>
-        {viewMode === 'webtoon' ? (
-          <WebtoonViewer />
-        ) : (
-          <CanvasWorkspace pageId={currentPageId} />
-        )}
+        <WebtoonViewer />
         <PresenceIndicator projectId={currentProjectId} />
         
         {/* Floating Toolbar will be overlaid inside WebtoonViewer or right here */}
@@ -191,12 +191,15 @@ function App() {
       }}>
         {isSidebarExpanded && (
           <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '16px', minWidth: '320px', height: '100%' }}>
-            <PipelineStatusBar />
             
             {currentFile && (
               <>
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '16px', minHeight: 0 }}>
-                  <RegionReviewList />
+                  {/* SFX Panel takes priority when SFX mode is active */}
+                  {sfxSelectMode
+                    ? <SFXTranslatePanel />
+                    : <RegionReviewList />
+                  }
                 </div>
               </>
             )}
@@ -246,6 +249,11 @@ function App() {
       
       <Toaster position="bottom-right" toastOptions={{ style: { background: '#333', color: '#fff' } }} />
       <JobTracker />
+      
+      {/* Pipeline Status Floating Overlay */}
+      <div style={{ position: 'fixed', bottom: '24px', left: '50%', transform: 'translateX(-50%)', zIndex: 9999, minWidth: '350px' }}>
+        <PipelineStatusBar />
+      </div>
     </div>
   );
 }
@@ -272,6 +280,17 @@ function AppRouter() {
   // Still checking session cookie
   if (isLoading) return <LoadingScreen />;
 
+  // Check feature flag and route
+  const searchParams = new URLSearchParams(window.location.search);
+  const isExportRoute = location.startsWith('/export-overlay') || searchParams.has('export-overlay');
+  const isAdminRoute = location.startsWith('/admin');
+  const adminEnabled = import.meta.env.VITE_ENABLE_ADMIN_PANEL === 'true';
+
+  // Export route must be accessible without auth (accessed by Puppeteer)
+  if (isExportRoute) {
+    return <ExportOverlay />;
+  }
+
   // Not authenticated — show login or signup
   if (!user) {
     return authView === 'signup' ? <SignupPage /> : <LoginPage />;
@@ -282,9 +301,7 @@ function AppRouter() {
     return <PendingPage status={user.status} />;
   }
 
-  // Check feature flag and route
-  const isAdminRoute = location.startsWith('/admin');
-  const adminEnabled = import.meta.env.VITE_ENABLE_ADMIN_PANEL === 'true';
+
 
   if (isAdminRoute && adminEnabled) {
     if (user.role !== 'admin') {

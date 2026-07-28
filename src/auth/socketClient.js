@@ -38,3 +38,38 @@ export function disconnectSocket() {
     socket.disconnect();
   }
 }
+
+let globalListenersSetup = false;
+
+export function setupGlobalJobListeners(useStore) {
+  if (globalListenersSetup) return;
+  
+  const s = getSocket();
+  
+  s.on('job:progress', (data) => {
+    // data: { jobId, progress, message }
+    useStore.getState().updatePipelineJob(data.jobId, { 
+      progress: data.progress, 
+      message: data.message 
+    });
+  });
+
+  s.on('job:completed', (data) => {
+    // data is fullJobResult (including .result as JSON)
+    const jobId = data.id || data.jobId;
+    useStore.getState().completePipelineJob(jobId, data.result);
+  });
+
+  s.on('job:failed', (data) => {
+    // data: { jobId, status, error, retryCount }
+    const jobId = data.id || data.jobId;
+    useStore.getState().failPipelineJob(jobId, data.error || 'Job failed');
+  });
+
+  s.on('job:cancelled', (data) => {
+    const jobId = data.id || data.jobId;
+    useStore.getState().failPipelineJob(jobId, 'Job was cancelled');
+  });
+
+  globalListenersSetup = true;
+}

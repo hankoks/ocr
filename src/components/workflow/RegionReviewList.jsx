@@ -97,7 +97,7 @@ export default function RegionReviewList() {
         gap: '8px' 
       }}>
         <button 
-          onClick={() => useStore.getState().legacyActions?.startManualBubble?.()}
+          onClick={() => useStore.getState().addManualBubble()}
           style={{
             flex: 1,
             background: 'rgba(255,255,255,0.1)',

@@ -1,6 +1,7 @@
 import express from 'express';
 import { readdirSync, statSync } from 'fs';
 import { join, extname } from 'path';
+import { readFontNames, cssStyleFromSubfamily } from '../utils/fontNames.js';
 
 const router = express.Router();
 
@@ -31,12 +32,27 @@ router.get('/fonts', (req, res) => {
         if (ext === '.woff') format = 'woff';
         if (ext === '.woff2') format = 'woff2';
         
-        // Remove extension and replace hyphens/underscores with spaces for a clean name
-        const name = file.replace(/\.[^/.]+$/, "").replace(/[-_]/g, ' ');
-        
+        // Legacy name, derived from the filename. Existing bubble data was saved
+        // against these (e.g. "StayChill PVVD7"), so it is kept as an alias.
+        const legacyName = file.replace(/\.[^/.]+$/, "").replace(/[-_]/g, ' ');
+
+        // Real name: what the font itself declares in its `name` table, which is
+        // what CSS has to match (e.g. comic.ttf -> "Comic Sans MS").
+        const parsed = readFontNames(join(fontsDir, file));
+        const family = parsed?.family || legacyName;
+        const { weight, style } = cssStyleFromSubfamily(parsed?.subfamily);
+
+        // Registering under both keeps old projects working while new ones use
+        // the real family name.
+        const aliases = legacyName === family ? [] : [legacyName];
+
         return {
           filename: file,
-          name: name,
+          name: family,
+          family,
+          aliases,
+          weight,
+          style,
           format: format,
           url: `/fonts/${encodeURIComponent(file)}`
         };

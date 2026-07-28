@@ -12,11 +12,11 @@ export default function OCRControls() {
     return s.pipelineJobs.find(j => j.id === s.pipelineActiveJobId)?.type === PIPELINE_TYPES.OCR;
   });
 
-  const handleRunOcr = () => {
+  const handleRunOcr = (scope = 'page') => {
     if (useLegacyEngine) {
       if (legacyActions.runOcr) legacyActions.runOcr();
     } else {
-      runOcrPipeline();
+      runOcrPipeline({ scope });
     }
   };
 
@@ -51,28 +51,45 @@ export default function OCRControls() {
           </select>
         </div>
 
-        <button 
-          onClick={handleRunOcr} 
-          className="btn-primary" 
-          style={{ width: '100%', marginBottom: '16px' }}
-          disabled={!currentFile || isPipelineRunning}
-        >
-          {isOcrRunning ? (
-            <>
-              <span className="spinner"></span>
-              <span>Running OCR...</span>
-            </>
-          ) : (
-            <>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-                <path d="M10 17l5-5-5-5"/>
-                <path d="M13.8 12H3"/>
-              </svg>
-              <span>Run OCR</span>
-            </>
-          )}
-        </button>
+        <div style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
+          <button 
+            onClick={() => handleRunOcr('page')} 
+            className="btn-primary" 
+            style={{ flex: 1 }}
+            disabled={(!currentFile && !useStore.getState().currentPageId) || isPipelineRunning}
+          >
+            {isOcrRunning ? (
+              <>
+                <span className="spinner"></span>
+                <span>Running...</span>
+              </>
+            ) : (
+              <>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                  <path d="M10 17l5-5-5-5"/>
+                  <path d="M13.8 12H3"/>
+                </svg>
+                <span>Current Page</span>
+              </>
+            )}
+          </button>
+          
+          <button 
+            onClick={() => handleRunOcr('project')} 
+            className="btn-primary" 
+            style={{ flex: 1, background: 'var(--accent-secondary)' }}
+            disabled={isPipelineRunning}
+            title="Run OCR on all pages sequentially"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+              <line x1="9" y1="21" x2="9" y2="9"/>
+            </svg>
+            <span>All Pages</span>
+          </button>
+        </div>
       </div>
     </div>
   );

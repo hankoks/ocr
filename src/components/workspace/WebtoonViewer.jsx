@@ -25,6 +25,8 @@ export default function WebtoonViewer() {
   
   const moveModeBubbleId = useStore(state => state.moveModeBubbleId);
   const placementModeBubbleId = useStore(state => state.placementModeBubbleId);
+  const brushMode = useStore(state => state.brushMode);
+  const isDrawingSfx = useStore(state => state.isDrawingSfx);
   const cameraState = useStore(state => state.cameraState);
   const setCameraState = useStore(state => state.setCameraState);
   
@@ -62,7 +64,7 @@ export default function WebtoonViewer() {
         centerZoomedOut={false}
         limitToBounds={false}
         wheel={{ step: 0.1 }}
-        disabled={!!(moveModeBubbleId || placementModeBubbleId)}
+        disabled={!!(moveModeBubbleId || placementModeBubbleId || brushMode || isDrawingSfx)}
         onTransformed={(ref) => {
           console.log("TransformWrapper Transformed to:", ref.state);
           setCameraState({ zoom: ref.state.scale, panX: ref.state.positionX, panY: ref.state.positionY });
@@ -96,12 +98,14 @@ export default function WebtoonViewer() {
               imageRef={imageRef} 
             />
 
-            <WebtoonMinimap 
-              transformState={state} 
-              transformMethods={{ setTransform }} 
-              imageRef={imageRef} 
-              containerRef={containerRef} 
-            />
+            {viewMode === 'webtoon' && (
+              <WebtoonMinimap 
+                transformState={state} 
+                transformMethods={{ setTransform }} 
+                imageRef={imageRef} 
+                containerRef={containerRef} 
+              />
+            )}
           </>
           );
         }}

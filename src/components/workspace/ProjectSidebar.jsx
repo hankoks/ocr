@@ -13,6 +13,7 @@ export default function ProjectSidebar() {
   const switchPage = useStore(state => state.switchPage);
   const pagesCache = useStore(state => state.pagesCache);
   const retrySavePage = useStore(state => state.retrySavePage);
+  const deletePage = useStore(state => state.deletePage);
   
   const [showMenu, setShowMenu] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -234,6 +235,22 @@ export default function ProjectSidebar() {
                     )}
                   </div>
                 </div>
+                <button 
+                  onClick={(e) => { 
+                    e.stopPropagation(); 
+                    if (window.confirm('Are you sure you want to delete this page?')) {
+                      deletePage(pageId);
+                    }
+                  }}
+                  className="btn-ghost"
+                  style={{ 
+                    padding: '4px', fontSize: '14px', borderRadius: '4px', 
+                    color: '#ff4444', opacity: 0.7, marginLeft: 'auto' 
+                  }}
+                  title="Delete Page"
+                >
+                  🗑️
+                </button>
               </div>
             );
           })}

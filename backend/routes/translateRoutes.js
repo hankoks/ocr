@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { callGrok } from '../services/grokService.js';
 import { callOpenRouter } from '../services/openRouterService.js';
 import { callOllama } from '../services/ollamaService.js';
+import { jsonrepair } from 'jsonrepair';
 
 const router = Router();
 
@@ -175,40 +176,68 @@ If a previous context exists, UPDATE it rather than replacing it entirely.`;
 
 router.post('/translate/chapter', async (req, res) => {
   const { chapterData, engine, systemPrompt } = req.body;
-  if (!chapterData) return res.status(400).json({ error: 'Chapter data is required' });
+  if (!chapterData || !chapterData.pages) return res.status(400).json({ error: 'Chapter data is required' });
 
-  const prompt = `Please translate the following manga chapter. Maintain strict character consistency, terminology, and stylistic tone across all pages.
+  const CHUNK_SIZE = 3; // Translate 3 pages at a time to stay under token limits
+  let combinedPages = [];
+
+  try {
+    for (let i = 0; i < chapterData.pages.length; i += CHUNK_SIZE) {
+      const chunkPages = chapterData.pages.slice(i, i + CHUNK_SIZE);
+      const chunkPayload = { projectId: chapterData.projectId, pages: chunkPages };
+
+      const prompt = `Please translate the following manga chapter. Maintain strict character consistency, terminology, and stylistic tone across all pages.
 You must return the exact same JSON structure, modifying ONLY the "translatedText" fields. Do not alter any IDs or add markdown formatting outside of the JSON block.
 
 Chapter JSON:
-${JSON.stringify(chapterData, null, 2)}`;
+${JSON.stringify(chunkPayload, null, 2)}`;
 
-  const messages = [];
-  if (systemPrompt) messages.push({ role: 'system', content: systemPrompt });
-  messages.push({ role: 'user', content: prompt });
+      const messages = [];
+      if (systemPrompt) messages.push({ role: 'system', content: systemPrompt });
+      messages.push({ role: 'user', content: prompt });
 
-  try {
-    let result = '';
-    
-    if (engine === 'grok') {
-      result = await callGrok(messages, {
-        model: 'grok-3-mini-fast',
-        temperature: 0.2,
-        maxTokens: 8192
-      });
-    } else if (engine === 'openrouter') {
-      const model = req.body.openrouterModel || process.env.GROK_TEXT_MODEL || 'x-ai/grok-4.3';
-      result = await callOpenRouter(messages, {
-        model,
-        reasoningEffort: req.body.openrouterReasoning,
-        temperature: 0.2,
-        maxTokens: 8192
-      });
-    } else {
-      return res.status(400).json({ error: `Unknown engine: ${engine} for chapter translation.` });
+      let resultStr = '';
+      if (engine === 'grok') {
+        resultStr = await callGrok(messages, {
+          model: 'grok-3-mini-fast',
+          temperature: 0.2,
+          maxTokens: 8192
+        });
+      } else if (engine === 'openrouter') {
+        const model = req.body.openrouterModel || process.env.GROK_TEXT_MODEL || 'x-ai/grok-4.3';
+        resultStr = await callOpenRouter(messages, {
+          model,
+          reasoningEffort: req.body.openrouterReasoning,
+          temperature: 0.2,
+          maxTokens: 8192
+        });
+      } else {
+        return res.status(400).json({ error: `Unknown engine: ${engine} for chapter translation.` });
+      }
+
+      let cleanStr = resultStr.trim();
+      if (cleanStr.startsWith('```')) {
+        cleanStr = cleanStr.replace(/^```(?:json)?\n?/i, '').replace(/\n?```$/i, '');
+      }
+
+      try {
+        const parsed = JSON.parse(cleanStr);
+        combinedPages.push(...(parsed.pages || []));
+      } catch (jsonErr) {
+        console.log(`[TranslateRoutes] Chunk ${i} JSON parse failed, attempting jsonrepair...`);
+        try {
+          const repaired = jsonrepair(cleanStr);
+          const parsed = JSON.parse(repaired);
+          combinedPages.push(...(parsed.pages || []));
+        } catch (repairErr) {
+          console.error(`[TranslateRoutes] jsonrepair failed on chunk ${i}:`, repairErr.message);
+          throw new Error(`LLM output was truncated heavily on pages ${i}-${i + CHUNK_SIZE} and could not be recovered.`);
+        }
+      }
     }
 
-    return res.json({ translatedText: result });
+    const finalResult = { projectId: chapterData.projectId, pages: combinedPages };
+    return res.json({ translatedText: JSON.stringify(finalResult, null, 2) });
   } catch (err) {
     console.error('[TranslateRoutes] Chapter Translate Error:', err.message);
     return res.status(502).json({ error: err.message, taskType: 'chapter_translate' });
