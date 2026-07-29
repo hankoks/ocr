@@ -13,9 +13,21 @@
  * the two can never disagree.
  */
 
-/** Ratios image providers conventionally accept as named buckets. */
+/**
+ * The ratios Riverflow actually accepts, taken from its own model metadata:
+ *   GET https://openrouter.ai/api/v1/images/models
+ *   -> sourceful/riverflow-v2.5-pro .supported_parameters.aspect_ratio.values
+ * which reports exactly: 1:1, 4:3, 3:4, 3:2, 2:3, 16:9, 9:16, 21:9, auto.
+ *
+ * This list was originally guessed from ratios image providers conventionally
+ * accept, and wrongly included 4:5 and 5:4. Riverflow supports neither, so a
+ * template padded onto one of them — a 15-slot grid measured 848x1060, i.e.
+ * exactly 4:5 — would have asked for a ratio the provider does not offer.
+ * "auto" is deliberately excluded: letting the model choose its own shape is
+ * the behaviour this whole module exists to prevent.
+ */
 export const SUPPORTED_ASPECT_RATIOS = [
-  [1, 1], [2, 3], [3, 2], [3, 4], [4, 3], [4, 5], [5, 4], [9, 16], [16, 9], [21, 9],
+  [1, 1], [4, 3], [3, 4], [3, 2], [2, 3], [16, 9], [9, 16], [21, 9],
 ];
 
 function gcd(a, b) {
