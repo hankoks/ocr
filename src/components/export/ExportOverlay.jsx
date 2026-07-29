@@ -23,8 +23,12 @@ export default function ExportOverlay() {
   const [assetsReady, setAssetsReady] = useState(false);
   const containerRef = useRef(null);
 
-  // Placed SFX overlays persisted with the page (see store.savePage)
-  const sfxAssets = pageData?.sfxAssets || pageData?.data?.sfxAssets || [];
+  // Placed SFX overlays persisted with the page (see store.savePage).
+  // Sorted by zIndex exactly as SFXAssetOverlay does — assets saved before
+  // zIndex existed have none, so DOM order decides their stacking and the two
+  // renderers must agree on it or the export will not match the editor.
+  const sfxAssets = [...(pageData?.sfxAssets || pageData?.data?.sfxAssets || [])]
+    .sort((a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0));
   
   useEffect(() => {
     if (!pageData && projectId && pageId) {

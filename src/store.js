@@ -18,6 +18,30 @@ import { generateUUID } from './utils/uuid.js';
 export const clientId = generateUUID();
 export const processedEvents = new Set();
 
+/**
+ * Fill in the transform fields a placed SFX asset is expected to carry.
+ *
+ * rotation/scale/zIndex were added after the first projects were saved, so
+ * page.json files in the wild contain assets without them. Rather than migrate
+ * those files, every asset is normalised on the way in — when the pipeline
+ * places it and when a project is loaded. Old projects therefore keep working
+ * and pick up the fields the next time they are saved.
+ *
+ * Existing values always win; the fallbacks only apply to missing ones.
+ *
+ * @param {Object} asset
+ * @param {number} fallbackZ - layer order to use when the asset has none
+ * @returns {Object} { id, pageId, png, x, y, width, height, rotation, scale, zIndex }
+ */
+function normalizeSfxAsset(asset, fallbackZ = 0) {
+  return {
+    ...asset,
+    rotation: asset.rotation ?? 0,
+    scale:    asset.scale    ?? 1,
+    zIndex:   asset.zIndex   ?? fallbackZ,
+  };
+}
+
 function debounceSocketEmit(socket, projectId, pageId, bubbleId, partialData) {
   if (!socket || !socket.connected) return;
   const key = `${projectId}:${bubbleId}`;
@@ -72,7 +96,7 @@ const useStore = create((set, get) => ({
   setIsDrawingSfx: (val) => set({ isDrawingSfx: val }),
   sfxRegions: [],      // [{ id, pageId, x, y, width, height, padding }]
   sfxResult:  null,    // { success, pageWidth, pageHeight, sfx: [{ id, x, y, width, height, png }], sfxCount }
-  sfxAssets:  [],      // Placed moveable SFX overlays: [{ id, x, y, width, height, png, pageId }]
+  sfxAssets:  [],      // Placed moveable SFX overlays — see normalizeSfxAsset for the shape
   sfxTemplates: null,  // Built templates waiting for user upload: { chunks, pageWidth, pageHeight, pageId }
   sfxError:   null,
   sfxProgress: null,   // { percent, message }
@@ -127,10 +151,17 @@ const useStore = create((set, get) => ({
     // Place each translated SFX asset as a moveable overlay on the page.
     // Assets are not composited — they live as independent draggable layers
     // that the user can reposition before exporting.
-    const newAssets = sfxResult.sfx.map(asset => ({
-      ...asset,
-      pageId: currentPageId,
-    }));
+    //
+    // New assets stack above whatever is already on the page, so a second
+    // translation run does not slide underneath the first one's results.
+    const topZ = state.sfxAssets
+      .filter(a => a.pageId === currentPageId)
+      .reduce((max, a) => Math.max(max, a.zIndex ?? 0), 0);
+
+    const newAssets = sfxResult.sfx.map((asset, i) => normalizeSfxAsset(
+      { ...asset, pageId: currentPageId },
+      topZ + 1 + i
+    ));
 
     set(state => ({
       sfxAssets:  [...state.sfxAssets, ...newAssets],
@@ -182,6 +213,88 @@ const useStore = create((set, get) => ({
       sfxAssets: state.sfxAssets.map(a => a.id === id ? { ...a, x, y } : a),
     }));
     get()._touchSfxPage(asset?.pageId);
+  },
+
+  // Resize a placed SFX asset. Width/height are the frame in natural page
+  // pixels; a floor of 4px keeps an over-enthusiastic drag from collapsing the
+  // asset to zero, which would make it unclickable and unrecoverable.
+  resizeSfxAsset: (id, width, height) => {
+    const asset = get().sfxAssets.find(a => a.id === id);
+    set(state => ({
+      sfxAssets: state.sfxAssets.map(a => a.id === id
+        ? { ...a, width: Math.max(4, Math.round(width)), height: Math.max(4, Math.round(height)) }
+        : a),
+    }));
+    get()._touchSfxPage(asset?.pageId);
+  },
+
+  // Rotate a placed SFX asset (degrees, normalised to 0–359)
+  rotateSfxAsset: (id, rotation) => {
+    const asset = get().sfxAssets.find(a => a.id === id);
+    set(state => ({
+      sfxAssets: state.sfxAssets.map(a => a.id === id
+        ? { ...a, rotation: ((Math.round(rotation) % 360) + 360) % 360 }
+        : a),
+    }));
+    get()._touchSfxPage(asset?.pageId);
+  },
+
+  // Set the per-asset scale multiplier, clamped to a sane range
+  setSfxAssetScale: (id, scale) => {
+    const asset = get().sfxAssets.find(a => a.id === id);
+    set(state => ({
+      sfxAssets: state.sfxAssets.map(a => a.id === id
+        ? { ...a, scale: Math.min(10, Math.max(0.1, scale)) }
+        : a),
+    }));
+    get()._touchSfxPage(asset?.pageId);
+  },
+
+  /**
+   * Move an asset one step through the layer order of its own page.
+   *
+   * Reorders by swapping zIndex with the nearest neighbour in that direction,
+   * rather than by reindexing the whole page — so assets the user has not
+   * touched keep the exact layer values already written to page.json.
+   *
+   * @param {string} id
+   * @param {'forward'|'backward'} direction
+   */
+  reorderSfxAsset: (id, direction) => {
+    const asset = get().sfxAssets.find(a => a.id === id);
+    if (!asset) return;
+
+    const siblings = get().sfxAssets
+      .filter(a => a.pageId === asset.pageId)
+      .sort((a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0));
+
+    const pos    = siblings.findIndex(a => a.id === id);
+    const target = direction === 'forward' ? siblings[pos + 1] : siblings[pos - 1];
+    if (!target) return; // already at the top/bottom of the stack
+
+    const from = asset.zIndex ?? 0;
+    const to   = target.zIndex ?? 0;
+
+    // Two assets can legitimately hold the same zIndex, in which case swapping
+    // them changes nothing and the button looks broken. Step past the neighbour
+    // instead of trading places with it.
+    if (from === to) {
+      const bumped = direction === 'forward' ? to + 1 : to - 1;
+      set(state => ({
+        sfxAssets: state.sfxAssets.map(a => a.id === id ? { ...a, zIndex: bumped } : a),
+      }));
+      get()._touchSfxPage(asset.pageId);
+      return;
+    }
+
+    set(state => ({
+      sfxAssets: state.sfxAssets.map(a => {
+        if (a.id === id)        return { ...a, zIndex: to };
+        if (a.id === target.id) return { ...a, zIndex: from };
+        return a;
+      }),
+    }));
+    get()._touchSfxPage(asset.pageId);
   },
 
   // Remove a single placed SFX asset
@@ -846,7 +959,11 @@ const useStore = create((set, get) => ({
         // Rehydrate this page's placed SFX overlays, replacing any stale copies
         // already held for the same page. Assets are keyed by pageId so pages
         // loaded in webtoon mode can coexist in the one global list.
-        const loadedSfxAssets = (finalPageData.sfxAssets || []).map(a => ({ ...a, pageId }));
+        // Assets saved before rotation/scale/zIndex existed get them filled in
+        // here, using array order as the fallback layer order so the stack comes
+        // back exactly as it was rendered.
+        const loadedSfxAssets = (finalPageData.sfxAssets || [])
+          .map((a, i) => normalizeSfxAsset({ ...a, pageId }, i));
         const sfxAssets = [
           ...draft.sfxAssets.filter(a => a.pageId !== pageId),
           ...loadedSfxAssets
