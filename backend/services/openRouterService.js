@@ -371,13 +371,57 @@ export async function callRiverflowImage(imageDataUrl, textPrompt, opts = {}) {
     // axios reports its own timeout as ECONNABORTED with a bare "timeout of
     // Nms exceeded", which tells the user nothing about what to do next.
     if (err.code === 'ECONNABORTED' || /timeout of \d+ms exceeded/i.test(err.message || '')) {
-      throw new Error(
+      const e = new Error(
         `[Riverflow] No response after ${Math.round(timeoutMs / 1000)}s for a ` +
         `${templateW}x${templateH} template. Riverflow's latency grows with the ` +
         `number of sound effects in the template — select fewer SFX regions and ` +
         `run again, or raise SFX_RIVERFLOW_TIMEOUT_MS (and SERVER_REQUEST_TIMEOUT_MS ` +
         `to match).`
       );
+      e.status = 504;
+      throw e;
+    }
+
+    // axios turns any non-2xx into a bare "Request failed with status code N",
+    // which hides the one thing worth knowing. Name the cause instead.
+    const status   = err.response?.status;
+    const provider = err.response?.data?.error?.message
+                  || err.response?.data?.error
+                  || '';
+    const detail   = typeof provider === 'string' && provider ? ` — ${provider}` : '';
+
+    // Carry the upstream status ON the error. Callers previously had to regex
+    // the message to recover it, which silently broke the moment the wording
+    // changed — reworded 402 text once and the route started returning 502.
+    const fail = (httpStatus, message) => {
+      const e = new Error(message);
+      e.status = httpStatus;
+      throw e;
+    };
+
+    if (status === 402) {
+      // The provider's own message already carries the top-up link, so don't
+      // repeat it here — just add what it does not say.
+      fail(402,
+        `[Riverflow] Out of OpenRouter credit (402)${detail} ` +
+        `Balance: GET https://openrouter.ai/api/v1/credits. ` +
+        `Nothing was charged and no SFX were changed.`
+      );
+    }
+    if (status === 401 || status === 403) {
+      fail(status,
+        `[Riverflow] OpenRouter refused the API key (${status})${detail}. ` +
+        `Check OPENROUTER_API_KEY in .env — it may be revoked, expired or mistyped.`
+      );
+    }
+    if (status === 429) {
+      fail(429,
+        `[Riverflow] Rate limited by OpenRouter (429)${detail}. Wait and retry, ` +
+        `or run fewer SFX regions at once.`
+      );
+    }
+    if (status) {
+      fail(status, `[Riverflow] OpenRouter returned HTTP ${status}${detail}.`);
     }
     throw err;
   }

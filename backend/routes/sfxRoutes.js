@@ -500,11 +500,17 @@ router.post(['/sfx/translate', '/sfx/translate-page'], async (req, res) => {
     return res.json(result);
   } catch (err) {
     console.error('[SFXRoutes] Error:', err.message);
-    const status = err.message.includes('timed out')               ? 504
-                 : err.message.includes('not configured')          ? 500
-                 : err.message.includes('too large')               ? 413
-                 : err.message.includes('Unsupported image format') ? 415
-                 : 502;
+    // Prefer the status the thrower attached. Matching on message text was
+    // fragile: rewording the 402 copy once silently turned it back into a 502.
+    // The string checks below remain only for errors raised elsewhere that
+    // carry no status.
+    const m = err.message;
+    const status = err.status
+                || (m.includes('timed out')                   ? 504
+                 :  m.includes('not configured')              ? 500
+                 :  m.includes('too large')                   ? 413
+                 :  m.includes('Unsupported image format')    ? 415
+                 :  502);
     return res.status(status).json({ error: err.message });
   }
 });
