@@ -217,7 +217,9 @@ export async function processSfxTranslation(payload, onProgress = () => {}) {
     // ── Step 3: Send to Riverflow V2.5 Pro ───────────────────────────────────
     reportProgress(30, 'Sending template to Riverflow V2.5 Pro...');
     const { resultImageDataUrl } = await callRiverflowImage(templateDataUrl, prompt, {
-      timeoutMs: 300000,
+      // No timeoutMs here on purpose — this used to hard-code 300000, which
+      // overrode the service default and capped every call at 5 minutes.
+      // callRiverflowImage now reads SFX_RIVERFLOW_TIMEOUT_MS instead.
       quality:   'high',
       // Pin the output geometry to the template's real ratio. Without these the
       // call falls back to aspect_ratio "auto" and the model reshapes the canvas,

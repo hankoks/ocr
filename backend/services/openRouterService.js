@@ -250,7 +250,13 @@ export async function callRiverflowImage(imageDataUrl, textPrompt, opts = {}) {
     throw new Error('OPENROUTER_API_KEY not configured.');
   }
 
-  const timeoutMs = opts.timeoutMs || 300000; // Riverflow can take up to 5 min
+  // Riverflow's latency scales with how much lettering is in the template, not
+  // just its byte size: a 2-slot / 8 KB template answered in ~165s, while a
+  // 4-slot / 549 KB one blew past 300s. 5 minutes was too tight for a full
+  // page, so the ceiling is 15 minutes and configurable. Keep
+  // SERVER_REQUEST_TIMEOUT_MS in server.js at or above this.
+  const timeoutMs = opts.timeoutMs
+    || parseInt(process.env.SFX_RIVERFLOW_TIMEOUT_MS || '900000', 10);
   const quality   = opts.quality   || 'high';
 
   // ── Size guard (Sourceful 4.5 MB request limit) ───────────────────────────
@@ -358,7 +364,23 @@ export async function callRiverflowImage(imageDataUrl, textPrompt, opts = {}) {
     );
   }
 
-  const data = await sendRequest(requestedRatio);
+  let data;
+  try {
+    data = await sendRequest(requestedRatio);
+  } catch (err) {
+    // axios reports its own timeout as ECONNABORTED with a bare "timeout of
+    // Nms exceeded", which tells the user nothing about what to do next.
+    if (err.code === 'ECONNABORTED' || /timeout of \d+ms exceeded/i.test(err.message || '')) {
+      throw new Error(
+        `[Riverflow] No response after ${Math.round(timeoutMs / 1000)}s for a ` +
+        `${templateW}x${templateH} template. Riverflow's latency grows with the ` +
+        `number of sound effects in the template — select fewer SFX regions and ` +
+        `run again, or raise SFX_RIVERFLOW_TIMEOUT_MS (and SERVER_REQUEST_TIMEOUT_MS ` +
+        `to match).`
+      );
+    }
+    throw err;
+  }
 
   // ── Write debug response ──────────────────────────────────────────────────
   try {

@@ -189,7 +189,19 @@ validateOpenRouterModels(visionModel, textModel).then((isValid) => {
   }
 
   const server = http.createServer(app);
-  
+
+  // SFX auto-translation holds one request open for as long as Riverflow takes
+  // to answer — several minutes for a full template. Node 18+ defaults
+  // requestTimeout to 300000ms, which killed those requests at exactly 5
+  // minutes regardless of what the outbound axios timeout allowed. Keep this at
+  // or above SFX_RIVERFLOW_TIMEOUT_MS or the browser's request dies first and
+  // the upstream work is wasted.
+  // 0 disables the cap entirely; we set a generous bound instead so a genuinely
+  // stuck socket still gets reclaimed.
+  server.requestTimeout = parseInt(process.env.SERVER_REQUEST_TIMEOUT_MS || '1200000', 10); // 20 min
+  server.headersTimeout = 66000;   // Node default; headers still arrive promptly
+  server.keepAliveTimeout = 65000;
+
   server.listen(PORT, () => {
     logger.info(`Backend running on http://localhost:${PORT}`);
     logger.info(`Validated OpenRouter models: ${visionModel} (Vision) / ${textModel} (Text)`);
@@ -198,6 +210,12 @@ validateOpenRouterModels(visionModel, textModel).then((isValid) => {
     logger.info(`Torii API key: ${process.env.TORII_API_KEY ? '✓ configured' : '✗ not set'}`);
     logger.info(`SFX Image Model: ${process.env.SFX_IMAGE_MODEL || 'google/gemini-2.0-flash-exp:image (default)'}`);
     logger.info(`Authentication: ✓ enabled (SQLite)`);
+    // Printed so a timeout failure can be diagnosed from the log without
+    // guessing which of the two limits fired.
+    logger.info(
+      `Timeouts: server.requestTimeout=${server.requestTimeout}ms, ` +
+      `Riverflow=${process.env.SFX_RIVERFLOW_TIMEOUT_MS || '900000'}ms`
+    );
   });
 
   // Initialize Socket.IO
