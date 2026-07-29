@@ -143,6 +143,7 @@ export default function SFXTranslatePanel() {
   const removeSfxRegion             = useStore(s => s.removeSfxRegion);
   const clearSfxRegions             = useStore(s => s.clearSfxRegions);
   const updateSfxRegionPadding      = useStore(s => s.updateSfxRegionPadding);
+  const runSfxTranslatePipeline     = useStore(s => s.runSfxTranslatePipeline);
   const buildSfxTemplates           = useStore(s => s.buildSfxTemplates);
   const processSfxUploadedTemplates = useStore(s => s.processSfxUploadedTemplates);
   const discardSfxTemplates         = useStore(s => s.discardSfxTemplates);
@@ -302,6 +303,40 @@ export default function SFXTranslatePanel() {
               >
                 {isRunning ? 'â³ Buildingâ€¦' : 'ðŸ“¥ Generate & Download Template'}
               </button>
+
+              {/* Divider between the manual route above and the automatic one below */}
+              <div style={{
+                display: 'flex', alignItems: 'center', gap: '10px',
+                color: '#555', fontSize: '11px', margin: '2px 0',
+              }}>
+                <div style={{ flex: 1, height: '1px', background: '#2a2a2a' }} />
+                or
+                <div style={{ flex: 1, height: '1px', background: '#2a2a2a' }} />
+              </div>
+
+              {/* Automatic path. Labels here are ASCII on purpose: the rest of
+                  this file carries mis-encoded literals, and new text should
+                  render correctly rather than match the damage. */}
+              <StepBadge n="A" color="#7c5cff">
+                Translate automatically - sends the template to Riverflow (uses API credit)
+              </StepBadge>
+              <button
+                id="sfx-auto-translate-btn"
+                onClick={() => runSfxTranslatePipeline()}
+                disabled={isRunning}
+                title="Build the template, send it to Sourceful Riverflow V2.5 Pro, and slice the result automatically"
+                style={{
+                  background: isRunning ? '#333' : 'linear-gradient(135deg, #7c5cff, #a06bff)',
+                  border: 'none', color: isRunning ? '#666' : '#fff', borderRadius: '8px',
+                  padding: '12px', cursor: isRunning ? 'not-allowed' : 'pointer',
+                  fontWeight: 'bold', fontSize: '14px',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
+                  transition: 'all 0.2s ease',
+                  boxShadow: isRunning ? 'none' : '0 2px 12px rgba(124,92,255,0.3)',
+                }}
+              >
+                {isRunning ? 'Translating...' : 'Auto-Translate with Riverflow'}
+              </button>
             </>
           )}
         </>
@@ -458,7 +493,7 @@ export default function SFXTranslatePanel() {
       }}>
         ðŸ’¡ Step 1 â€” Draw rectangles â†’ Generate &amp; Download Template.<br/>
         Step 2 â€” Upload translated PNG â†’ Process â†’ Place on Page.<br/>
-        No automatic API call is made at any step.
+        Steps 1-2 make no API call. Auto-Translate does, and uses API credit.
       </div>
     </div>
   );
