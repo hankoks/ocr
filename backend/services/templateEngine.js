@@ -466,19 +466,45 @@ export async function sliceTemplate(editedImg, layoutMetadata, templateInfo) {
   // ── Slice each crop using stored layoutMetadata coordinates ──────────────────
   const result = [];
 
+  // buildTemplate surrounds every crop with TEMPLATE_MARGIN of transparent space
+  // so the model has somewhere to put lettering that does not fit the original
+  // box — a translated sound effect is routinely wider or taller than the source.
+  // Cutting exactly cropW x cropH threw that margin away and clipped the artwork.
+  //
+  // Slicing the margin back in cannot collide with a neighbouring slot: vertically
+  // two crops are separated by TEMPLATE_MARGIN + SEPARATOR_H + TEMPLATE_MARGIN, and
+  // horizontally a column is the widest crop + 2 * TEMPLATE_MARGIN. A full-margin
+  // expansion therefore fills exactly the slot's own space and no more.
+  const marginX = Math.round(TEMPLATE_MARGIN * scaleX);
+  const marginY = Math.round(TEMPLATE_MARGIN * scaleY);
+
   for (const meta of layoutMetadata) {
-    const x = clamp(Math.round(meta.cropOffsetX * scaleX), 0, imgW - 1);
-    const y = clamp(Math.round(meta.cropOffsetY * scaleY), 0, imgH - 1);
-    const w = clamp(Math.round(meta.cropW * scaleX), 1, imgW - x);
-    const h = clamp(Math.round(meta.cropH * scaleY), 1, imgH - y);
+    const cx = Math.round(meta.cropOffsetX * scaleX);
+    const cy = Math.round(meta.cropOffsetY * scaleY);
+    const cw = Math.round(meta.cropW * scaleX);
+    const ch = Math.round(meta.cropH * scaleY);
+
+    const x  = clamp(cx - marginX, 0, imgW - 1);
+    const y  = clamp(cy - marginY, 0, imgH - 1);
+    const x2 = clamp(cx + cw + marginX, x + 1, imgW);
+    const y2 = clamp(cy + ch + marginY, y + 1, imgH);
+    const w  = x2 - x;
+    const h  = y2 - y;
+
+    // Margin actually obtained on the top-left — smaller than marginX/Y for a
+    // slot sitting against the canvas edge. Needed to report the trim offset
+    // relative to the ORIGINAL crop origin, which is the anchor callers add to.
+    const grewLeft = cx - x;
+    const grewTop  = cy - y;
 
     const sliced = editedImg.clone().crop({ x, y, w, h });
 
-    // Restore the slot's original pixel size so callers get assets that match
-    // the region they were cut from, regardless of the returned canvas size.
-    // With the resolution cap removed this is normally a no-op.
-    if (rescaled && (w !== meta.cropW || h !== meta.cropH)) {
-      sliced.resize({ w: meta.cropW, h: meta.cropH });
+    // Normalise back to page-pixel scale so callers get assets measured in the
+    // same space as the region they were cut from.
+    const pageW = Math.max(1, Math.round(w / scaleX));
+    const pageH = Math.max(1, Math.round(h / scaleY));
+    if (rescaled && (w !== pageW || h !== pageH)) {
+      sliced.resize({ w: pageW, h: pageH });
     }
 
     // Shrink the asset onto the lettering the model drew. Everything we drop
@@ -491,7 +517,7 @@ export async function sliceTemplate(editedImg, layoutMetadata, templateInfo) {
         `[TemplateEngine] Trimmed ${meta.id} to ink: ${sliced.bitmap.width}x${sliced.bitmap.height} → ` +
         `${trimmed.bitmap.width}x${trimmed.bitmap.height} (+${offsetX},+${offsetY})`
       );
-    } else if (trimmed.bitmap.width === w && trimmed.bitmap.height === h) {
+    } else if (trimmed.bitmap.width === pageW && trimmed.bitmap.height === pageH) {
       // Either the slot is fully opaque (the model ignored the transparent
       // background) or fully empty. Both mean the asset still covers the whole
       // crop, so the caller is pasting a full rectangle over the page.
@@ -510,9 +536,23 @@ export async function sliceTemplate(editedImg, layoutMetadata, templateInfo) {
       );
     }
 
-    // trimX/trimY are in page-pixel space (the slice was already normalised back
-    // to cropW/cropH), so callers add them straight onto the paste position.
-    result.push({ id: meta.id, jimg: trimmed, trimX: offsetX, trimY: offsetY });
+    // trimX/trimY are page-pixel offsets from the ORIGINAL crop origin, so
+    // callers add them straight onto the paste position. offsetX/offsetY are
+    // measured from the expanded slice, so subtract the margin we actually took.
+    // A negative result is the whole point of this change: it means the model
+    // drew outside the box the user dragged, and the asset now starts there
+    // instead of being clipped to the box.
+    const trimX = offsetX - Math.round(grewLeft / scaleX);
+    const trimY = offsetY - Math.round(grewTop  / scaleY);
+
+    if (trimX < 0 || trimY < 0) {
+      console.log(
+        `[TemplateEngine] ${meta.id} overflows its box by ${Math.max(0, -trimX)}px left / ` +
+        `${Math.max(0, -trimY)}px top — kept (previously clipped).`
+      );
+    }
+
+    result.push({ id: meta.id, jimg: trimmed, trimX, trimY });
   }
 
   console.log(`[TemplateEngine] Sliced ${result.length} crops from edited template`);
