@@ -1,0 +1,493 @@
+﻿diff --git a/backend/routes/ocrRoutes.js b/backend/routes/ocrRoutes.js
+index c62a4d7..9d0f0f2 100644
+--- a/backend/routes/ocrRoutes.js
++++ b/backend/routes/ocrRoutes.js
+@@ -1,8 +1,10 @@
+ import { Router } from 'express';
+ import { callGrok, buildVisionUserMessage } from '../services/grokService.js';
+ import { callToriiAutoClean } from '../services/toriiService.js';
+-import { BubbleDetectionSchema } from '../schemas/aiSchemas.js';
++import { checkIOPaintStatus, applyInpaint } from '../services/inpaintService.js';
++import { BubbleDetectionSchema, BubbleRegionSchema } from '../schemas/aiSchemas.js';
+ import { Jimp } from 'jimp';
++import { jsonrepair } from 'jsonrepair';
+ 
+ const router = Router();
+ 
+@@ -35,7 +37,7 @@ Rules:
+ 
+     const result = await callGrok(
+       [{ role: 'system', content: systemPrompt }, userMessage],
+-      { model: process.env.OCR_VISION_MODEL || 'qwen/qwen2.5-vl-72b-instruct', temperature: 0, maxTokens: 1024 }
++      { model: process.env.OCR_VISION_MODEL || process.env.GEMINI_VISION_MODEL || 'google/gemini-2.5-flash', temperature: 0, maxTokens: 1024 }
+     );
+ 
+     let extractedText = result.trim();
+@@ -56,56 +58,41 @@ router.post('/detect-bubbles', async (req, res) => {
+   if (!image) return res.status(400).json({ error: 'Image data URL is required.' });
+ 
+   const activeProvider = provider || process.env.VISION_DETECTOR_PROVIDER || 'grok';
+-  
++
+   // Calculate Payload Size
+   const base64Data = image.split(',')[1];
+   const payloadSizeBytes = Buffer.from(base64Data, 'base64').length;
+ 
+   try {
+-    // 1. GRID TILER FOR TALL WEBTOONS
+-    // Qwen struggles with extreme aspect ratios (e.g. 1:15). We slice the image into 1000px blocks
+-    // and tile them into a roughly square grid (e.g. 3200x4000) for perfect bounding box accuracy.
+-    const buffer = Buffer.from(base64Data, 'base64');
+-    const jimpImage = await Jimp.read(buffer);
+-    const origW = jimpImage.bitmap.width;
+-    const origH = jimpImage.bitmap.height;
+-    
+-    const TILE_H = 1000;
+-    const numSlices = Math.ceil(origH / TILE_H);
+-    const cols = Math.ceil(Math.sqrt(numSlices));
+-    const rows = Math.ceil(numSlices / cols);
+-    let gridW = cols * origW;
+-    let gridH = rows * TILE_H;
+-    
+-    // Qwen2.5-VL providers may require image dimensions aligned to the model patch size (28).
+-    // We pad the composed grid to avoid provider-side processor failures.
+-    // Padding is applied only to the outer canvas and does not affect coordinate reconstruction.
+-    gridW = Math.ceil(gridW / 28) * 28;
+-    gridH = Math.ceil(gridH / 28) * 28;
+-    
+-    const grid = new Jimp({ width: gridW, height: gridH, color: 0xFFFFFFFF });
+-    for (let i = 0; i < numSlices; i++) {
+-      const yOffset = i * TILE_H;
+-      const h = Math.min(TILE_H, origH - yOffset);
+-      const slice = jimpImage.clone().crop({ x: 0, y: yOffset, w: origW, h: h });
+-      const col = i % cols;
+-      const row = Math.floor(i / cols);
+-      grid.composite(slice, col * origW, row * TILE_H);
+-    }
+-    
+-    const gridBuffer = await grid.getBuffer('image/jpeg');
+-    const gridDataUrl = `data:image/jpeg;base64,${gridBuffer.toString('base64')}`;
++    const result = await processDetectBubbles(image, provider);
++    return res.json(result);
++  } catch (err) {
++    console.error('[OCRRoutes] Error:', err.message);
++    return res.status(502).json({ error: err.message, raw: err.raw });
++  }
++});
+ 
+-    // 2. COMBINED SINGLE-PASS PROMPT
+-    const systemPrompt = `You are a manga/manhwa text region detector AND OCR engine.
++// Extracted logic for reuse in Job Queue
++export async function processDetectBubbles(image, provider, onProgress = () => { }) {
++  const activeProvider = provider || process.env.VISION_DETECTOR_PROVIDER || 'grok';
++  const base64Data = image.split(',')[1];
++
++  onProgress(10, 'Preparing image slices for AI detection...');
++
++  const buffer = Buffer.from(base64Data, 'base64');
++  const jimpImage = await Jimp.read(buffer);
++  const origW = jimpImage.bitmap.width;
++  const origH = jimpImage.bitmap.height;
++
++  const systemPrompt = `You are a manga/manhwa text region detector AND OCR engine.
+ Your task is to identify ALL regions containing text in the provided comic page AND extract the text within them.
+ This includes speech bubbles, thought bubbles, narration boxes, sound effects, and any other text.
+ 
+ You MUST respond with a valid JSON object containing a single key "regions" which maps to an array of objects.
+ 
+ Each region object must have these exact keys:
+-- "x", "y", "width", "height": numbers (bounding box of the ENTIRE bubble/container, in pixels)
+-- "text_bbox": object with "x", "y", "width", "height" (tight bounding box of ONLY the text characters, in pixels)
++- "x", "y", "width", "height": numbers (bounding box of the ENTIRE bubble/container, in NORMALIZED coordinates from 0 to 1000. 0 is top/left, 1000 is bottom/right. e.g. x=500 is the horizontal center)
++- "text_bbox": object with "x", "y", "width", "height" (tight bounding box of ONLY the text characters, in NORMALIZED coordinates from 0 to 1000)
+ - "type": string (one of: "speech", "thought", "narration", "sfx", "text")
+ - "text": string (the exact text extracted from this region, preserving line breaks)
+ - "text_lines": array of strings (the text split into lines as they visually appear)
+@@ -113,123 +100,126 @@ Each region object must have these exact keys:
+ - "reading_direction": string ("horizontal" or "vertical")
+ - "preview": string (first few characters of text you can see)
+ 
+-Rules for OCR:
+-- Return ONLY the raw text found in the image.
+-- Preserve line breaks as they appear in the bubble.
+-- Do NOT translate the text.
+-- Be especially careful with similar-looking characters in Korean/Japanese.
++CRITICAL RULES FOR OCR:
++1. Return ONLY the raw text found in the image.
++2. Preserve line breaks as they appear in the bubble.
++3. Do NOT translate the text.
++4. Be especially careful with similar-looking characters in Korean/Japanese.
++5. NEVER generate duplicate empty regions. If a region contains no readable text, return it only if you are confident it is a real speech bubble; otherwise omit duplicate hallucinated regions.
++6. ABSOLUTELY NO DUPLICATES: Once you have extracted a text region, DO NOT output it again. NEVER output duplicate array elements for the same speech bubble. Move on to the next distinct bubble.
++7. CRITICAL: Do NOT exceed 15 text regions per image slice. If there are more, only return the 15 most prominent regions.
+ 
+ Be thorough ÔÇö find ALL text regions, even small ones.
+ Estimate coordinates as accurately as possible. Do NOT hallucinate repetitive grids.
+-If no text regions exist, return {"regions": []}`;
++If no valid text regions exist, return {"regions": []}`;
++
++  const model = process.env.OCR_VISION_MODEL || process.env.GEMINI_VISION_MODEL || 'google/gemini-2.5-flash';
++
++  let allNormalizedRegions = [];
++  let totalDetectionTimeMs = 0;
++
++  const TILE_H = 500;
++  const STEP_Y = 350; // Overlapping tiles to avoid cutting bubbles in half
++  const numSlices = Math.ceil((origH - TILE_H) / STEP_Y) + 1 > 0 ? Math.ceil((origH - TILE_H) / STEP_Y) + 1 : 1;
++
++  for (let i = 0; i < numSlices; i++) {
++    const yOffset = i * STEP_Y;
++    const h = Math.min(TILE_H, origH - yOffset);
++
++    onProgress(10 + Math.round((i / numSlices) * 80), `Processing slice ${i + 1} of ${numSlices}...`);
++
++    // Create the slice
++    const slice = jimpImage.clone().crop({ x: 0, y: yOffset, w: origW, h: h });
++    const sliceBuffer = await slice.getBuffer('image/jpeg');
++    const sliceDataUrl = `data:image/jpeg;base64,${sliceBuffer.toString('base64')}`;
+ 
+     const userMessage = buildVisionUserMessage(
+-      'Detect all text regions in this manga/manhwa page and extract the text. Return a JSON array of bounding boxes.',
+-      gridDataUrl
++      'Detect all text regions in this manga/manhwa page and extract the text. Return a JSON array of bounding boxes using 0-1000 normalized coordinates.',
++      sliceDataUrl
+     );
+ 
+     const startTime = Date.now();
+-    
+-    // Always use Qwen for single-pass as it performs the best
+-    const model = process.env.OCR_VISION_MODEL || 'qwen/qwen2.5-vl-72b-instruct';
+-    
+-    const result = await callGrok(
+-      [{ role: 'system', content: systemPrompt }, userMessage],
+-      { model, temperature: 0, maxTokens: 16384, responseFormat: { type: 'json_object' } }
+-    );
+-    const detectionTime = Date.now() - startTime;
+-
+-    // Parse JSON from response
+-    let regions = [];
++    let resultObj;
+     try {
++      resultObj = await callGrok(
++        [{ role: 'system', content: systemPrompt }, userMessage],
++        { 
++          model, 
++          temperature: 0.2,
++          maxTokens: 8192, 
++          responseFormat: { type: 'json_object' },
++          returnFullResponse: true
++        }
++      );
++    } catch (apiErr) {
++      console.error(`[OCRRoutes] API call failed on slice ${i}:`, apiErr);
++      throw apiErr;
++    }
++    totalDetectionTimeMs += (Date.now() - startTime);
++
++    // Debug Logging
++    console.log(`\n=== DEBUG OCR SLICE ${i} ===`);
++    console.log(`Payload (no msgs):`, JSON.stringify(resultObj.rawPayload));
++    console.log(`Finish Reason: ${resultObj.finishReason}`);
++    console.log(`Usage:`, JSON.stringify(resultObj.usage));
++    console.log(`Raw Response length: ${resultObj.content.length} chars`);
++
++    // Parse JSON
++    let jsonStr = resultObj.content.trim();
++    if (jsonStr.startsWith('```')) {
++      jsonStr = jsonStr.replace(/^```(?:json)?\n?/i, '').replace(/\n?```$/i, '');
++    }
+ 
+-      let jsonStr = result.trim();
+-      if (jsonStr.startsWith('```')) {
+-        jsonStr = jsonStr.replace(/^```(?:json)?\n?/i, '').replace(/\n?```$/i, '');
+-      }
++    let rawResponse;
++    try {
++      rawResponse = JSON.parse(jsonStr);
++    } catch (jsonErr) {
++      console.error(`[OCRRoutes] JSON.parse() FAILED on slice ${i}:`, jsonErr.message);
++      console.log(`[OCRRoutes] Attempting robust JSON recovery...`);
+ 
+-      let rawResponse;
++      // Attempt robust truncation recovery with jsonrepair
+       try {
+-        rawResponse = JSON.parse(jsonStr);
+-      } catch (jsonErr) {
+-        console.error('[OCRRoutes] JSON.parse() FAILED:', jsonErr.message);
+-        
+-        // Attempt truncation recovery: try to close the JSON gracefully
+-        let recovered = false;
+-        
+-        // Strategy: find the last complete object (ends with '}') and close the array + object
+-        const lastCloseBrace = jsonStr.lastIndexOf('}');
+-        if (lastCloseBrace > 0) {
+-          const truncated = jsonStr.substring(0, lastCloseBrace + 1) + ']}';
+-          try {
+-            rawResponse = JSON.parse(truncated);
+-            recovered = true;
+-          } catch (_) {
+-            console.error('[OCRRoutes] Truncation recovery also failed.');
+-          }
+-        }
+-        
+-        if (!recovered) {
+-          // Save the raw failed response for debugging
+-          import('fs').then(fs => {
+-            fs.writeFileSync(`debug_failed_raw_response_${activeProvider}.txt`, result);
+-          }).catch(() => {});
+-          
+-          return res.status(502).json({ 
+-            error: 'Model returned invalid JSON for bubble detection.', 
+-            parseError: jsonErr.message,
+-            rawResponsePreview: result.substring(0, 500) 
+-          });
+-        }
+-      }
+-      
+-      // DEBUG: Save the raw detector response to disk
+-      import('fs').then(fs => {
+-        fs.writeFileSync(`debug_raw_detector_response_${activeProvider}.json`, JSON.stringify({ ...rawResponse, detection_time_ms: detectionTime }, null, 2));
+-      }).catch(err => console.error('Failed to save debug files:', err));
+-
+-      const rawRegions = rawResponse.regions || [];
+-      if (rawRegions.length > 0) {
++        const repaired = jsonrepair(jsonStr);
++        rawResponse = JSON.parse(repaired);
++        console.log(`[OCRRoutes] Successfully recovered truncated JSON on slice ${i}`);
++      } catch (repairErr) {
++        console.error(`[OCRRoutes] jsonrepair FAILED on slice ${i}:`, repairErr.message);
++        throw new Error(`Model returned invalid JSON on slice ${i} and recovery failed.`);
+       }
++    }
+ 
+-      // Validate with Zod
+-      regions = BubbleDetectionSchema.parse(rawRegions);
+-    } catch (parseErr) {
+-      console.error('[OCRRoutes] Zod validation FAILED.');
+-      console.error('[OCRRoutes] Validation error:', parseErr.message);
+-      if (parseErr.issues) {
+-        console.error('[OCRRoutes] Zod issues:', JSON.stringify(parseErr.issues, null, 2));
++    // Save debug file with slice index
++    import('fs').then(fs => {
++      fs.writeFileSync(`debug_raw_detector_response_${activeProvider}_slice${i}.json`, JSON.stringify({ ...rawResponse, detection_time_ms: totalDetectionTimeMs }, null, 2));
++    }).catch(() => { });
++
++    const rawRegions = rawResponse.regions || [];
++    let validRegions = [];
++    
++    if (Array.isArray(rawRegions)) {
++      for (const region of rawRegions) {
++        try {
++          const valid = BubbleRegionSchema.parse(region);
++          validRegions.push(valid);
++        } catch (parseErr) {
++          console.error(`[OCRRoutes] Dropped malformed bubble on slice ${i}:`, parseErr.message);
++          // Only skip this single bubble, keep the rest of the slice
++        }
+       }
+-      
+-      // Save the failed response for debugging
+-      import('fs').then(fs => {
+-        fs.writeFileSync(`debug_failed_raw_response_${activeProvider}.txt`, result);
+-      }).catch(() => {});
+-      
+-      return res.status(502).json({ error: 'Model returned invalid JSON for bubble detection.', raw: result.substring(0, 1000) });
++    } else {
++      console.error(`[OCRRoutes] Expected array of regions, received ${typeof rawRegions} on slice ${i}`);
+     }
+ 
+-    // Un-map grid coordinates back to original image
+-    const normalized = regions.map(r => {
+-      const gx = r.x || 0;
+-      const gy = r.y || 0;
+-      const gw = r.width || 100;
+-      const gh = r.height || 50;
+-
+-      // Determine which slice this region belongs to
+-      const col = Math.floor(gx / origW);
+-      const row = Math.floor(gy / TILE_H);
+-      const sliceIdx = row * cols + col;
+-      
+-      // Calculate original coordinates for the outer bubble
+-      const origX = gx % origW;
+-      const origY = sliceIdx * TILE_H + (gy % TILE_H);
++    // Map slice coordinates back to full image (normalized 0-1000 -> absolute pixels)
++    const normalized = validRegions.map(r => {
++      const scaleX = (val) => (val / 1000) * origW;
++      const scaleY = (val) => (val / 1000) * h;
+ 
+       const mappedRegion = {
+-        x0: Math.round(origX),
+-        y0: Math.round(origY),
+-        x1: Math.round(origX + gw),
+-        y1: Math.round(origY + gh),
++        x0: Math.round(scaleX(r.x || 0)),
++        y0: Math.round(scaleY(r.y || 0) + yOffset),
++        x1: Math.round(scaleX((r.x || 0) + (r.width || 100))),
++        y1: Math.round(scaleY((r.y || 0) + (r.height || 50)) + yOffset),
+         type: r.type || 'speech',
+         preview: r.preview || '',
+         text: r.text || '',
+@@ -238,28 +228,14 @@ If no text regions exist, return {"regions": []}`;
+         reading_direction: r.reading_direction || 'horizontal'
+       };
+ 
+-      // If text_bbox is provided, unmap it too
+       if (r.text_bbox) {
+-        const tx = r.text_bbox.x;
+-        const ty = r.text_bbox.y;
+-        const tw = r.text_bbox.width;
+-        const th = r.text_bbox.height;
+-        
+-        const tcol = Math.floor(tx / origW);
+-        const trow = Math.floor(ty / TILE_H);
+-        const tSliceIdx = trow * cols + tcol;
+-        
+-        const tOrigX = tx % origW;
+-        const tOrigY = tSliceIdx * TILE_H + (ty % TILE_H);
+-        
+         mappedRegion.text_bbox = {
+-          x0: Math.round(tOrigX),
+-          y0: Math.round(tOrigY),
+-          x1: Math.round(tOrigX + tw),
+-          y1: Math.round(tOrigY + th)
++          x0: Math.round(scaleX(r.text_bbox.x)),
++          y0: Math.round(scaleY(r.text_bbox.y) + yOffset),
++          x1: Math.round(scaleX(r.text_bbox.x + r.text_bbox.width)),
++          y1: Math.round(scaleY(r.text_bbox.y + r.text_bbox.height) + yOffset)
+         };
+       } else {
+-        // Fallback to outer box
+         mappedRegion.text_bbox = {
+           x0: mappedRegion.x0,
+           y0: mappedRegion.y0,
+@@ -267,22 +243,82 @@ If no text regions exist, return {"regions": []}`;
+           y1: mappedRegion.y1
+         };
+       }
+-
+       return mappedRegion;
+     });
+ 
+-    
+-    // Save normalized response
+-    import('fs').then(fs => {
+-      fs.writeFileSync(`debug_normalized_response_${activeProvider}.json`, JSON.stringify(normalized, null, 2));
+-    }).catch(() => {});
++    allNormalizedRegions.push(...normalized);
++  }
+ 
+-    return res.json({ regions: normalized, total_detected: normalized.length, detection_time_ms: detectionTime, provider: activeProvider });
+-  } catch (err) {
+-    console.error('[OCRRoutes] Error:', err.message);
+-    return res.status(502).json({ error: err.message });
++  // --- DEDUPLICATION (Non-Maximum Suppression) ---
++  // The model sometimes hallucinates and repeats the exact same bubble multiple times before hitting the token limit,
++  // or detects the same bubble across overlapping slices.
++  
++  // 1. Sort by area descending so we keep the largest encompassing boxes
++  allNormalizedRegions.sort((a, b) => {
++    const areaA = (a.x1 - a.x0) * (a.y1 - a.y0);
++    const areaB = (b.x1 - b.x0) * (b.y1 - b.y0);
++    return areaB - areaA;
++  });
++
++  const deduplicatedRegions = [];
++  
++  for (const region of allNormalizedRegions) {
++    let isDuplicate = false;
++
++    for (const existing of deduplicatedRegions) {
++      // Calculate Intersection
++      const x_left = Math.max(region.x0, existing.x0);
++      const y_top = Math.max(region.y0, existing.y0);
++      const x_right = Math.min(region.x1, existing.x1);
++      const y_bottom = Math.min(region.y1, existing.y1);
++
++      if (x_right < x_left || y_bottom < y_top) continue; // No overlap
++
++      const intersectionArea = (x_right - x_left) * (y_bottom - y_top);
++      const regionArea = (region.x1 - region.x0) * (region.y1 - region.y0);
++      const existingArea = (existing.x1 - existing.x0) * (existing.y1 - existing.y0);
++      const unionArea = regionArea + existingArea - intersectionArea;
++
++      const iou = intersectionArea / unionArea;
++      const ioMin = intersectionArea / Math.min(regionArea, existingArea);
++
++      // Check text similarity (ignoring whitespace)
++      const clean1 = (region.text || '').replace(/\s+/g, '');
++      const clean2 = (existing.text || '').replace(/\s+/g, '');
++      const isTextSimilar = clean1 && clean2 && (clean1.includes(clean2) || clean2.includes(clean1));
++
++      // Duplicates are: 
++      // 1. High general overlap (IoU > 0.80)
++      // 2. High partial overlap (ioMin > 0.70) AND the text is essentially the same
++      if (iou > 0.80 || (ioMin > 0.70 && isTextSimilar)) {
++        isDuplicate = true;
++        // Keep the one with the longer text if they differ, or just ignore the new one
++        if ((region.text || '').length > (existing.text || '').length) {
++           existing.text = region.text;
++           existing.text_lines = region.text_lines;
++        }
++        break;
++      }
++    }
++
++    if (!isDuplicate) {
++      deduplicatedRegions.push(region);
++    }
+   }
+-});
++
++  console.log(`\n=== DEBUG DEDUPLICATION ===`);
++  console.log(`Total regions BEFORE deduplication: ${allNormalizedRegions.length}`);
++  console.log(`Total regions AFTER deduplication: ${deduplicatedRegions.length}`);
++  console.log(`Removed ${allNormalizedRegions.length - deduplicatedRegions.length} duplicates.\n`);
++
++  onProgress(95, 'Saving results...');
++  return {
++    regions: deduplicatedRegions,
++    total_detected: deduplicatedRegions.length,
++    detection_time_ms: totalDetectionTimeMs,
++    provider: activeProvider
++  };
++}
+ 
+ router.post('/torii/auto-clean', async (req, res) => {
+   const { image } = req.body;
+@@ -295,7 +331,34 @@ router.post('/torii/auto-clean', async (req, res) => {
+     console.error('[OCRRoutes] Torii error:', err.message);
+     // Determine status code based on error message mapping
+     const status = err.message.includes('not configured') ? 500 :
+-                   err.message.includes('timed out') ? 504 : 502;
++      err.message.includes('timed out') ? 504 : 502;
++    return res.status(status).json({ error: err.message });
++  }
++});
++
++// ÔòÉÔòÉÔòÉ IOPaint Inpainting ÔòÉÔòÉÔòÉ
++
++router.get('/inpaint/status', async (req, res) => {
++  try {
++    const status = await checkIOPaintStatus();
++    return res.json(status);
++  } catch (err) {
++    return res.status(500).json({ available: false, error: err.message });
++  }
++});
++
++router.post('/inpaint/apply', async (req, res) => {
++  const { image, mask } = req.body;
++  if (!image) return res.status(400).json({ error: 'Image (base64) is required.' });
++  if (!mask) return res.status(400).json({ error: 'Mask (base64) is required.' });
++
++  try {
++    const result = await applyInpaint(image, mask);
++    return res.json({ result });
++  } catch (err) {
++    console.error('[OCRRoutes] Inpaint error:', err.message);
++    const status = err.message.includes('timed out') ? 504 :
++      err.message.includes('not reachable') ? 503 : 502;
+     return res.status(status).json({ error: err.message });
+   }
+ });

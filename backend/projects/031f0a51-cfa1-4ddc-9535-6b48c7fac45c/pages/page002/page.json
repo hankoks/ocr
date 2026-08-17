@@ -1,9 +1,142 @@
 {
   "id": "page002",
-  "version": 2,
+  "version": 12,
   "originalImage": "original.png",
   "cleanImage": null,
-  "bubbles": [],
+  "bubbles": [
+    {
+      "id": "manual_1785287798570",
+      "bbox": {
+        "x0": 528.537283370744,
+        "y0": 1383.1193610803407,
+        "x1": 542.2686145080263,
+        "y1": 1475.358164013915
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1785287807461",
+      "bbox": {
+        "x0": 126.96514983675374,
+        "y0": 543.5422679085044,
+        "x1": 143.38306028451495,
+        "y1": 592.8954774467506
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1785287810353",
+      "bbox": {
+        "x0": 266.4974687111319,
+        "y0": 1665.2187821876946,
+        "x1": 276.5472867595616,
+        "y1": 1776.2635491973726
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "manual_1785287823899",
+      "bbox": {
+        "x0": 498.37809320706043,
+        "y0": 4641.60670949452,
+        "x1": 509.1243535131958,
+        "y1": 4683.994760086288
+      },
+      "originalText": "",
+      "translatedText": "",
+      "sourceType": "manual_ocr",
+      "ocrStatus": "needsReview",
+      "reviewed": false,
+      "ocrIssues": [],
+      "translationCandidates": {
+        "ollama": {
+          "status": "idle",
+          "text": ""
+        },
+        "gemini": {
+          "status": "idle",
+          "text": ""
+        },
+        "polish": {
+          "status": "idle",
+          "text": ""
+        },
+        "manual": {
+          "status": "idle",
+          "text": ""
+        }
+      }
+    }
+  ],
   "pipeline": {
     "ocrCompleted": false,
     "translationCompleted": false,
@@ -18,5 +151,6 @@
     "selectedBubbleId": null,
     "isSidebarExpanded": true,
     "isLeftSidebarExpanded": true
-  }
+  },
+  "sfxAssets": []
 }

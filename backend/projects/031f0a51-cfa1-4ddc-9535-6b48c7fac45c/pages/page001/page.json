@@ -1,6 +1,6 @@
 {
   "id": "page001",
-  "version": 18,
+  "version": 42,
   "originalImage": "original.png",
   "cleanImage": "original.png",
   "bubbles": [
@@ -117,5 +117,6 @@
     "selectedBubbleId": 1783196479595,
     "isSidebarExpanded": true,
     "isLeftSidebarExpanded": true
-  }
+  },
+  "sfxAssets": []
 }

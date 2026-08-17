@@ -1,221 +1,389 @@
 {
   "regions": [
     {
-      "x": 300,
-      "y": 250,
-      "width": 200,
-      "height": 50,
-      "text_bbox": {
-        "x": 300,
-        "y": 250,
-        "width": 200,
-        "height": 50
-      },
-      "type": "text",
-      "text": "시즌 1 후기",
-      "text_lines": [
-        "시즌 1 후기"
-      ],
-      "text_alignment": "left",
-      "reading_direction": "horizontal",
-      "preview": "시즌"
-    },
-    {
-      "x": 330,
-      "y": 440,
-      "width": 400,
-      "height": 100,
-      "text_bbox": {
-        "x": 330,
-        "y": 440,
-        "width": 400,
-        "height": 100
-      },
-      "type": "text",
-      "text": "안녕하세요.\n'끝내 닿는 봄'의 작화를 맡고 있는 파건입니다.",
-      "text_lines": [
-        "안녕하세요.",
-        "'끝내 닿는 봄'의 작화를 맡고 있는 파건입니다."
-      ],
-      "text_alignment": "left",
-      "reading_direction": "horizontal",
-      "preview": "안녕"
-    },
-    {
-      "x": 130,
-      "y": 580,
-      "width": 550,
-      "height": 100,
-      "text_bbox": {
-        "x": 130,
-        "y": 580,
-        "width": 550,
-        "height": 100
-      },
-      "type": "text",
-      "text": "끝닿봄을 맡게 된 날이 엊그제 같은데\n벌써 시즌 1이 마무리되었네요.",
-      "text_lines": [
-        "끝닿봄을 맡게 된 날이 엊그제 같은데",
-        "벌써 시즌 1이 마무리되었네요."
-      ],
-      "text_alignment": "left",
-      "reading_direction": "horizontal",
-      "preview": "끝닿"
-    },
-    {
-      "x": 120,
-      "y": 730,
-      "width": 570,
-      "height": 200,
-      "text_bbox": {
-        "x": 120,
-        "y": 730,
-        "width": 570,
-        "height": 200
-      },
-      "type": "text",
-      "text": "앞으로도 함께할 많은 회차가 남았지만\n여기까지 올 수 있게 도와주신 PD님과\n늘 멋진 퀄리티로 콘티를 전달해 주시는\n각색 작가님께 감사 인사 전합니다.",
-      "text_lines": [
-        "앞으로도 함께할 많은 회차가 남았지만",
-        "여기까지 올 수 있게 도와주신 PD님과",
-        "늘 멋진 퀄리티로 콘티를 전달해 주시는",
-        "각색 작가님께 감사 인사 전합니다."
-      ],
-      "text_alignment": "left",
-      "reading_direction": "horizontal",
-      "preview": "앞으"
-    },
-    {
-      "x": 1000,
-      "y": 0,
-      "width": 450,
+      "x": 90,
+      "y": 370,
+      "width": 360,
       "height": 220,
       "text_bbox": {
-        "x": 1000,
-        "y": 0,
-        "width": 450,
-        "height": 220
+        "x": 100,
+        "y": 380,
+        "width": 340,
+        "height": 200
       },
-      "type": "text",
-      "text": "무엇보다 끝닿봄을 보러\n찾아와주시는 독자님들께\n정말 감사드리며,\n즐겁게 감상하셨기를 바랍니다.\n애정 담긴 댓글들도 다 챙겨보고 있습니다ㅎㅎ",
+      "type": "speech",
+      "text": "괘씸하잖아.\n이 내가\n챙겨주겠다고\n마음을 먹었는데….",
       "text_lines": [
-        "무엇보다 끝닿봄을 보러",
-        "찾아와주시는 독자님들께",
-        "정말 감사드리며,",
-        "즐겁게 감상하셨기를 바랍니다.",
-        "애정 담긴 댓글들도 다 챙겨보고 있습니다ㅎㅎ"
+        "괘씸하잖아.",
+        "이 내가",
+        "챙겨주겠다고",
+        "마음을 먹었는데…."
       ],
       "text_alignment": "left",
-      "reading_direction": "horizontal",
-      "preview": "무엇"
+      "reading_direction": "vertical",
+      "preview": "괘씸하잖아."
     },
     {
-      "x": 910,
-      "y": 310,
-      "width": 580,
-      "height": 100,
-      "text_bbox": {
-        "x": 910,
-        "y": 310,
-        "width": 580,
-        "height": 100
-      },
-      "type": "text",
-      "text": "그럼 휴식 기간을 가진 후에 잘 정비하여\n시즌 2로 다시 뵙겠습니다.",
-      "text_lines": [
-        "그럼 휴식 기간을 가진 후에 잘 정비하여",
-        "시즌 2로 다시 뵙겠습니다."
-      ],
-      "text_alignment": "left",
-      "reading_direction": "horizontal",
-      "preview": "그럼"
-    },
-    {
-      "x": 1110,
-      "y": 460,
+      "x": 1350,
+      "y": 200,
       "width": 180,
-      "height": 50,
-      "text_bbox": {
-        "x": 1110,
-        "y": 460,
-        "width": 180,
-        "height": 50
-      },
-      "type": "text",
-      "text": "감사합니다.",
-      "text_lines": [
-        "감사합니다."
-      ],
-      "text_alignment": "left",
-      "reading_direction": "horizontal",
-      "preview": "감사"
-    },
-    {
-      "x": 880,
-      "y": 800,
-      "width": 220,
-      "height": 100,
-      "text_bbox": {
-        "x": 880,
-        "y": 800,
-        "width": 220,
-        "height": 100
-      },
-      "type": "text",
-      "text": "시즌 1 완결\n감사합니다!",
-      "text_lines": [
-        "시즌 1 완결",
-        "감사합니다!"
-      ],
-      "text_alignment": "left",
-      "reading_direction": "horizontal",
-      "preview": "시즌"
-    },
-    {
-      "x": 1340,
-      "y": 1010,
-      "width": 200,
-      "height": 50,
-      "text_bbox": {
-        "x": 1340,
-        "y": 1010,
-        "width": 200,
-        "height": 50
-      },
-      "type": "text",
-      "text": "submit@crackent.com\ncrack_webtoon",
-      "text_lines": [
-        "submit@crackent.com",
-        "crack_webtoon"
-      ],
-      "text_alignment": "left",
-      "reading_direction": "horizontal",
-      "preview": "subm"
-    },
-    {
-      "x": 510,
-      "y": 1790,
-      "width": 250,
       "height": 180,
       "text_bbox": {
-        "x": 510,
-        "y": 1790,
-        "width": 250,
-        "height": 180
+        "x": 1360,
+        "y": 210,
+        "width": 160,
+        "height": 160
       },
-      "type": "text",
-      "text": "원작 피아A\n그림 파건\n각색 철중이\n프로듀싱 크랙ENT\n타이틀 크랙ENT_브랜딩팀",
+      "type": "speech",
+      "text": "….",
       "text_lines": [
-        "원작 피아A",
-        "그림 파건",
-        "각색 철중이",
-        "프로듀싱 크랙ENT",
-        "타이틀 크랙ENT_브랜딩팀"
+        "…."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "…."
+    },
+    {
+      "x": 1880,
+      "y": 240,
+      "width": 300,
+      "height": 200,
+      "text_bbox": {
+        "x": 1900,
+        "y": 260,
+        "width": 260,
+        "height": 160
+      },
+      "type": "speech",
+      "text": "우웅\n체리다.",
+      "text_lines": [
+        "우웅",
+        "체리다."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "vertical",
+      "preview": "우웅"
+    },
+    {
+      "x": 2780,
+      "y": 440,
+      "width": 180,
+      "height": 180,
+      "text_bbox": {
+        "x": 2800,
+        "y": 460,
+        "width": 160,
+        "height": 160
+      },
+      "type": "speech",
+      "text": "어, 체-",
+      "text_lines": [
+        "어, 체-"
       ],
       "text_alignment": "left",
       "reading_direction": "horizontal",
-      "preview": "원작"
+      "preview": "어, 체-"
+    },
+    {
+      "x": 950,
+      "y": 660,
+      "width": 300,
+      "height": 300,
+      "text_bbox": {
+        "x": 970,
+        "y": 680,
+        "width": 260,
+        "height": 260
+      },
+      "type": "speech",
+      "text": "우우웅\n어?",
+      "text_lines": [
+        "우우웅",
+        "어?"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "vertical",
+      "preview": "우우웅"
+    },
+    {
+      "x": 150,
+      "y": 1280,
+      "width": 200,
+      "height": 200,
+      "text_bbox": {
+        "x": 170,
+        "y": 1300,
+        "width": 160,
+        "height": 160
+      },
+      "type": "speech",
+      "text": "어, 뭐야?\n여자가 아니네?",
+      "text_lines": [
+        "어, 뭐야?",
+        "여자가 아니네?"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "vertical",
+      "preview": "어, 뭐야?"
+    },
+    {
+      "x": 950,
+      "y": 1440,
+      "width": 200,
+      "height": 200,
+      "text_bbox": {
+        "x": 970,
+        "y": 1460,
+        "width": 160,
+        "height": 160
+      },
+      "type": "speech",
+      "text": "에이씨,\n여자 이름인 줄.",
+      "text_lines": [
+        "에이씨,",
+        "여자 이름인 줄."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "vertical",
+      "preview": "에이씨,"
+    },
+    {
+      "x": 500,
+      "y": 1600,
+      "width": 220,
+      "height": 160,
+      "text_bbox": {
+        "x": 520,
+        "y": 1620,
+        "width": 180,
+        "height": 140
+      },
+      "type": "speech",
+      "text": "아니라고\n했잖아요…",
+      "text_lines": [
+        "아니라고",
+        "했잖아요..."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "vertical",
+      "preview": "아니라고"
+    },
+    {
+      "x": 1150,
+      "y": 1800,
+      "width": 250,
+      "height": 250,
+      "text_bbox": {
+        "x": 1170,
+        "y": 1820,
+        "width": 210,
+        "height": 210
+      },
+      "type": "speech",
+      "text": "아~, 그,\n죄송합니다.\n이현이 친한\n형님이신가요?",
+      "text_lines": [
+        "아~, 그,",
+        "죄송합니다.",
+        "이현이 친한",
+        "형님이신가요?"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "vertical",
+      "preview": "아~, 그,"
+    },
+    {
+      "x": 1650,
+      "y": 1160,
+      "width": 200,
+      "height": 160,
+      "text_bbox": {
+        "x": 1670,
+        "y": 1180,
+        "width": 160,
+        "height": 140
+      },
+      "type": "speech",
+      "text": "…네,\n그런데요.",
+      "text_lines": [
+        "…네,",
+        "그런데요."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "vertical",
+      "preview": "…네,"
+    },
+    {
+      "x": 2780,
+      "y": 1080,
+      "width": 250,
+      "height": 300,
+      "text_bbox": {
+        "x": 2800,
+        "y": 1100,
+        "width": 210,
+        "height": 260
+      },
+      "type": "speech",
+      "text": "그으,\n저희가 지금\n술게임 벌칙을 좀\n수행하느라고요.\n실례했습니다.",
+      "text_lines": [
+        "그으,",
+        "저희가 지금",
+        "술게임 벌칙을 좀",
+        "수행하느라고요.",
+        "실례했습니다."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "vertical",
+      "preview": "그으,"
+    },
+    {
+      "x": "3400",
+      "y": "1680",
+      "width": "220",
+      "height": "220",
+      "text_bbox": {
+        "x": "3420",
+        "y": "1700",
+        "width": "180",
+        "height": "180"
+      },
+      "type": "speech",
+      "text": "술게임?\n걔 술 잘\n못 마실텐데.",
+      "text_lines": [
+        "술게임?",
+        "걔 술 잘",
+        "못 마실텐데."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "vertical",
+      "preview": "술게임?"
+    },
+    {
+      "x": "3380",
+      "y": "2160",
+      "width": "280",
+      "height": "280",
+      "text_bbox": {
+        "x": "3400",
+        "y": "2180",
+        "width": "240",
+        "height": "240"
+      },
+      "type": "speech",
+      "text": "이틀만에\n한다는 연락이…",
+      "text_lines": [
+        "이틀만에",
+        "한다는 연락이..."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "vertical",
+      "preview": "이틀만에"
+    },
+    {
+      "x": "550",
+      "y": "2240",
+      "width": "200",
+      "height": "200",
+      "text_bbox": {
+        "x": "570",
+        "y": "2260",
+        "width": "160",
+        "height": "160"
+      },
+      "type": "speech",
+      "text": "많이\n취했나봐요?",
+      "text_lines": [
+        "많이",
+        "취했나봐요?"
+      ],
+      "text_alignment": "left",
+      "reading_direction": "vertical",
+      "preview": "많이"
+    },
+    {
+      "x": "1800",
+      "y": "1960",
+      "width": "200",
+      "height": "200",
+      "text_bbox": {
+        "x": "1820",
+        "y": "1980",
+        "width": "160",
+        "height": "160"
+      },
+      "type": "speech",
+      "text": "뚝..",
+      "text_lines": [
+        "뚝.."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "뚝.."
+    },
+    {
+      "x": "1780",
+      "y": "2600",
+      "width": "220",
+      "height": "220",
+      "text_bbox": {
+        "x": "1800",
+        "y": "2620",
+        "width": "180",
+        "height": "180"
+      },
+      "type": "speech",
+      "text": "하...",
+      "text_lines": [
+        "하..."
+      ],
+      "text_alignment": "center",
+      "reading_direction": "horizontal",
+      "preview": "하..."
+    },
+    {
+      "x": "390",
+      "y": "2760",
+      "width": "240",
+      "height": "240",
+      "text_bbox": {
+        "x": "410",
+        "y": "2780",
+        "width": "200",
+        "height": "200"
+      },
+      "type": "speech",
+      "text": "아뇨,\n데리러 갈게요.\n주소 문자로\n남겨주세요. 네.",
+      "text_lines": [
+        "아뇨,",
+        "데리러 갈게요.",
+        "주소 문자로",
+        "남겨주세요. 네."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "vertical",
+      "preview": "아뇨,"
+    },
+    {
+      "x": "500",
+      "y": "3160",
+      "width": "260",
+      "height": "260",
+      "text_bbox": {
+        "x": "520",
+        "y": "3180",
+        "width": "220",
+        "height": "220"
+      },
+      "type": "speech",
+      "text": "어디서 뭘 하고\n돌아다니는거야…",
+      "text_lines": [
+        "어디서 뭘 하고",
+        "돌아다니는거야..."
+      ],
+      "text_alignment": "left",
+      "reading_direction": "vertical",
+      "preview": "어디서 뭘 하고"
     }
   ],
-  "detection_time_ms": 57319
+  "detection_time_ms": 106248
 }
