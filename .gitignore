@@ -54,3 +54,6 @@ yes_html.txt
 *.njsproj
 *.sln
 *.sw?
+
+# AI Models
+*.onnx
